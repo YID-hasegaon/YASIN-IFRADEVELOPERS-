@@ -1,1 +1,223 @@
-
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YASIN INFRA DEVELOPERS - YD84</title>
+<style>
+:root{--gold:#d6ad4c;--bg:#101114;--panel:#1b1c20;--text:#f5f5f5;--muted:#a7a7a7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:#080808;border-bottom:2px solid var(--gold);padding:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{color:var(--gold);font-size:19px;font-weight:bold}header small{color:#aaa}
+button{border:0;border-radius:7px;padding:10px 13px;background:var(--gold);color:#111;font-weight:bold;cursor:pointer}
+button.secondary{background:#34353a;color:white}button.danger{background:#a83232;color:white}button.good{background:#2e7d32;color:white}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;background:#292a2f;border:1px solid #444;color:white;border-radius:7px;font-size:15px}
+label{font-size:13px;color:var(--gold)}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+nav{width:245px;background:#17181b;padding:12px;border-right:1px solid #333}
+nav button{width:100%;margin:4px 0;text-align:left;background:transparent;color:#ddd}
+nav button.active,nav button:hover{background:#373020;color:var(--gold)}
+main{flex:1;padding:18px;min-width:0}h2{color:var(--gold);font-size:21px}h3{font-size:16px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+.card{background:var(--panel);padding:16px;border-radius:10px;border:1px solid #353535;margin-bottom:12px}
+.amount{font-size:23px;font-weight:bold;margin-top:8px}.gold{color:var(--gold)}.muted{color:var(--muted);font-size:13px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+table{width:100%;border-collapse:collapse;min-width:600px}th,td{padding:11px;border-bottom:1px solid #393939;text-align:left;font-size:13px}th{color:var(--gold)}
+.tablewrap{overflow-x:auto}#content{max-width:1200px;margin:auto}#loginBox{max-width:420px;margin:50px auto}
+.hidden{display:none!important}.status{font-size:12px;color:#9bce9b}.actions{display:flex;gap:7px;flex-wrap:wrap}
+@media(max-width:700px){.layout{display:block}nav{width:100%;display:grid;grid-template-columns:repeat(2,1fr);border-right:0;border-bottom:1px solid #444}nav button{font-size:12px;padding:9px}main{padding:12px}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">YASIN INFRA DEVELOPERS</div><small>YD84 | CONSTRUCTION MANAGEMENT ERP</small></div><div><span id="syncStatus" class="status">Firebase Not Connected</span> <button id="logoutBtn" class="secondary hidden" onclick="logout()">Logout</button></div></header>
+<section id="loginBox" class="card"><h2>ERP Login - YD84</h2><p class="muted">Apne account se login karein. Har user ka data alag rahega.</p><label>Email</label><input id="email" type="email" placeholder="Email"><label>Password</label><input id="password" type="password" placeholder="Password"><button onclick="login()">Login</button> <button class="secondary" onclick="register()">New Account</button><p id="loginMessage" class="muted"></p></section>
+<div id="app" class="layout hidden">
+<nav>
+<button class="active" onclick="openModule('dashboard',this)">📊 Dashboard</button>
+<button onclick="openModule('companyIncome',this)">💰 Company Income</button>
+<button onclick="openModule('companyExpense',this)">🏢 Company Expense</button>
+<button onclick="openModule('labour',this)">👷 Labour Account</button>
+<button onclick="openModule('parties',this)">👥 Party Account</button>
+<button onclick="openModule('staff',this)">👨‍💼 Staff & Salary</button>
+<button onclick="openModule('projects',this)">🏗️ Project Account</button>
+<button onclick="openModule('bill',this)">🧾 Bill & Invoice</button>
+<button onclick="openModule('cashbook',this)">🏦 Cash & Bank</button>
+<button onclick="openModule('personal',this)">🏠 Personal Expense</button>
+<button onclick="openModule('material',this)">▣ Material Stock</button>
+<button onclick="openModule('tender',this)">▤ Tender & Billing</button>
+<button onclick="openModule('estimate',this)">▤ YASIN ESTIMATE</button>
+<button onclick="openModule('report',this)">📑 Reports / Site Report</button>
+<button onclick="openModule('backup',this)">💾 Backup & Restore</button>
+</nav>
+<main><div id="content"></div></main>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+ apiKey: "YOUR_API_KEY",
+ authDomain: "YOUR_PROJECT.firebaseapp.com",
+ projectId: "YOUR_PROJECT_ID",
+ storageBucket: "YOUR_PROJECT.appspot.com",
+ messagingSenderId: "YOUR_SENDER_ID",
+ appId: "YOUR_APP_ID"
+};
+let auth=null,db=null,user=null,activeModule='dashboard',unsubscribe=null,currentData=[],editId=null;
+try{
+ if(firebaseConfig.apiKey!=="YOUR_API_KEY"){
+  firebase.initializeApp(firebaseConfig);
+  auth=firebase.auth(); db=firebase.firestore();
+  db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+  auth.onAuthStateChanged(u=>{user=u; if(u) showApp(); else showLogin();});
+ }
+}catch(e){console.error(e)}
+function showLogin(){document.getElementById('app').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');document.getElementById('logoutBtn').classList.add('hidden');}
+function showApp(){document.getElementById('loginBox').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('logoutBtn').classList.remove('hidden');openModule('dashboard');}
+async function login(){if(!auth)return alert('Firebase Config pehle jode');try{await auth.signInWithEmailAndPassword(email.value.trim(),password.value);}catch(e){loginMessage.innerText=e.message}}
+async function register(){if(!auth)return alert('Firebase Config pehle jode');try{await auth.createUserWithEmailAndPassword(email.value.trim(),password.value);}catch(e){loginMessage.innerText=e.message}}
+async function logout(){if(auth)await auth.signOut();}
+const modules={
+ companyIncome:{title:'💰 Company Income',collection:'company_income',fields:[['name','Kaha se aaya?','text',1],['amount','Rakam ₹','number',1],['date','Tarikh','date',1],['note','Vivaran','text',0],['payment','Payment Mode','select',['Cash','Bank','UPI'],0]]},
+ companyExpense:{title:'🏢 Company Expense',collection:'company_expense',fields:[['name','Kharcha ka naam','text',1],['amount','Rakam ₹','number',1],['date','Tarikh','date',1],['note','Note','text',0],['payment','Payment Mode','select',['Cash','Bank','UPI'],0]]},
+ labour:{title:'👷 Labour Account',collection:'labour',fields:[['name','Majdur ka Naam','text',1],['site','Kaam / Site','text',0],['date','Tarikh','date',1],['attendance','Hajiri','select',['Present','Half Day','Absent'],1],['wage','Prati Din Majduri ₹','number',0],['type','Len-Den','select',['Payment','Advance','Baki'],1],['amount','Rakam ₹','number',1],['note','Note','text',0]]},
+ parties:{title:'👥 Party Account',collection:'parties',fields:[['name','Party Naam','text',1],['site','Site / Gaon','text',0],['type','Len-Den','select',['Jama (Mila)','Kharch (Diya)','Advance'],1],['amount','Rakam ₹','number',1],['date','Tarikh','date',1],['note','Vivaran','text',0]]},
+ staff:{title:'👨‍💼 Staff & Salary',collection:'staff',fields:[['name','Naam','text',1],['post','Pad / Kaam','text',0],['mobile','Mobile','text',0],['salary','Monthly Salary ₹','number',0],['paid','Paid Salary ₹','number',0],['date','Tarikh','date',1],['note','Note','text',0]]},
+ projects:{title:'🏗️ Project Account',collection:'projects',fields:[['name','Project Naam','text',1],['party','Grahak / Party','text',0],['site','Site','text',0],['status','Status','select',['Chalu','Adhura','Pura','Ruka Hua'],0],['deal','Kul Deal ₹','number',0],['received','Mila Hua ₹','number',0],['cost','Project Kharcha ₹','number',0],['date','Shuru Tarikh','date',0]]},
+ cashbook:{title:'🏦 Cash & Bank',collection:'cashbook',fields:[['account','Khata','select',['Cash','Bank'],1],['type','Entry','select',['Aaya (Income)','Gaya (Expense)'],1],['desc','Vivaran','text',1],['amount','Rakam ₹','number',1],['date','Tarikh','date',1],['note','Reference','text',0]]},
+ personal:{title:'🏠 Personal Expense',collection:'personal_accounts',fields:[['type','Prakar','select',['Personal Income','Personal Expense','Owner Withdrawal (Company se Ghar)'],1],['category','Category','select',['Ration / Kirana','Bijli Bill','Ghar Kiraya','Medical Kharch','Bachho ki Fees','Petrol / Yatra','Anye Niji Kharch','Apni Category Jodo...'],1],['description','Vivaran','text',1],['amount','Rakam ₹','number',1],['date','Tarikh','date',1],['payment','Payment Mode','select',['Cash','Bank','UPI'],0],['note','Note','text',0]]},
+ material:{title:'▣ Material Stock',collection:'materials',fields:[['name','Material Naam','text',1],['quantity','Quantity','number',0],['unit','Unit','text',0],['rate','Rate ₹','number',0],['supplier','Supplier','text',0],['date','Tarikh','date',0],['site','Site','text',0]]},
+ tender:{title:'▤ Tender & Billing',collection:'tenders',fields:[['name','Tender / Work Naam','text',1],['number','Tender No.','text',0],['client','Department / Client','text',0],['amount','Tender Amount ₹','number',0],['bill','Bill Amount ₹','number',0],['received','Payment Received ₹','number',0],['date','Tarikh','date',0],['status','Status','select',['Applied','Approved','Running','Billed','Paid'],0]]},
+ estimate:{title:'▤ YASIN ESTIMATE',collection:'estimates',fields:[['project','Project Name','text',1],['customer','Customer Name','text',0],['item','Work Description','text',0],['quantity','Quantity','number',0],['unit','Unit','text',0],['rate','Rate ₹','number',0],['date','Date','date',0]]},
+ report:{title:'📑 Site Daily Report',collection:'reports',fields:[['site','Site Naam','text',1],['date','Report Date','date',1],['work','Aaj ka Kaam','textarea',0],['workers','Workers Count','number',0],['material','Material Used','textarea',0],['problem','Problems / Notes','textarea',0]]}
+};
+function openModule(name,btn){
+ activeModule=name; editId=null;
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ if(unsubscribe){unsubscribe();unsubscribe=null}
+ if(name==='dashboard'){renderDashboard();return}
+ if(name==='bill'){renderBill();return}
+ if(name==='backup'){renderBackup();return}
+ renderForm(name); loadRecords(name);
+}
+function renderForm(name){
+ const m=modules[name];
+ let html=`<h2>${m.title}</h2><div class="card"><h3 id="formTitle">Nayi Entry Jodein</h3><form id="entryForm" onsubmit="saveRecord(event,'${name}')"><div class="formgrid">`;
+ m.fields.forEach(f=>{
+  let [key,label,type,req,options]=f;
+  html+=`<div><label>${label}${req?' *':''}</label>`;
+  if(type==='select'){
+   html+=`<select name="${key}" ${req?'required':''} onchange="if(this.name==='category')checkCustom(this)"><option value="">Select</option>${options.map(x=>`<option>${x}</option>`).join('')}</select>`;
+   if(key==='category') html+=`<input id="customCat" placeholder="Apni Category likhe">`;
+  } else if(type==='textarea'){ html+=`<textarea name="${key}" rows="3"></textarea>`; }
+  else { html+=`<input name="${key}" type="${type}" ${type==='number'?'step="0.01"':''} ${req?'required':''} placeholder="${label}">`; }
+  html+='</div>';
+ });
+ html+=`</div><div class="actions"><button type="submit" id="saveBtn">Save Record</button><button type="button" class="secondary" onclick="clearEdit('${name}')">Clear / Naya</button></div></form></div><h3>Saved Records</h3><div id="records" class="card">Loading...</div>`;
+ document.getElementById('content').innerHTML=html;
+}
+function checkCustom(sel){ let c=document.getElementById('customCat'); if(!c)return; c.style.display=(sel.value==='Apni Category Jodo...')?'block':'none'; }
+function clearEdit(name){editId=null;let f=document.getElementById('formTitle');if(f)f.innerText='Nayi Entry Jodein';let b=document.getElementById('saveBtn');if(b)b.innerText='Save Record';document.getElementById('entryForm').reset();}
+async function saveRecord(e,name){
+ e.preventDefault(); if(!db||!user)return alert('Pehle Login karein');
+ const m=modules[name]; const fd=new FormData(e.target); let data={};
+ m.fields.forEach(f=>{
+  let v=fd.get(f[0]);
+  if(f[0]==='category' && v==='Apni Category Jodo...'){ v=document.getElementById('customCat').value.trim()||'Anye Niji Kharch'; }
+  data[f[0]]=f[2]==='number'?Number(v||0):(v||'');
+ });
+ data.userId=user.uid;
+ data.updatedAt=firebase.firestore.FieldValue.serverTimestamp();
+ try{
+  if(editId){ await db.collection(m.collection).doc(editId).update(data); alert('Update ho gaya ✅'); }
+  else { data.createdAt=firebase.firestore.FieldValue.serverTimestamp(); await db.collection(m.collection).add(data); alert('Record Saved ✅'); }
+  editId=null; e.target.reset(); clearEdit(name);
+ }catch(err){alert('Save Error: '+err.message)}
+}
+function loadRecords(name){
+ if(!db||!user)return; const m=modules[name];
+ document.getElementById('records').innerHTML='Loading...';
+ unsubscribe=db.collection(m.collection).where('userId','==',user.uid).onSnapshot(snap=>{
+  currentData=[]; snap.forEach(d=>currentData.push({id:d.id,...d.data()}));
+  currentData.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  renderRecords(name);
+  document.getElementById('syncStatus').innerText=navigator.onLine?'● Firebase Synced':'● Offline';
+ },err=>{document.getElementById('records').innerText=err.message});
+}
+function renderRecords(name){
+ if(!currentData.length){document.getElementById('records').innerHTML='Abhi koi record nahi hai.';return;}
+ let html='<div class="tablewrap"><table><thead><tr><th>Details</th><th>Tarikh / Type</th><th>Rakam</th><th>Action</th></tr></thead><tbody>';
+ currentData.forEach(d=>{
+  let title=d.name||d.description||d.project||d.site||d.item||d.desc||'Record';
+  let sub=[d.category,d.type,d.attendance,d.site,d.note].filter(Boolean).join(' • ');
+  let val=d.amount??d.rate??d.salary??d.quantity??'—';
+  html+=`<tr><td><b>${safe(title)}</b><br><small>${safe(sub)}</small></td><td>${safe(d.date||'')} <br><small>${safe(d.type||d.status||'')}</small></td><td>₹ ${Number(val||0).toLocaleString('en-IN')}</td><td><div class="actions"><button class="good" onclick="editRecord('${name}','${d.id}')">Edit</button><button class="danger" onclick="deleteRecord('${name}','${d.id}')">Delete</button></div></td></tr>`;
+ });
+ html+='</tbody></table></div>';
+ document.getElementById('records').innerHTML=html;
+}
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function editRecord(name,id){
+ let d=currentData.find(x=>x.id===id); if(!d)return; editId=id;
+ let form=document.getElementById('entryForm'); if(!form)return;
+ form.reset();
+ modules[name].fields.forEach(f=>{ let el=form.elements[f[0]]; if(el) el.value=d[f[0]]??''; });
+ document.getElementById('formTitle').innerText='Edit kar rahe hai - Save dabate hi Update hoga';
+ document.getElementById('saveBtn').innerText='Update Karein';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+async function deleteRecord(name,id){ if(!confirm('Kya ye record hatana hai?'))return; try{await db.collection(modules[name].collection).doc(id).delete();}catch(e){alert(e.message)} }
+function renderBill(){
+ document.getElementById('content').innerHTML=`<h2>🧾 Bill & Invoice</h2><div class="card"><div class="formgrid"><div><label>Bill Number</label><input id="bNo" placeholder="YI-001"></div><div><label>Customer Naam</label><input id="bCust"></div><div><label>Site</label><input id="bSite"></div><div><label>Tarikh</label><input id="bDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div></div>
+ <div class="tablewrap"><table><tr><th>Kaam</th><th>Qty (Sq.Ft)</th><th>Rate</th><th>Amount</th></tr>
+ <tr><td>Besmit</td><td><input id="q1" type="number" value="0" oninput="calcBill()"></td><td>150</td><td id="a1">0</td></tr>
+ <tr><td>Biltp Work</td><td><input id="q2" type="number" value="0" oninput="calcBill()"></td><td>300</td><td id="a2">0</td></tr>
+ <tr><td>Biltp Pura</td><td><input id="q3" type="number" value="0" oninput="calcBill()"></td><td>500</td><td id="a3">0</td></tr>
+ <tr><td>Extra</td><td colspan="2"><input id="qExtra" type="number" value="0" oninput="calcBill()"></td><td id="a4">0</td></tr></table></div>
+ <h3 id="billTotal">Kul Bill: ₹0</h3><div class="actions"><button class="good" onclick="printBill()">🖨 Print / PDF</button><button onclick="shareBill()">WhatsApp par bhejein</button></div></div>`;
+}
+function calcBill(){let r=[150,300,500],s=0;[1,2,3].forEach(i=>{let a=(Number(document.getElementById('q'+i).value)||0)*r[i-1];document.getElementById('a'+i).innerText=a.toLocaleString('en-IN');s+=a});let ex=Number(document.getElementById('qExtra').value)||0;document.getElementById('a4').innerText=ex.toLocaleString('en-IN');s+=ex;document.getElementById('billTotal').innerText='Kul Bill: ₹'+s.toLocaleString('en-IN');return s}
+function billText(){return `YASIN INFRA BILL - YD84\nBill No: ${document.getElementById('bNo').value}\nCustomer: ${document.getElementById('bCust').value}\nSite: ${document.getElementById('bSite').value}\nDate: ${document.getElementById('bDate').value}\nBesmit: ${document.getElementById('q1').value} x 150 = ${document.getElementById('a1').innerText}\nBiltp Work: ${document.getElementById('q2').value} x 300 = ${document.getElementById('a2').innerText}\nBiltp Pura: ${document.getElementById('q3').value} x 500 = ${document.getElementById('a3').innerText}\nExtra: ${document.getElementById('qExtra').value}\n${document.getElementById('billTotal').innerText}`}
+function shareBill(){window.open('https://wa.me/?text='+encodeURIComponent(billText()),'_blank')}
+function printBill(){let w=window.open('','_blank');w.document.write('<pre style="font:16px Arial">'+safe(billText())+'</pre><script>window.print()</script>');w.document.close()}
+async function renderDashboard(){
+ const el=document.getElementById('content'); el.innerHTML='<h2>ERP DASHBOARD</h2><p>Loading...</p>';
+ if(!db||!user){el.innerHTML='<h2>ERP DASHBOARD</h2><p>Login karein.</p>';return;}
+ try{
+  const cols=['company_income','company_expense','labour','parties','personal_accounts','cashbook','projects','staff'];
+  let res=await Promise.all(cols.map(c=>db.collection(c).where('userId','==',user.uid).get()));
+  let get=i=>res[i].docs.map(x=>x.data());
+  let cInc=get(0).reduce((a,x)=>a+Number(x.amount||0),0);
+  let cExp=get(1).reduce((a,x)=>a+Number(x.amount||0),0);
+  let labour=get(2);
+  let labourDue=labour.reduce((a,x)=>a+(x.attendance==='Present'?Number(x.wage||0):x.attendance==='Half Day'?Number(x.wage||0)/2:0),0);
+  let labourPaid=labour.filter(x=>x.type==='Payment').reduce((a,x)=>a+Number(x.amount||0),0);
+  let labourBaki=labourDue-labourPaid;
+  let party=get(3);
+  let pJama=party.filter(x=>x.type&&x.type.includes('Jama')).reduce((a,x)=>a+Number(x.amount||0),0);
+  let pDena=party.filter(x=>!x.type||!x.type.includes('Jama')).reduce((a,x)=>a+Number(x.amount||0),0);
+  let partyBaki=pJama-pDena;
+  let per=get(4);
+  let pInc=per.filter(x=>x.type==='Personal Income').reduce((a,x)=>a+Number(x.amount||0),0);
+  let pExp=per.filter(x=>x.type==='Personal Expense').reduce((a,x)=>a+Number(x.amount||0),0);
+  let withdrawal=per.filter(x=>x.type&&x.type.includes('Withdrawal')).reduce((a,x)=>a+Number(x.amount||0),0);
+  let companyBachat=cInc - cExp - withdrawal;
+  let cash=get(5); let cashBal=0,bankBal=0; cash.forEach(x=>{let s=x.type&&x.type.includes('Aaya')?1:-1; if(x.account==='Cash')cashBal+=s*Number(x.amount||0); else bankBal+=s*Number(x.amount||0);});
+  let cards=[['कंपनी आमदनी',cInc],['कंपनी खर्च',cExp],['मजदूर बाकी',labourBaki],['पार्टी बाकी',partyBaki],['घर खर्च',pExp],['कंपनी बचत',companyBachat]];
+  el.innerHTML=`<h2>🏗️ YASIN INFRA DEVELOPERS - YD84</h2><div class="grid">${cards.map(c=>`<div class="card"><div class="muted">${c[0]}</div><div class="amount gold">₹ ${c[1].toLocaleString('en-IN')}</div></div>`).join('')}</div>
+  <div class="card"><b>Company Bachat = Aamdani ₹${cInc.toLocaleString('en-IN')} - Kharcha ₹${cExp.toLocaleString('en-IN')} - Owner Withdrawal ₹${withdrawal.toLocaleString('en-IN')} = ₹${companyBachat.toLocaleString('en-IN')}</b><br><span class="muted">Personal: Income ₹${pInc.toLocaleString('en-IN')} + Withdrawal ₹${withdrawal.toLocaleString('en-IN')} - Ghar Kharcha ₹${pExp.toLocaleString('en-IN')} = Personal Balance ₹${(pInc+withdrawal-pExp).toLocaleString('en-IN')} | Cash ₹${cashBal.toLocaleString('en-IN')} | Bank ₹${bankBal.toLocaleString('en-IN')} | Projects ${get(6).length} | Staff ${get(7).length}</span></div>`;
+ }catch(e){el.innerHTML='<p>'+safe(e.message)+'</p>'}
+}
+function renderBackup(){
+ document.getElementById('content').innerHTML=`<h2>💾 Backup & Restore</h2><div class="card"><div class="actions"><button onclick="downloadBackup()">⬇ Backup Download (JSON)</button><button class="secondary" onclick="document.getElementById('restoreFile').click()">⬆ Restore</button><input id="restoreFile" type="file" accept="application/json" class="hidden" onchange="restoreBackup(event)"></div></div>`;
+}
+async function downloadBackup(){
+ if(!db||!user)return alert('Login karein');
+ let all={}; for(let k in modules){ let s=await db.collection(modules[k].collection).where('userId','==',user.uid).get(); all[modules[k].collection]=s.docs.map(d=>d.data()); }
+ let blob=new Blob([JSON.stringify({app:'YASIN INFRA YD84',data:all},[STRIPPED] let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='YASIN_YD84_BACKUP_'+new Date().toISOString().slice(0,10)+'.json'; a.click();
+}
+async function restoreBackup(e){ let f=e.target.files[0]; if(!f)return; let t=await f.text(); try{let o=JSON.parse(t); let data=o.data||o; if(!confirm('Restore se purana data badal jayega. Continue?'))return; for(let coll in data){ for(let row of data[coll]){ row.userId=user.uid; await db.collection(coll).add(row); } } alert('Restore ho gaya ✅'); renderDashboard(); }catch(err){alert('Sahi Backup file nahi hai');} }
+</script>
+</body>
+</html>
