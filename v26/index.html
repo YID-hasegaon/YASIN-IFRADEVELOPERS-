@@ -2,126 +2,204 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>YASIN INFRA - V26 FINAL</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YASIN INFRA - yidhasegaon.in</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,Roboto,sans-serif;background:#0f172a;color:#e2e8f0;padding-bottom:120px}
-.top{position:sticky;top:0;z-index:20;background:#0f172a;padding:12px 14px;border-bottom:1px solid #1e293b}
-.top h1{margin:0;font-size:19px;color:#facc15}
-.top p{margin:2px 0 0;font-size:12px;color:#94a3b8}
-.top p b{color:#fff}
-.card{background:#1e293b;margin:12px;border-radius:14px;padding:14px}
-h2{font-size:15px;margin:0 0 10px;color:#facc15}
-label{font-size:12px;color:#cbd5e1;display:block;margin-top:10px}
-input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:15px;margin-top:4px}
-.row{display:flex;gap:10px}.row>div{flex:1}
-.item{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px;margin-bottom:10px;position:relative}
-.item b{font-size:14px;display:block;padding-right:28px}
-.item small{color:#94a3b8;font-size:12px}
-.item .price{color:#4ade80;font-weight:700;margin-top:4px}
-.qtybox{display:flex;align-items:center;gap:8px;margin-top:10px}
-.qtybox button{width:40px;height:40px;border-radius:10px;border:none;background:#334155;color:#fff;font-size:20px;font-weight:800}
-.qtybox input{text-align:center;font-weight:700;margin:0}
-.btn{width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;margin-top:10px}
-.btn-y{background:#facc15;color:#000}.btn-g{background:#22c55e;color:#fff}.btn-r{background:#ef4444;color:#fff}.btn-d{background:#334155;color:#fff}.btn-add{background:#22c55e;color:#fff;padding:12px;font-size:15px}
-.del{position:absolute;top:8px;right:8px;background:#ef4444;color:#fff;border:none;width:26px;height:26px;border-radius:50%;font-size:16px;cursor:pointer}
-.hidden{display:none!important}
-.chip{display:inline-block;background:#334155;padding:6px 10px;border-radius:20px;font-size:12px;margin:3px;cursor:pointer}
-.chip.on{background:#facc15;color:#000;font-weight:700}
-.totalbox{background:#facc15;color:#000;border-radius:14px;padding:14px;margin:12px;text-align:center}
-.totalbox h3{margin:0;font-size:22px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:8px 6px;border-bottom:1px solid #334155;text-align:left}
-th{color:#facc15}.right{text-align:right}.small{font-size:12px;color:#94a3b8}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:12px}
-.modal>div{background:#1e293b;width:100%;max-width:520px;border-radius:16px;padding:16px}
+body{margin:0;background:#090909;color:#eee;font-family:Arial,sans-serif;padding-bottom:30px;text-align:center}
+.logo{width:90px;height:90px;border-radius:50%;border:3px solid #facc15;background:#171717;display:flex;align-items:center;justify-content:center;margin:16px auto 6px;font-size:28px;font-weight:900;color:#facc15}
+h1{margin:0;color:#facc15;font-size:26px}
+p{color:#ccc}
+.topBtns{display:flex;gap:10px;justify-content:center;padding:12px;flex-wrap:wrap}
+.topBtns button{padding:13px 20px;border-radius:25px;border:2px solid #333;background:#1a1a1a;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.topBtns button.on{background:#facc15;color:#000;border-color:#facc15}
+:root{--gold:#facc15;--black:#090909;--panel:#171717}
+.top{position:sticky;top:0;z-index:20;background:#000;border-bottom:2px solid var(--gold);padding:12px;display:flex;align-items:center;gap:12px;text-align:left}
+.menuBtn{background:var(--gold);color:#000;border:0;border-radius:8px;padding:10px 15px;font-size:22px;font-weight:bold;cursor:pointer}
+.top h1{font-size:16px;color:var(--gold);margin:0}
+.top small{color:#aaa}
+.card{background:var(--panel);margin:12px;padding:15px;border:1px solid #393000;border-radius:14px;text-align:left}
+h2{font-size:17px;color:var(--gold);margin:0 0 12px}
+h3{color:var(--gold)}
+label{display:block;font-size:13px;color:#ddd;margin-top:12px}
+input,select{width:100%;padding:13px;margin-top:5px;border:1px solid #665400;border-radius:9px;background:#080808;color:white;font-size:16px}
+.row{display:flex;gap:10px}.row>div{flex:1;min-width:0}
+.btn{width:100%;padding:13px;border:0;border-radius:10px;font-weight:bold;font-size:15px;margin-top:10px;cursor:pointer}
+.gold{background:var(--gold);color:#000}.green{background:#16bd60;color:white}.dark{background:#333;color:white}
+.priceBtns{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.priceBtns button{background:#292929;border:1px solid var(--gold);color:white;border-radius:9px;padding:12px 5px;font-size:13px;font-weight:bold}
+.priceBtns button.active{background:var(--gold);color:#000}
+.result{background:#000;border:2px solid var(--gold);border-radius:12px;padding:16px;margin-top:15px}
+.result p{margin:8px 0;font-size:15px}
+.final{text-align:center;color:var(--gold);font-size:29px;font-weight:bold;margin-top:15px}
+.item{position:relative;background:#090909;border:1px solid #444;border-radius:10px;padding:12px;margin-bottom:10px}
+.item b{color:var(--gold);font-size:16px}
+.item .del{position:absolute;right:8px;top:8px;background:red;color:white;border:0;border-radius:50%;width:28px;height:28px;z-index:5}
+.small{font-size:12px;color:#aaa}
+.totalbox{background:#000;border:2px solid var(--gold);border-radius:12px;padding:15px;text-align:center;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 4px;border-bottom:1px solid #444;text-align:left}th{color:var(--gold)}
+.hidden{display:none}
+.overlay{position:fixed;inset:0;background:#0009;z-index:40;display:none}.overlay.show{display:block}
+.sidebar{position:fixed;top:0;left:0;width:280px;max-width:85%;height:100%;background:#111;z-index:50;border-right:2px solid var(--gold);padding:18px;transform:translateX(-110%);transition:.25s;overflow-y:auto;text-align:left}
+.sidebar.show{transform:translateX(0)}
+.sideHead{color:var(--gold);font-size:18px;font-weight:bold;padding:15px 0;border-bottom:1px solid #555;margin-bottom:12px}
+.sideBtn{display:block;width:100%;padding:14px;margin:8px 0;text-align:left;background:#222;color:white;border:1px solid #6c5900;border-radius:9px;font-size:15px;font-weight:bold}
+.sideBtn:active{background:var(--gold);color:black}
+footer{background:#000;border-top:3px solid var(--gold);text-align:center;color:var(--gold);padding:20px 10px;margin-top:20px;font-size:15px}
 </style>
 </head>
 <body>
-<div class="top"><h1>🏗️ YASIN INFRA DEVELOPERS</h1><p>Site: <b>HASEGAON</b> | V26 FINAL - 21 Item + ADD Button</p></div>
+
+<div class="logo">YID</div>
+<h1>Yasin Infra<br>Developers</h1>
+<p>HASEGAON • EST. 2024</p>
+<p>© 2026 YID - Hasegaon Developers | Designed with 💛<br><b style="color:#facc15;font-size:20px">लोकेशन: हसेगांव, लातूर</b><br>Maharashtra</p>
+<p>घर का Estimate, नक्शा और खर्चा - सब एक ही App में</p>
+
+<div class="topBtns">
+<button id="bV27" class="on" onclick="showVer('v27','bV27')">1. V27 NEW</button>
+<button id="bV15" onclick="showVer('v15','bV15')">2. V15</button>
+<button id="bV16" onclick="showVer('v16','bV16')">3. V16</button>
+</div>
+
+<div id="v27">
+<div class="top">
+ <button class="menuBtn" onclick="toggleMenu()">☰</button>
+ <div><h1>🏗️ YASIN INFRA DEVELOPERS</h1><small>V27 FINAL • BLACK GOLD</small></div>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<div class="sidebar" id="sidebar">
+ <div class="sideHead">🏗️ YASIN INFRA MENU</div>
+ <button class="sideBtn" onclick="go('details')">👤 Client Details</button>
+ <button class="sideBtn" onclick="go('full')">🏠 Full Construction</button>
+ <button class="sideBtn" onclick="go('rcc')">🏗️ RCC काम</button>
+ <button class="sideBtn" onclick="go('items')">🛒 Item Estimate</button>
+ <button class="sideBtn" onclick="go('estimate')">💰 Total Estimate</button>
+ <button class="sideBtn" onclick="makeBill()">🧾 Final Bill</button>
+ <button class="sideBtn" onclick="toggleMenu()">✖ बंद करें</button>
+</div>
 <div id="home">
-<div class="card">
-<h2>📋 Client / Site Details</h2>
-<label>Client Ka Naam</label><input id="client" placeholder="e.g. Sheikh Sahab">
+<div class="card" id="details">
+<h2>👤 CLIENT / SITE DETAILS</h2>
+<label>Client का नाम</label><input id="client" placeholder="Client Name">
 <label>Site Location</label><input id="site" value="Hasegaon">
-<label>Plot Size (sq.ft)</label><input id="plot" type="number" placeholder="e.g. 1200">
-<label>Mobile No.</label><input id="mobile" type="number" placeholder="e.g. 98XXXXXXX">
-<label>Kaam Ki Category</label><div id="cats" style="margin-top:8px"></div>
-<div class="row"><div><label>L x W (ft)</label><input id="lw" placeholder="e.g. 30x40"></div><div><label>Rate ₹/sqft</label><input id="rateSqft" type="number" value="1450"></div></div>
-<label>Apna Margin %</label><input id="margin" type="number" value="10">
+<div class="row"><div><label>Mobile Number</label><input id="mobile" type="tel" placeholder="Mobile"></div><div><label>Plot Size Sq.ft</label><input id="plot" type="number" placeholder="Area"></div></div>
+<label>काम की Category</label><select id="category"><option>Full Construction</option><option>RCC Construction</option><option>Item Estimate</option></select>
+<label>अपना Margin %</label><input id="margin" type="number" value="0">
 </div>
-<div class="card">
-<h2>🛒 Item List</h2>
-<p class="small">Qty badlo, rate apne aap badal jayega. Naya item bhi jod sakte ho.</p>
-<button class="btn btn-add" onclick="openAdd()">+ NEW ITEM ADD KARO</button>
-<button class="btn btn-d" onclick="resetCustom()">↺ Custom Item Delete Karke Original Wapas Lao</button>
-<div id="list" style="margin-top:12px"></div>
+<div class="card" id="full">
+<h2>🏠 FULL CONSTRUCTION</h2><p class="small">Quality चुनें और क्षेत्रफल डालें। बिल अपने आप बनेगा।</p>
+<div class="priceBtns">
+<button id="basicBtn" onclick="chooseQuality('Basic',1600)">BASIC<br>₹1600</button>
+<button id="standardBtn" onclick="chooseQuality('Standard',2000)">STANDARD<br>₹2000</button>
+<button id="highBtn" onclick="chooseQuality('High Quality',2600)">HIGH QUALITY<br>₹2600</button>
 </div>
-<div class="card"><h2>💰 Estimate</h2><div id="est"></div><button class="btn btn-y" onclick="showBill()">➡️ BILL / SUMMARY DEKHO</button></div>
+<label>Construction Quality</label><input id="quality" value="Basic" readonly>
+<label>Rate ₹ / Sq.ft (बदल सकते हैं)</label><input id="fullRate" type="number" value="1600" oninput="calc()">
+<label>कुल क्षेत्रफल (Sq.ft)</label><input id="fullArea" type="number" placeholder="उदाहरण: 1000" oninput="calc()">
+<div class="result"><p>Quality: <span id="qname">Basic</span></p><p>Area: <span id="qarea">0</span> Sq.ft</p><p>Rate: ₹<span id="qrate">1600</span></p><p>Construction Amount: ₹<span id="fullAmount">0</span></p><div class="final">₹ <span id="fullFinal">0</span></div></div>
 </div>
-<div id="billPage" class="hidden">
-<div class="card"><h2>🧾 FINAL BILL - YASIN INFRA</h2><div id="bill"></div>
-<button class="btn btn-g" onclick="shareWA()">📲 WhatsApp Pe Bhejo</button>
-<button class="btn btn-d" onclick="backHome()">⬅️ Wapas Edit Karo</button>
-<button class="btn btn-r" onclick="if(confirm('Sab clear kar du?')){localStorage.clear();location.reload()}">🗑️ Sab Clear Karo</button>
-</div></div>
-<div id="addModal" class="modal hidden"><div>
-<h2>+ Naya Item Jodo</h2><p class="small">Ye item isi phone me save rahega.</p>
-<label>Item Ka Naam</label><input id="newName" placeholder="e.g. POP Work">
-<label>Unit</label><select id="newUnit"><option value="sq.ft">sq.ft</option><option value="nos">nos</option><option value="rft">rft</option><option value="bag">bag</option><option value="kg">kg</option><option value="lot">lot</option><option value="cum">cum</option></select>
-<label>Rate ₹ (per unit)</label><input id="newRate" type="number" placeholder="e.g. 45">
-<label>Qty (default 1)</label><input id="newQty" type="number" value="1">
-<button class="btn btn-g" onclick="saveNewItem()">✅ SAVE KARO</button>
-<button class="btn btn-d" onclick="closeAdd()">Cancel</button>
-</div></div>
+
+<div class="card" id="rcc">
+<h2>🏗️ RCC / बांधकाम काम</h2><p class="small">Upar jesa hi hai. Kaam chuno, Sq.ft dalo, Bill apne aap banega.</p>
+<div class="priceBtns">
+<button id="rccBaseBtn" onclick="chooseRcc('Basement',150)">BASEMENT<br>₹150</button>
+<button id="rccChhatBtn" onclick="chooseRcc('Chhat Level',300)">CHHAT LEVEL<br>₹300</button>
+<button id="rccPuraBtn" onclick="chooseRcc('Pura Kaam',500)">PURA KAAM<br>₹500</button>
+</div>
+<label>RCC Kaam</label><input id="rccName" value="Basement" readonly>
+<label>Rate ₹ / Sq.ft - FIX</label><input id="rccRate" type="number" value="150" readonly>
+<label>Sq.ft डालो - Bas Yahi Dalna Hai</label><input id="rccArea" type="number" placeholder="उदाहरण: 1000" oninput="calc()">
+<div class="result"><p>Kaam: <span id="rccQname">Basement</span></p><p>Area: <span id="rccQarea">0</span> Sq.ft</p><p>Rate: ₹<span id="rccQrate">150</span></p><p>RCC Amount: ₹<span id="rccAmount">0</span></p><div class="final">₹ <span id="rccFinal">0</span></div></div>
+</div>
+
+<div class="card" id="items">
+<h2>🛒 ITEM ESTIMATE - Dar Patrak</h2><p class="small">Har item upar jesa hai. Rate FIX hai. Jaha Sq.ft hai waha Sq.ft, jaha Brass hai waha Brass, jaha Nag hai waha Nag.</p>
+<button class="btn green" onclick="openAdd()">+ NEW ITEM ADD KARO</button><div id="itemList"></div>
+<div class="result"><p>Saare Kaam Ka Total: ₹<span id="itemTotal">0</span></p><div class="final">TOTAL: ₹<span id="itemGrand">0</span></div></div>
+</div>
+<div class="card" id="estimate">
+<h2>💰 TOTAL ESTIMATE</h2><label>बिल का प्रकार चुनें</label><select id="billMode" onchange="calc()"><option value="full">Full Construction</option><option value="rcc">RCC Construction</option><option value="items">Item Estimate - Dar Patrak</option></select><div id="summary"></div>
+<p class="small">NOTE: Khudai Party Karegi | Designer Plaster Extra | Har 10 futala 25% waadh rahil</p>
+</div>
+<div id="billPage" class="hidden"><div class="card"><h2>🧾 FINAL BILL</h2><div id="bill"></div><button class="btn green" onclick="shareWA()">📲 WhatsApp Bill</button><button class="btn gold" onclick="window.print()">🖨️ Print / PDF</button><button class="btn dark" onclick="backHome()">⬅️ वापस जाएं</button></div></div>
+</div>
+<div id="addModal" class="sidebar" style="left:auto;right:0;transform:translateX(110%);width:320px">
+<div class="sideHead">NEW ITEM ADD</div><label>Item Name</label><input id="newName" placeholder="Item Name"><label>Unit</label><select id="newUnit"><option>ब्रास</option><option>फुट</option><option>नग</option><option>स्के.फुट</option><option>sq.ft</option><option>cum</option><option>kg</option><option>bag</option><option>nos</option><option>rft</option><option>lot</option></select><label>Rate ₹</label><input id="newRate" type="number"><label>Quantity</label><input id="newQty" type="number" value="1"><button class="btn green" onclick="saveNew()">SAVE ITEM</button><button class="btn dark" onclick="closeAdd()">CANCEL</button>
+</div>
+</div>
+
+<div id="v15" class="hidden"><div class="card"><h2>V15 - Purana Wala</h2><p>Tera purana V15 yaha rahega.</p></div></div>
+<div id="v16" class="hidden"><div class="card"><h2>V16 - Purana Wala</h2><p>Tera purana V16 yaha rahega.</p></div></div>
+
+<footer>© 2026 YASIN INFRA DEVELOPERS<br>HASEGAON • V27 FINAL<br>BLACK • GOLD • DREAM • PLAN • BUILD</footer>
+
 <script>
-let DEFAULT_ITEMS=[
-{id:'exc',name:'Excavation / Khudai',unit:'cum',rate:120},
-{id:'pcc',name:'PCC 1:4:8 (100mm)',unit:'sq.ft',rate:28},
-{id:'rcc_foot',name:'RCC Footing M20',unit:'cum',rate:6800},
-{id:'rcc_col',name:'RCC Column M20',unit:'cum',rate:9800},
-{id:'rcc_beam',name:'RCC Beam / Slab M20',unit:'cum',rate:9200},
-{id:'rcc_chhat',name:'RCC Chhat / Slab (incl. shuttering)',unit:'sq.ft',rate:185},
-{id:'steel',name:'Steel / Sariya Fe500',unit:'kg',rate:62},
-{id:'brick',name:'Brick Work 9" (1:6)',unit:'sq.ft',rate:145},
-{id:'brick4',name:'Brick Work 4.5" Partition',unit:'sq.ft',rate:78},
-{id:'plaster_in',name:'Plaster Inside 1:6 (12mm)',unit:'sq.ft',rate:32},
-{id:'plaster_out',name:'Plaster Outside 1:4 + Waterproof',unit:'sq.ft',rate:42},
-{id:'floor',name:'Flooring - Vitrified Tiles',unit:'sq.ft',rate:95},
-{id:'toilet_tile',name:'Toilet / Bathroom Tiles',unit:'sq.ft',rate:110},
-{id:'paint',name:'Paint - Putty + Primer + 2 Coat',unit:'sq.ft',rate:28},
-{id:'putty',name:'Wall Putty + Primer Only',unit:'sq.ft',rate:14},
-{id:'plumbing',name:'Plumbing Point + Fitting',unit:'nos',rate:2800},
-{id:'electrical',name:'Electrical Point + Wiring',unit:'nos',rate:950},
-{id:'door',name:'Door - Flush Door + Frame',unit:'nos',rate:8500},
-{id:'window',name:'Window - Aluminium Sliding',unit:'sq.ft',rate:420},
-{id:'waterproof',name:'Waterproofing - Terrace + Toilet',unit:'sq.ft',rate:38},
-{id:'misc',name:'Misc / Other Work',unit:'lot',rate:5000},
+function showVer(id,btn){ ['v27','v15','v16'].forEach(function(v){document.getElementById(v).classList.add('hidden')}); document.getElementById(id).classList.remove('hidden'); ['bV27','bV15','bV16'].forEach(function(b){document.getElementById(b).classList.remove('on')}); document.getElementById(btn).classList.add('on'); window.scrollTo(0,0); }
+const $=id=>document.getElementById(id);
+const num=id=>{let el=$(id); if(!el) return 0; return Math.max(0,parseFloat(el.value)||0);};
+const money=n=>Math.round(n).toLocaleString('en-IN');
+let quality='Basic';
+let rccName='Basement';
+let items=[
+{id:'1',name:'1. बेड काँक्रीट',unit:'ब्रास',rate:1700,qty:0},
+{id:'2',name:'2. कॉलम / बीम',unit:'फुट',rate:150,qty:0},
+{id:'3',name:'3. बेड काँक्रीट सलाई बांधकाम',unit:'ब्रास',rate:2200,qty:0},
+{id:'4',name:'4. फूटिंग',unit:'नग',rate:2000,qty:0},
+{id:'5',name:'5. कूपिंग',unit:'फुट',rate:80,qty:0},
+{id:'6',name:'6. लेंटर लाफ्ट',unit:'फुट',rate:110,qty:0},
+{id:'7',name:'7. छत',unit:'ब्रास',rate:8000,qty:0},
+{id:'8',name:'8. R.C.C टप्पे',unit:'नग',rate:700,qty:0},
+{id:'9',name:'9. R.C.C फोल्डिंग टप्पे',unit:'नग',rate:1350,qty:0},
+{id:'10',name:'10. स्लब छत',unit:'फुट',rate:140,qty:0},
+{id:'11',name:'11. पोटिशन',unit:'फुट',rate:110,qty:0},
+{id:'12',name:'12. पोट भीम',unit:'फुट',rate:2300,qty:0},
+{id:'14',name:'14. बांधकाम',unit:'ब्रास',rate:2300,qty:0},
+{id:'17',name:'17. गलता पट्टी',unit:'फुट',rate:110,qty:0},
+{id:'18',name:'18. छर्र गिलावा',unit:'फुट',rate:150,qty:0},
+{id:'19',name:'19. मोल्डिंग',unit:'फुट',rate:80,qty:0},
+{id:'20',name:'20. बिल्टप वर्क',unit:'स्के.फुट',rate:300,qty:0}
 ];
-let customItems=JSON.parse(localStorage.getItem('yid_v26_custom')||'[]');
-let ITEMS=[...DEFAULT_ITEMS,...customItems];
-let CATS=['Full Construction','Only Structure','Only Finishing','Repair / Renovation'];
-let selCat='Full Construction';
-let state=JSON.parse(localStorage.getItem('yid_v26')||'{}');
-function save(){let d={client:val('client'),site:val('site'),plot:val('plot'),mobile:val('mobile'),lw:val('lw'),rateSqft:val('rateSqft'),margin:val('margin'),cat:selCat,qtys:{}};ITEMS.forEach(it=>{let e=document.getElementById('q_'+it.id);if(e)d.qtys[it.id]=e.value});localStorage.setItem('yid_v26',JSON.stringify(d))}
-function val(id){let e=document.getElementById(id);return e?e.value:''}
-function setVal(id,v){let e=document.getElementById(id);if(e&&v!==undefined)e.value=v}
-function renderCats(){document.getElementById('cats').innerHTML=CATS.map(c=>`<span class="chip ${c===selCat?'on':''}" onclick="selCat='${c}';save();renderCats();calc()">${c}</span>`).join('')}
-function renderItems(){let h='';ITEMS.forEach((it,i)=>{let q=(state.qtys&&state.qtys[it.id])||0;let isCustom=it.id.startsWith('custom_');h+=`<div class="item">${isCustom?`<button class="del" onclick="deleteItem('${it.id}')">×</button>`:''}<b>${i+1}. ${it.name}</b><small>${it.unit} • ₹${it.rate}/${it.unit} ${isCustom?'• <span style="color:#4ade80">Tumhara Item</span>':''}</small><div class="price">₹ ${(q*it.rate).toLocaleString('en-IN')}</div><div class="qtybox"><button onclick="chg('${it.id}',-1)">−</button><input id="q_${it.id}" type="number" value="${q}" oninput="calc()"><button onclick="chg('${it.id}',1)">+</button><span style="font-size:12px;color:#94a3b8">${it.unit}</span></div></div>`});document.getElementById('list').innerHTML=h}
-function chg(id,d){let e=document.getElementById('q_'+id);e.value=Math.max(0,(parseFloat(e.value)||0)+d);calc()}
-function openAdd(){document.getElementById('addModal').classList.remove('hidden')}
-function closeAdd(){document.getElementById('addModal').classList.add('hidden')}
-function saveNewItem(){let n=document.getElementById('newName').value.trim();let r=parseFloat(document.getElementById('newRate').value)||0;let u=document.getElementById('newUnit').value;let q=parseFloat(document.getElementById('newQty').value)||1;if(!n){alert('Naam to likho bhai!');return}if(!r){alert('Rate likho!');return}let nid='custom_'+Date.now();let newItem={id:nid,name:n,unit:u,rate:r};customItems.push(newItem);ITEMS.push(newItem);localStorage.setItem('yid_v26_custom',JSON.stringify(customItems));if(!state.qtys)state.qtys={};state.qtys[nid]=q;document.getElementById('newName').value='';document.getElementById('newRate').value='';document.getElementById('newQty').value='1';closeAdd();renderItems();calc();alert('Ho gaya! Item jod diya ✅')}
-function deleteItem(id){if(!confirm('Ye item delete kar du?'))return;customItems=customItems.filter(x=>x.id!==id);ITEMS=ITEMS.filter(x=>x.id!==id);localStorage.setItem('yid_v26_custom',JSON.stringify(customItems));renderItems();calc()}
-function resetCustom(){if(!confirm('Saare tumhare jode hue item delete karke original 21 wapas lau?'))return;customItems=[];localStorage.removeItem('yid_v26_custom');ITEMS=[...DEFAULT_ITEMS];renderItems();calc()}
-function calc(){let total=0,rows='';ITEMS.forEach(it=>{let e=document.getElementById('q_'+it.id);let q=parseFloat(e?e.value:0)||0;let amt=q*it.rate;total+=amt;if(q>0)rows+=`<tr><td>${it.name}</td><td class="right">${q} ${it.unit}</td><td class="right">₹${amt.toLocaleString('en-IN')}</td></tr>`});let plot=parseFloat(val('plot'))||0;let rsq=parseFloat(val('rateSqft'))||0;let mg=parseFloat(val('margin'))||0;let base=plot*rsq;let useBase=(selCat==='Full Construction'&&plot>0)?base:total;let marginAmt=useBase*mg/100;let grand=useBase+marginAmt;document.getElementById('est').innerHTML=`<table>${rows||'<tr><td>Abhi koi qty nahi dali</td></tr>'}<tr><td><b>Material + Labour Total</b></td><td></td><td class="right"><b>₹${useBase.toLocaleString('en-IN')}</b></td></tr><tr><td>Margin (${mg}%)</td><td></td><td class="right">₹${marginAmt.toLocaleString('en-IN')}</td></tr></table><div class="totalbox"><p>GRAND TOTAL</p><h3>₹ ${grand.toLocaleString('en-IN')}</h3><p>${selCat} • ${plot||0} sq.ft</p></div>`;window._grand=grand;window._total=useBase;window._margin=marginAmt;save()}
-function showBill(){calc();let c=val('client')||'Client';let s=val('site')||'Hasegaon';let p=val('plot')||'-';let m=val('mobile')||'-';let rows='';ITEMS.forEach(it=>{let e=document.getElementById('q_'+it.id);let q=parseFloat(e?e.value:0)||0;if(q>0)rows+=`<tr><td>${it.name}</td><td class="right">${q} ${it.unit}</td><td class="right">₹${(q*it.rate).toLocaleString('en-IN')}</td></tr>`});document.getElementById('bill').innerHTML=`<p><b>Client:</b> ${c}<br><b>Site:</b> ${s}<br><b>Plot:</b> ${p} sq.ft • <b>Mobile:</b> ${m}<br><b>Kaam:</b> ${selCat}</p><table><tr><th>Item</th><th class="right">Qty</th><th class="right">Amount</th></tr>${rows}<tr><td><b>Sub Total</b></td><td></td><td class="right"><b>₹${window._total.toLocaleString('en-IN')}</b></td></tr><tr><td>Margin</td><td></td><td class="right">₹${window._margin.toLocaleString('en-IN')}</td></tr></table><div class="totalbox"><p>GRAND TOTAL</p><h3>₹ ${window._grand.toLocaleString('en-IN')}</h3><p>YASIN INFRA DEVELOPERS - HASEGAON</p></div>`;document.getElementById('home').classList.add('hidden');document.getElementById('billPage').classList.remove('hidden');window.scrollTo(0,0)}
-function backHome(){document.getElementById('billPage').classList.add('hidden');document.getElementById('home').classList.remove('hidden')}
-function shareWA(){let txt=`*YASIN INFRA DEVELOPERS - ESTIMATE*%0A%0AClient: ${val('client')}%0ASite: ${val('site')}%0APlot: ${val('plot')} sq.ft%0AKaam: ${selCat}%0A%0A`;ITEMS.forEach(it=>{let e=document.getElementById('q_'+it.id);let q=parseFloat(e?e.value:0)||0;if(q>0)txt+=`${it.name} - ${q} ${it.unit} = Rs ${(q*it.rate).toLocaleString('en-IN')}%0A`});txt+=`%0ASub Total: Rs ${window._total.toLocaleString('en-IN')}%0AMargin: Rs ${window._margin.toLocaleString('en-IN')}%0A*GRAND TOTAL: Rs ${window._grand.toLocaleString('en-IN')}*`;window.open(`https://wa.me/${val('mobile')||''}?text=${txt}`,'_blank')}
-setVal('client',state.client);setVal('site',state.site||'Hasegaon');setVal('plot',state.plot);setVal('mobile',state.mobile);setVal('lw',state.lw);setVal('rateSqft',state.rateSqft||1450);setVal('margin',state.margin||10);if(state.cat)selCat=state.cat;
-renderCats();renderItems();calc();
-['client','site','plot','mobile','lw','rateSqft','margin'].forEach(id=>{let e=document.getElementById(id);if(e)e.addEventListener('input',calc)});
+let totals={full:0,rcc:0,items:0,grand:0,margin:0,base:0};
+function toggleMenu(){ $('sidebar').classList.toggle('show'); $('overlay').classList.toggle('show'); }
+function go(id){ $('sidebar').classList.remove('show'); $('overlay').classList.remove('show'); $(id).scrollIntoView({behavior:'smooth'}); }
+function chooseQuality(name,rate){ quality=name; $('quality').value=name; $('fullRate').value=rate; ['basicBtn','standardBtn','highBtn'].forEach(id=>$(id).classList.remove('active')); $(name==='Basic'?'basicBtn':name==='Standard'?'standardBtn':'highBtn').classList.add('active'); calc(); }
+function chooseRcc(name,rate){ rccName=name; $('rccName').value=name; $('rccRate').value=rate; ['rccBaseBtn','rccChhatBtn','rccPuraBtn'].forEach(id=>$(id).classList.remove('active')); $(name==='Basement'?'rccBaseBtn':name==='Chhat Level'?'rccChhatBtn':'rccPuraBtn').classList.add('active'); calc(); }
+function renderItems(){ $('itemList').innerHTML=items.map((it)=>`<div class="item">${it.custom?`<button class="del" onclick="deleteItem('${it.id}')">×</button>`:''}<b>${it.name}</b><label>Rate ₹ / ${it.unit} - FIX (Dar Patrak wala)</label><input type="number" value="${it.rate}" readonly><label>${it.unit} डालो - Bas Yahi Dalna Hai</label><input type="number" min="0" value="${it.qty}" placeholder="0 dalo" oninput="changeItem('${it.id}',this.value)"><div class="result"><p>Kaam: ${it.name}</p><p>Qty: <span id="qarea-${it.id}">${it.qty}</span> ${it.unit}</p><p>Rate: ₹<span id="qrate-${it.id}">${money(it.rate)}</span></p><p>Amount: ₹<span id="amt-${it.id}">${money(it.qty*it.rate)}</span></p><div class="final">₹ <span id="final-${it.id}">${money(it.qty*it.rate)}</span></div></div></div>`).join(''); }
+function changeItem(id,value){ let it=items.find(x=>x.id===id); if(!it) return; it.qty=Math.max(0,parseFloat(value)||0); let a=$('qarea-'+id); if(a) a.textContent=it.qty; let b=$('amt-'+id); if(b) b.textContent=money(it.qty*it.rate); let c=$('final-'+id); if(c) c.textContent=money(it.qty*it.rate); calc(false); }
+function openAdd(){ $('addModal').style.transform='translateX(0)'; }
+function closeAdd(){ $('addModal').style.transform='translateX(110%)'; }
+function saveNew(){ let name=$('newName').value.trim(); let rate=parseFloat($('newRate').value)||0; let qty=parseFloat($('newQty').value)||1; if(!name||rate<=0){alert('Item Name और Rate डालें');return;} items.push({id:'custom_'+Date.now(),name,unit:$('newUnit').value,rate,qty,custom:true}); $('newName').value=''; $('newRate').value=''; $('newQty').value=1; closeAdd();renderItems();calc(); }
+function deleteItem(id){ if(!confirm('Item Delete करें?'))return; items=items.filter(x=>x.id!==id); renderItems();calc(); }
+function calc(refresh=true){
+ let area=num('fullArea'); let full=area*num('fullRate');
+ let rccArea=num('rccArea'); let rccRate=num('rccRate'); let rcc=rccArea*rccRate;
+ let itemTotal=items.reduce((s,x)=>s+x.qty*x.rate,0);
+ $('qname').textContent=quality; $('qarea').textContent=money(area); $('qrate').textContent=money(num('fullRate')); $('fullAmount').textContent=money(full); $('fullFinal').textContent=money(full);
+ $('rccQname').textContent=rccName; $('rccQarea').textContent=money(rccArea); $('rccQrate').textContent=money(rccRate); $('rccAmount').textContent=money(rcc); $('rccFinal').textContent=money(rcc);
+ $('itemTotal').textContent=money(itemTotal); $('itemGrand').textContent=money(itemTotal);
+ if(refresh)renderItems();
+ let mode=$('billMode').value; let base=mode==='full'?full:mode==='rcc'?rcc:itemTotal; let mg=num('margin'); let margin=base*mg/100; let grand=base+margin;
+ totals={full,rcc,items:itemTotal,grand,margin,base,mode};
+ $('summary').innerHTML=`<div class="result"><p>काम: ${mode==='full'?'Full Construction':mode==='rcc'?'RCC Construction':'Item Estimate - Dar Patrak'}</p><p>Subtotal: ₹${money(base)}</p><p>Margin (${mg}%): ₹${money(margin)}</p><div class="final">FINAL: ₹${money(grand)}</div></div>`;
+ save();
+}
+function makeBill(){
+ calc(); let client=$('client').value||'Client'; let site=$('site').value||'Hasegaon'; let mode=totals.mode; let detail='';
+ if(mode==='full'){ detail=`<tr><td>${quality} Construction</td><td>${num('fullArea')} Sq.ft</td><td>₹${money(totals.full)}</td></tr>`; }
+ else if(mode==='rcc'){ detail=`<tr><td>${rccName} - RCC</td><td>${num('rccArea')} Sq.ft × ₹${money(num('rccRate'))}</td><td>₹${money(totals.rcc)}</td></tr>`; }
+ else{ detail=items.filter(x=>x.qty>0).map(x=>`<tr><td>${x.name}</td><td>${x.qty} ${x.unit} × ₹${money(x.rate)}</td><td>₹${money(x.qty*x.rate)}</td></tr>`).join(''); }
+ $('bill').innerHTML=`<p><b>Client:</b> ${safe(client)}<br><b>Site:</b> ${safe(site)}<br><b>Mobile:</b> ${safe($('mobile').value)}<br><b>Mobile: 9067580027</b><br><b>Date:</b> ${new Date().toLocaleDateString('en-IN')}</p><table><tr><th>काम</th><th>Qty / Rate</th><th>Amount</th></tr>${detail}</table><div class="result"><p>Subtotal: ₹${money(totals.base)}</p><p>Margin: ₹${money(totals.margin)}</p><div class="final">FINAL: ₹${money(totals.grand)}</div><p style="text-align:center">YASIN INFRA WORK - Bhusni Road, Hasegaon</p><p class="small" style="text-align:center">NOTE: Khudai Party Karegi | Designer Plaster Extra</p></div>`;
+ $('home').classList.add('hidden'); $('billPage').classList.remove('hidden'); window.scrollTo(0,0);
+}
+function safe(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function backHome(){ $('billPage').classList.add('hidden'); $('home').classList.remove('hidden'); }
+function shareWA(){ let text=`YASIN INFRA DEVELOPERS - ESTIMATE\nClient: ${$('client').value}\nSite: ${$('site').value}\nकाम: ${totals.mode}\nSubtotal: Rs ${money(totals.base)}\nMargin: Rs ${money(totals.margin)}\nFINAL BILL: Rs ${money(totals.grand)}`; window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank'); }
+function save(){ let data={client:$('client').value,site:$('site').value,mobile:$('mobile').value,plot:$('plot').value,margin:$('margin').value,fullArea:$('fullArea').value,fullRate:$('fullRate').value,rccArea:$('rccArea').value,rccRate:$('rccRate').value,quality,rccName,items,billMode:$('billMode').value}; localStorage.setItem('yid_v27',JSON.stringify(data)); }
+function load(){ try{ let d=JSON.parse(localStorage.getItem('yid_v27')||'null'); if(!d)return; Object.keys(d).forEach(k=>{ if($(k)&&typeof d[k]!=='object')$(k).value=d[k]; }); quality=d.quality||'Basic'; rccName=d.rccName||'Basement'; if(Array.isArray(d.items) && d.items.length && d.items[0].name && d.items[0].name.includes('बेड')) items=d.items; }catch(e){} }
+load(); renderItems(); chooseQuality(quality,parseFloat($('fullRate').value)||1600); chooseRcc(rccName,parseFloat($('rccRate').value)||150);
+['client','site','mobile','plot','margin','fullArea','fullRate','rccArea','billMode','category'].forEach(id=>{ let el=$(id); if(el){ el.addEventListener('input',()=>calc()); el.addEventListener('change',()=>calc()); } });
+calc();
 </script>
 </body>
 </html>
