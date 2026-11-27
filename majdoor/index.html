@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YASIN MAJDOOR HISAB PRO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#eee;font-family:Arial,sans-serif}
+header{background:#080808;padding:17px;border-bottom:2px solid #c99b42;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{color:#e6b95c;font-size:21px;font-weight:bold}
+.sub{font-size:11px;color:#aaa;margin-top:4px}
+header span{color:#e6b95c;font-size:12px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#191919;position:sticky;top:0;z-index:5}
+button{border:0;border-radius:6px;padding:11px;background:#c99b42;color:#111;font-weight:bold;cursor:pointer}
+nav button{white-space:nowrap;background:#292929;color:#eee}
+nav button.active{background:#c99b42;color:#111}
+main{padding:13px;max-width:1100px;margin:auto}
+h2{color:#e6b95c;font-size:19px}
+h3{font-size:15px;color:#e6b95c}
+.card{background:#1c1c1c;border:1px solid #373737;border-radius:10px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#202020;padding:14px;border-radius:9px;border:1px solid #4b3a20}
+.stat small{color:#bbb}
+.stat strong{display:block;color:#e6b95c;font-size:22px;margin-top:9px}
+input,select,textarea{width:100%;padding:12px;margin:5px 0 12px;background:#101010;color:#fff;border:1px solid #555;border-radius:6px;font-size:15px}
+label{font-size:13px;color:#ccc}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1}
+.btn-edit{background:#d5a842}
+.btn-delete{background:#a93636;color:white}
+.btn-gray{background:#444;color:white}
+.btn-green{background:#278653;color:white}
+button:disabled{opacity:.5}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:10px;border-bottom:1px solid #444;text-align:left;font-size:13px}
+th{color:#e6b95c}
+.table-wrap{overflow-x:auto}
+.actions{display:flex;gap:5px}
+.actions button{padding:7px 9px;font-size:12px}
+.hidden{display:none!important}
+.notice{color:#aaa;font-size:12px;line-height:1.6}
+.total{color:#e6b95c;font-weight:bold}
+footer{text-align:center;color:#9a793e;padding:20px;font-size:12px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#278653;color:white;padding:12px 20px;border-radius:8px;display:none;z-index:20}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}main{padding:22px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="brand">YASIN INFRA DEVELOPERS</div>
+  <div class="sub">MAJDOOR HISAB PRO • LABOUR MANAGEMENT</div>
+ </div>
+ <span>● OFFLINE</span>
+</header>
+
+<nav>
+ <button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
+ <button onclick="showPage('workers',this)">मजदूर</button>
+ <button onclick="showPage('attendance',this)">हाजिरी</button>
+ <button onclick="showPage('payments',this)">पेमेंट</button>
+ <button onclick="showPage('reports',this)">रिपोर्ट</button>
+ <button onclick="showPage('history',this)">हिस्ट्री</button>
+ <button onclick="showPage('settings',this)">सेटिंग</button>
+</nav>
+
+<main>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+<h2>📊 Dashboard</h2>
+<div class="grid">
+ <div class="stat"><small>कुल मजदूर</small><strong id="sWorkers">0</strong></div>
+ <div class="stat"><small>आज उपस्थित</small><strong id="sPresent">0</strong></div>
+ <div class="stat"><small>कुल मजदूरी</small><strong id="sWage">₹0</strong></div>
+ <div class="stat"><small>कुल भुगतान</small><strong id="sPaid">₹0</strong></div>
+</div>
+<div class="grid" style="margin-top:10px">
+ <div class="stat"><small>बाकी भुगतान</small><strong id="sBalance">₹0</strong></div>
+ <div class="stat"><small>आज का OT</small><strong id="sOT">0 घंटे</strong></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h3>आज की जानकारी</h3>
+<p id="todayText"></p>
+<button onclick="showPage('attendance')">+ आज की हाजिरी लगाएं</button>
+</div>
+<div class="card">
+<h3>Quick Menu</h3>
+<div class="grid">
+<button onclick="showPage('workers')">+ मजदूर जोड़ें</button>
+<button onclick="showPage('payments')">+ पेमेंट दर्ज करें</button>
+<button onclick="showPage('reports')">रिपोर्ट देखें</button>
+<button onclick="showPage('history')">बदलाव हिस्ट्री</button>
+</div>
+</div>
+</section>
+
+<!-- WORKERS -->
+<section id="workers" class="hidden">
+<h2>👷 मजदूर रजिस्टर</h2>
+<div class="card">
+<h3 id="workerTitle">नया मजदूर जोड़ें</h3>
+<input type="hidden" id="workerId">
+<label>मजदूर का नाम</label>
+<input id="wName" placeholder="पूरा नाम">
+<label>मोबाइल नंबर</label>
+<input id="wPhone" type="tel" placeholder="मोबाइल नंबर">
+<label>साइट / काम का नाम</label>
+<input id="wSite" placeholder="साइट का नाम">
+<label>रोज की मजदूरी (₹)</label>
+<input id="wRate" type="number" min="0" placeholder="जैसे 600">
+<div class="row">
+<button onclick="saveWorker()">सेव करें</button>
+<button class="btn-gray" onclick="clearWorker()">नया / कैंसिल</button>
+</div>
+</div>
+<div class="card">
+<h3>मजदूरों की सूची</h3>
+<input id="workerSearch" placeholder="नाम से खोजें..." oninput="renderWorkers()">
+<div class="table-wrap">
+<table>
+<thead><tr><th>नाम</th><th>मोबाइल / साइट</th><th>रेट</th><th>Action</th></tr></thead>
+<tbody id="workerRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- ATTENDANCE -->
+<section id="attendance" class="hidden">
+<h2>📅 हाजिरी रजिस्टर</h2>
+<div class="card">
+<h3>हाजिरी दर्ज करें / Edit करें</h3>
+<input type="hidden" id="attId">
+<label>तारीख</label>
+<input type="date" id="attDate">
+<label>मजदूर चुनें</label>
+<select id="attWorker"></select>
+<label>हाजिरी</label>
+<select id="attStatus">
+<option value="1">पूरा दिन</option>
+<option value="0.5">आधा दिन</option>
+<option value="0">गैरहाजिर</option>
+</select>
+<label>ओवरटाइम घंटे</label>
+<input type="number" id="attOT" min="0" step="0.5" value="0">
+<label>प्रति घंटे OT रेट (₹)</label>
+<input type="number" id="attOTRate" min="0" value="0">
+<label>साइट / टिप्पणी</label>
+<input id="attNote" placeholder="साइट का नाम या जानकारी">
+<div class="row">
+<button onclick="saveAttendance()">हाजिरी सेव करें</button>
+<button class="btn-gray" onclick="clearAttendance()">कैंसिल</button>
+</div>
+<p class="notice">मजदूरी = दैनिक रेट × हाजिरी + OT घंटे × OT रेट</p>
+</div>
+<div class="card">
+<h3>हाजिरी रिकॉर्ड</h3>
+<label>तारीख के अनुसार</label>
+<input type="date" id="attFilter" onchange="renderAttendance()">
+<div class="table-wrap">
+<table>
+<thead><tr><th>नाम</th><th>हाजिरी</th><th>OT</th><th>मजदूरी</th><th>Action</th></tr></thead>
+<tbody id="attRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- PAYMENTS -->
+<section id="payments" class="hidden">
+<h2>💰 पेमेंट और एडवांस</h2>
+<div class="card">
+<h3 id="payTitle">नया पेमेंट दर्ज करें</h3>
+<input type="hidden" id="payId">
+<label>तारीख</label>
+<input type="date" id="payDate">
+<label>मजदूर</label>
+<select id="payWorker"></select>
+<label>पेमेंट का प्रकार</label>
+<select id="payType">
+<option value="payment">मजदूरी भुगतान</option>
+<option value="advance">एडवांस / पेशगी</option>
+</select>
+<label>रकम (₹)</label>
+<input type="number" id="payAmount" min="0" placeholder="रकम">
+<label>भुगतान का तरीका</label>
+<select id="payMode">
+<option>Cash</option>
+<option>UPI</option>
+<option>Bank</option>
+</select>
+<label>टिप्पणी</label>
+<input id="payNote" placeholder="भुगतान की जानकारी">
+<div class="row">
+<button onclick="savePayment()">पेमेंट सेव करें</button>
+<button class="btn-gray" onclick="clearPayment()">कैंसिल</button>
+</div>
+</div>
+<div class="card">
+<h3>पेमेंट रिकॉर्ड</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>तारीख</th><th>नाम</th><th>प्रकार</th><th>रकम</th><th>Action</th></tr></thead>
+<tbody id="payRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- REPORTS -->
+<section id="reports" class="hidden">
+<h2>📈 मजदूरी रिपोर्ट</h2>
+<div class="card">
+<label>महीना चुनें</label>
+<input type="month" id="reportMonth" onchange="renderReports()">
+<div class="grid">
+ <div class="stat"><small>महीने की मजदूरी</small><strong id="rWage">₹0</strong></div>
+ <div class="stat"><small>भुगतान / एडवांस</small><strong id="rPaid">₹0</strong></div>
+ <div class="stat"><small>बाकी रकम</small><strong id="rBalance">₹0</strong></div>
+ <div class="stat"><small>हाजिरी दिन</small><strong id="rDays">0</strong></div>
+</div>
+<h3>मजदूर के अनुसार हिसाब</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>नाम</th><th>दिन</th><th>मजदूरी</th><th>भुगतान</th><th>बाकी</th></tr></thead>
+<tbody id="reportRows"></tbody>
+</table>
+</div>
+<div class="row">
+<button onclick="exportCSV()">Excel / CSV डाउनलोड</button>
+<button class="btn-gray" onclick="window.print()">Print / PDF</button>
+</div>
+</div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="hidden">
+<h2>🛡️ बदलाव की हिस्ट्री</h2>
+<div class="card">
+<p class="notice">रिकॉर्ड में जोड़ने, Edit करने और Delete करने की जानकारी यहां दिखाई देगी।</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>समय</th><th>विवरण</th><th>कार्रवाई</th></tr></thead>
+<tbody id="historyRows"></tbody>
+</table>
+</div>
+<button class="btn-gray" onclick="if(confirm('पूरी हिस्ट्री साफ करें?')){db.history=[];saveDB();renderHistory()}">हिस्ट्री साफ करें</button>
+</div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="hidden">
+<h2>⚙️ सेटिंग और बैकअप</h2>
+<div class="card">
+<h3>डेटा बैकअप</h3>
+<p class="notice">अपने सभी मजदूर, हाजिरी और पेमेंट का बैकअप JSON फाइल में डाउनलोड करें।</p>
+<button onclick="backup()">Backup डाउनलोड</button>
+<hr>
+<h3>बैकअप वापस लाएं</h3>
+<input type="file" id="restoreFile" accept=".json">
+<button onclick="restore()">Restore Data</button>
+<hr>
+<h3>सावधानी</h3>
+<p class="notice">डेटा इसी ब्राउजर में सेव है। ब्राउजर का डेटा साफ करने से रिकॉर्ड मिट सकता है। नियमित Backup रखें।</p>
+<button class="btn-delete" onclick="resetAll()">पूरा डेटा डिलीट करें</button>
+</div>
+</section>
+
+</main>
+<footer>YASIN INFRA DEVELOPERS<br>DREAM • PLAN • BUILD</footer>
+<div id="toast"></div>
+
+<script>
+const KEY="YASIN_MAJDOOR_PRO_V1";
+let db=JSON.parse(localStorage.getItem(KEY)||'{"workers":[],"attendance":[],"payments":[],"history":[]}');
+
+function saveDB(){
+ localStorage.setItem(KEY,JSON.stringify(db));
+ updateDashboard();
+ renderWorkers();renderAttendance();renderPayments();renderReports();renderHistory();
+}
+function money(n){return "₹"+(Number(n)||0).toLocaleString("en-IN",{maximumFractionDigits:2})}
+function today(){return new Date().toISOString().slice(0,10)}
+function monthNow(){return today().slice(0,7)}
+function id(){return Date.now().toString()+Math.random().toString(16).slice(2,6)}
+function toast(t){
+ let x=document.getElementById("toast");x.textContent=t;x.style.display="block";
+ setTimeout(()=>x.style.display="none",2200);
+}
+function safe(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function log(action,detail){
+ db.history.unshift({date:new Date().toLocaleString("en-IN"),action,detail});
+ db.history=db.history.slice(0,500);
+}
+function workerName(id){
+ return db.workers.find(w=>w.id===id)?.name||"हटाया गया मजदूर";
+}
+function showPage(page,btn){
+ document.querySelectorAll("main section").forEach(x=>x.classList.add("hidden"));
+ document.getElementById(page).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ refreshSelects();
+ if(page==="dashboard")updateDashboard();
+ if(page==="reports")renderReports();
+}
+function refreshSelects(){
+ ["attWorker","payWorker"].forEach(k=>{
+ let el=document.getElementById(k),old=el.value;
+ el.innerHTML='<option value="">मजदूर चुनें</option>'+db.workers.map(w=>`<option value="${w.id}">${safe(w.name)}</option>`).join("");
+ if(db.workers.some(w=>w.id===old))el.value=old;
+ });
+}
+function earned(wid,from,to){
+ return db.attendance.filter(a=>a.workerId===wid&&a.date>=from&&a.date<=to)
+ .reduce((s,a)=>s+Number(a.wage||0),0);
+}
+function paid(wid,from,to){
+ return db.payments.filter(p=>p.workerId===wid&&p.date>=from&&p.date<=to)
+ .reduce((s,p)=>s+Number(p.amount||0),0);
+}
+function updateDashboard(){
+ let m=monthNow(),start=m+"-01",end=today();
+ let wage=db.attendance.filter(a=>a.date>=start&&a.date<=end).reduce((s,a)=>s+Number(a.wage||0),0);
+ let payments=db.payments.filter(p=>p.date>=start&&p.date<=end).reduce((s,p)=>s+Number(p.amount||0),0);
+ let balance=0;
+ db.workers.forEach(w=>balance+=earned(w.id,"0000-01-01","9999-12-31")-paid(w.id,"0000-01-01","9999-12-31"));
+ document.getElementById("sWorkers").textContent=db.workers.length;
+ document.getElementById("sPresent").textContent=db.attendance.filter(a=>a.date===today()&&Number(a.status)>0).length;
+ document.getElementById("sWage").textContent=money(wage);
+ document.getElementById("sPaid").textContent=money(payments);
+ document.getElementById("sBalance").textContent=money(balance);
+ let ot=db.attendance.filter(a=>a.date===today()).reduce((s,a)=>s+Number(a.ot||0),0);
+ document.getElementById("sOT").textContent=ot+" घंटे";
+ document.getElementById("todayText").textContent="आज की तारीख: "+today()+" | कुल मजदूर: "+db.workers.length;
+}
+
+// WORKERS
+function clearWorker(){
+ ["workerId","wName","wPhone","wSite","wRate"].forEach(k=>document.getElementById(k).value="");
+ document.getElementById("workerTitle").textContent="नया मजदूर जोड़ें";
+}
+function saveWorker(){
+ let idv=document.getElementById("workerId").value;
+ let name=document.getElementById("wName").value.trim();
+ let rate=Number(document.getElementById("wRate").value);
+ if(!name||rate<0||!Number.isFinite(rate)){alert("नाम और सही मजदूरी रेट भरें");return}
+ let obj={id:idv||id(),name,phone:document.getElementById("wPhone").value,site:document.getElementById("wSite").value,rate};
+ if(idv){
+ let i=db.workers.findIndex(w=>w.id===idv);if(i<0)return;
+ db.workers[i]=obj;log("EDIT","मजदूर: "+name);
+ }else{db.workers.push(obj);log("ADD","नया मजदूर: "+name)}
+ saveDB();clearWorker();toast("मजदूर रिकॉर्ड सेव हुआ");
+}
+function editWorker(wid){
+ let w=db.workers.find(x=>x.id===wid);if(!w)return;
+ document.getElementById("workerId").value=w.id;
+ document.getElementById("wName").value=w.name;
+ document.getElementById("wPhone").value=w.phone;
+ document.getElementById("wSite").value=w.site;
+ document.getElementById("wRate").value=w.rate;
+ document.getElementById("workerTitle").textContent="मजदूर एडिट करें";
+ window.scrollTo(0,0);
+}
+function deleteWorker(wid){
+ let w=db.workers.find(x=>x.id===wid);if(!w)return;
+ if(!confirm(w.name+" को डिलीट करें? इसके पुराने हाजिरी और पेमेंट रिकॉर्ड सुरक्षित रहेंगे।"))return;
+ db.workers=db.workers.filter(x=>x.id!==wid);
+ log("DELETE","मजदूर: "+w.name);saveDB();toast("मजदूर डिलीट हुआ");
+}
+function renderWorkers(){
+ let q=(document.getElementById("workerSearch")?.value||"").toLowerCase();
+ document.getElementById("workerRows").innerHTML=db.workers.filter(w=>w.name.toLowerCase().includes(q)).map(w=>`
+ <tr><td>${safe(w.name)}</td><td>${safe(w.phone)}<br>${safe(w.site)}</td><td>${money(w.rate)}</td>
+ <td><div class="actions"><button class="btn-edit" onclick="editWorker('${w.id}')">Edit</button><button class="btn-delete" onclick="deleteWorker('${w.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="4">कोई मजदूर नहीं</td></tr>';
+}
+
+// ATTENDANCE
+function clearAttendance(){
+ document.getElementById("attId").value="";
+ document.getElementById("attDate").value=today();
+ document.getElementById("attWorker").value="";
+ document.getElementById("attStatus").value="1";
+ document.getElementById("attOT").value=0;
+ document.getElementById("attOTRate").value=0;
+ document.getElementById("attNote").value="";
+}
+function saveAttendance(){
+ let aid=document.getElementById("attId").value;
+ let wid=document.getElementById("attWorker").value;
+ let w=db.workers.find(x=>x.id===wid);
+ let date=document.getElementById("attDate").value;
+ if(!w||!date){alert("मजदूर और तारीख चुनें");return}
+ let status=Number(document.getElementById("attStatus").value);
+ let ot=Number(document.getElementById("attOT").value)||0;
+ let otr=Number(document.getElementById("attOTRate").value)||0;
+ if(ot<0||otr<0){alert("OT की रकम सही भरें");return}
+ let wage=(w.rate*status)+(ot*otr);
+ let obj={id:aid||id(),workerId:wid,date,status,ot,otRate:otr,wage,note:document.getElementById("attNote").value};
+ if(aid){
+ let i=db.attendance.findIndex(a=>a.id===aid);if(i<0)return;
+ db.attendance[i]=obj;log("EDIT","हाजिरी: "+w.name+" - "+date);
+ }else{
+ if(db.attendance.some(a=>a.workerId===wid&&a.date===date)){
+ alert("इस मजदूर की इस तारीख की हाजिरी पहले से है। उसे Edit करें।");return;
+ }
+ db.attendance.push(obj);log("ADD","हाजिरी: "+w.name+" - "+date);
+ }
+ saveDB();clearAttendance();toast("हाजिरी सेव हुई");
+}
+function editAttendance(aid){
+ let a=db.attendance.find(x=>x.id===aid);if(!a)return;
+ document.getElementById("attId").value=a.id;
+ document.getElementById("attDate").value=a.date;
+ document.getElementById("attWorker").value=a.workerId;
+ document.getElementById("attStatus").value=a.status;
+ document.getElementById("attOT").value=a.ot;
+ document.getElementById("attOTRate").value=a.otRate;
+ document.getElementById("attNote").value=a.note||"";
+ window.scrollTo(0,0);
+}
+function deleteAttendance(aid){
+ let a=db.attendance.find(x=>x.id===aid);if(!a)return;
+ if(!confirm("इस हाजिरी रिकॉर्ड को डिलीट करें?"))return;
+ db.attendance=db.attendance.filter(x=>x.id!==aid);
+ log("DELETE","हाजिरी: "+workerName(a.workerId)+" - "+a.date);
+ saveDB();toast("हाजिरी डिलीट हुई");
+}
+function renderAttendance(){
+ let filter=document.getElementById("attFilter").value;
+ let arr=db.attendance.filter(a=>!filter||a.date===filter).slice().sort((a,b)=>b.date.localeCompare(a.date));
+ document.getElementById("attRows").innerHTML=arr.map(a=>`
+ <tr><td>${safe(workerName(a.workerId))}<br>${a.date}</td>
+ <td>${a.status==1?"पूरा":a.status==.5?"आधा":"गैरहाजिर"}</td>
+ <td>${a.ot} घंटे</td><td>${money(a.wage)}</td>
+ <td><div class="actions"><button class="btn-edit" onclick="editAttendance('${a.id}')">Edit</button><button class="btn-delete" onclick="deleteAttendance('${a.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="5">रिकॉर्ड नहीं है</td></tr>';
+}
+
+// PAYMENTS
+function clearPayment(){
+ document.getElementById("payId").value="";
+ document.getElementById("payDate").value=today();
+ document.getElementById("payWorker").value="";
+ document.getElementById("payType").value="payment";
+ document.getElementById("payAmount").value="";
+ document.getElementById("payMode").value="Cash";
+ document.getElementById("payNote").value="";
+ document.getElementById("payTitle").textContent="नया पेमेंट दर्ज करें";
+}
+function savePayment(){
+ let pid=document.getElementById("payId").value;
+ let wid=document.getElementById("payWorker").value;
+ let date=document.getElementById("payDate").value;
+ let amount=Number(document.getElementById("payAmount").value);
+ if(!db.workers.some(w=>w.id===wid)||!date||!Number.isFinite(amount)||amount<=0){
+ alert("मजदूर, तारीख और सही रकम भरें");return;
+ }
+ let obj={id:pid||id(),workerId:wid,date,amount,type:document.getElementById("payType").value,mode:document.getElementById("payMode").value,note:document.getElementById("payNote").value};
+ if(pid){
+ let i=db.payments.findIndex(p=>p.id===pid);if(i<0)return;
+ db.payments[i]=obj;log("EDIT","पेमेंट: "+workerName(wid)+" "+money(amount));
+ }else{
+ db.payments.push(obj);log("ADD","पेमेंट: "+workerName(wid)+" "+money(amount));
+ }
+ saveDB();clearPayment();toast("पेमेंट सेव हुआ");
+}
+function editPayment(pid){
+ let p=db.payments.find(x=>x.id===pid);if(!p)return;
+ document.getElementById("payId").value=p.id;
+ document.getElementById("payDate").value=p.date;
+ document.getElementById("payWorker").value=p.workerId;
+ document.getElementById("payType").value=p.type;
+ document.getElementById("payAmount").value=p.amount;
+ document.getElementById("payMode").value=p.mode;
+ document.getElementById("payNote").value=p.note||"";
+ document.getElementById("payTitle").textContent="पेमेंट एडिट करें";
+ window.scrollTo(0,0);
+}
+function deletePayment(pid){
+ let p=db.payments.find(x=>x.id===pid);if(!p)return;
+ if(!confirm("यह पेमेंट डिलीट करें?"))return;
+ db.payments=db.payments.filter(x=>x.id!==pid);
+ log("DELETE","पेमेंट: "+workerName(p.workerId)+" "+money(p.amount));
+ saveDB();toast("पेमेंट डिलीट हुआ");
+}
+function renderPayments(){
+ let arr=db.payments.slice().sort((a,b)=>b.date.localeCompare(a.date));
+ document.getElementById("payRows").innerHTML=arr.map(p=>`
+ <tr><td>${p.date}</td><td>${safe(workerName(p.workerId))}</td>
+ <td>${p.type==="advance"?"एडवांस":"मजदूरी"}</td><td>${money(p.amount)}<br>${safe(p.mode)}</td>
+ <td><div class="actions"><button class="btn-edit" onclick="editPayment('${p.id}')">Edit</button><button class="btn-delete" onclick="deletePayment('${p.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="5">पेमेंट रिकॉर्ड नहीं है</td></tr>';
+}
+
+// REPORT
+function renderReports(){
+ let month=document.getElementById("reportMonth").value||monthNow();
+ let from=month+"-01",to=month+"-31";
+ let at=db.attendance.filter(a=>a.date>=from&&a.date<=to);
+ let pa=db.payments.filter(p=>p.date>=from&&p.date<=to);
+ let wage=at.reduce((s,a)=>s+Number(a.wage),0);
+ let payments=pa.reduce((s,p)=>s+Number(p.amount),0);
+ document.getElementById("rWage").textContent=money(wage);
+ document.getElementById("rPaid").textContent=money(payments);
+ document.getElementById("rBalance").textContent=money(wage-payments);
+ document.getElementById("rDays").textContent=at.reduce((s,a)=>s+Number(a.status),0);
+ document.getElementById("reportRows").innerHTML=db.workers.map(w=>{
+ let days=at.filter(a=>a.workerId===w.id).reduce((s,a)=>s+Number(a.status),0);
+ let ew=at.filter(a=>a.workerId===w.id).reduce((s,a)=>s+Number(a.wage),0);
+ let pw=pa.filter(p=>p.workerId===w.id).reduce((s,p)=>s+Number(p.amount),0);
+ return `<tr><td>${safe(w.name)}</td><td>${days}</td><td>${money(ew)}</td><td>${money(pw)}</td><td class="total">${money(ew-pw)}</td></tr>`;
+ }).join("")||'<tr><td colspan="5">कोई रिकॉर्ड नहीं</td></tr>';
+}
+function exportCSV(){
+ let month=document.getElementById("reportMonth").value||monthNow();
+ let rows=[["मजदूर","हाजिरी दिन","कुल मजदूरी","कुल भुगतान","बाकी"]];
+ db.workers.forEach(w=>{
+ let a=db.attendance.filter(x=>x.workerId===w.id&&x.date.startsWith(month));
+ let p=db.payments.filter(x=>x.workerId===w.id&&x.date.startsWith(month));
+ let wage=a.reduce((s,x)=>s+Number(x.wage),0),paid=p.reduce((s,x)=>s+Number(x.amount),0);
+ rows.push([w.name,a.reduce((s,x)=>s+Number(x.status),0),wage,paid,wage-paid]);
+ });
+ let csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+ let blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+ let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="YASIN-Majdoor-"+month+".csv";a.click();URL.revokeObjectURL(a.href);
+}
+
+// HISTORY
+function renderHistory(){
+ document.getElementById("historyRows").innerHTML=db.history.map(h=>`
+ <tr><td>${safe(h.date)}</td><td>${safe(h.detail)}</td><td>${safe(h.action)}</td></tr>`).join("")||'<tr><td colspan="3">अभी कोई बदलाव नहीं</td></tr>';
+}
+
+// BACKUP & RESTORE
+function backup(){
+ let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+ let a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="YASIN-Majdoor-Backup.json";a.click();URL.revokeObjectURL(a.href);
+}
+function restore(){
+ let file=document.getElementById("restoreFile").files[0];
+ if(!file){alert("पहले Backup फाइल चुनें");return}
+ let reader=new FileReader();
+ reader.onload=()=>{
+ try{
+ let x=JSON.parse(reader.result);
+ if(!Array.isArray(x.workers)||!Array.isArray(x.attendance)||!Array.isArray(x.payments)||!Array.isArray(x.history))throw Error();
+ if(!confirm("मौजूदा डेटा की जगह बैकअप डेटा लोड होगा। जारी रखें?"))return;
+ db=x;saveDB();toast("डेटा Restore हो गया");
+ }catch(e){alert("गलत या खराब Backup फाइल")}
+ };
+ reader.readAsText(file);
+}
+function resetAll(){
+ if(!confirm("सावधान! सभी मजदूर, हाजिरी, पेमेंट और हिस्ट्री हमेशा के लिए डिलीट होंगे।"))return;
+ if(!confirm("क्या आप पक्का सभी डेटा मिटाना चाहते हैं?"))return;
+ db={workers:[],attendance:[],payments:[],history:[]};
+ saveDB();toast("डेटा साफ हो गया");
+}
+
+// START
+document.getElementById("attDate").value=today();
+document.getElementById("attFilter").value="";
+document.getElementById("payDate").value=today();
+document.getElementById("reportMonth").value=monthNow();
+refreshSelects();
+saveDB();
+clearAttendance();
+clearPayment();
+updateDashboard();
+</script>
+</body>
+</html>
