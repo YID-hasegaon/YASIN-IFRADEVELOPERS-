@@ -2,123 +2,283 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YASIN INFRA - V25 FINAL</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YASIN INFRA V16 BLACK GOLD FINAL</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef2f7;color:#172033;padding-bottom:30px}
-header{background:linear-gradient(120deg,#080d18,#202d45);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:30}
-.headrow{max-width:1250px;margin:auto;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
-header h1{font-size:20px;margin:0;color:#f5c542}header small{color:#dbe3ef}
-.topbtns{display:flex;gap:6px;flex-wrap:wrap}
-button{border:0;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer;background:#e2e8f0}
-button.primary{background:#2447a8;color:#fff}button.dark{background:#111827;color:#fff}button.good{background:#15803d;color:#fff}button.danger{background:#fee2e2;color:#991b1b}button.gold{background:#f5c542}button.orange{background:#ff6d00;color:#fff}button.green2{background:#0ea5e9;color:#fff}
+:root{--gold:#f5c542;--black:#101010;--dark:#191919;--panel:#222;--text:#f5f5f5;--muted:#aaa;--line:#393939}
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:var(--text);font-family:Arial,sans-serif;padding-bottom:30px}
+button{border:0;border-radius:8px;padding:10px 13px;font-weight:bold;cursor:pointer}
+input,select,textarea{width:100%;padding:12px;border:1px solid #555;border-radius:8px;background:#181818;color:white;font:inherit}
+label{display:block;font-size:13px;color:var(--gold);font-weight:bold;margin:9px 0 5px}
+header{background:#080808;border-bottom:2px solid var(--gold);padding:12px;position:sticky;top:0;z-index:50}
+.head{max-width:1250px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand h2{margin:0;color:var(--gold);font-size:20px}
+.brand small{color:#bbb;font-size:11px}
+.topbuttons{display:flex;gap:6px;flex-wrap:wrap}
+.gold{background:var(--gold);color:#111}
+.darkbtn{background:#333;color:white}
+.green{background:#087b48;color:white}
+.red{background:#7f1d1d;color:white}
+.blue{background:#075985;color:white}
 .wrap{max-width:1250px;margin:auto;padding:12px}
-.nav{display:flex;gap:7px;overflow:auto;padding:9px;background:#fff;border-radius:12px;position:sticky;top:78px;z-index:20}
-.nav button{white-space:nowrap;font-size:13px;padding:11px 14px;background:#f1f5f9}.nav button.active{background:#111827;color:#f5c542}
-.view{display:none}.view.active{display:block}.panel{background:#fff;border-radius:14px;padding:15px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.field label{display:block;font-size:12px;font-weight:700;margin:8px 0 4px}
-input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.stat{background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:11px}.stat small{color:#64748b;font-weight:700}.stat b{font-size:19px;display:block;margin-top:5px}
-.list{display:grid;gap:8px;margin-top:12px}.entry{border:1px solid #e2e8f0;background:#f8fafc;border-radius:10px;padding:11px;display:flex;justify-content:space-between;gap:10px}.entry small{color:#64748b;display:block;margin-top:4px}.mini{display:flex;gap:5px}.mini button{font-size:11px;padding:6px 8px}
-.total{background:#fff7d6;border:1px solid #f3d36a;padding:11px;border-radius:10px;margin-top:10px;font-weight:700}
-.muted{color:#64748b;font-size:12px}.empty{padding:16px;text-align:center;color:#64748b;background:#f8fafc;border-radius:9px}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px;border-bottom:1px solid #e2e8f0}th{background:#f8fafc}.tablewrap{overflow:auto}
+.panel{background:var(--dark);border:1px solid #393939;border-radius:13px;padding:15px;margin:12px 0}
+h2,h3{color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.stat{background:#242424;border:1px solid #514522;border-radius:10px;padding:12px}
+.stat small{color:#bbb;font-size:11px}
+.stat b{display:block;color:var(--gold);font-size:19px;margin-top:7px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.actions button{flex:1}
+.menuBtn{background:var(--gold);color:#111;font-size:15px}
+.nav{display:none;position:fixed;top:0;left:0;width:min(310px,85vw);height:100vh;background:#151515;border-right:2px solid var(--gold);z-index:100;padding:15px;overflow:auto;box-shadow:10px 0 30px #000}
+.nav.open{display:block}
+.navhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #555;padding-bottom:12px;margin-bottom:10px}
+.nav button.item{display:block;width:100%;text-align:left;background:#242424;color:white;margin:7px 0;padding:13px;border:1px solid #444}
+.nav button.item.active{background:var(--gold);color:#111}
+.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:90}
+.overlay.open{display:block}
+.view{display:none}
+.view.active{display:block}
+.entry{background:#242424;border:1px solid #444;border-radius:10px;padding:11px;display:flex;justify-content:space-between;gap:10px;margin:8px 0;align-items:center}
+.entry small{display:block;color:#aaa;margin-top:5px;line-height:1.6}
+.mini{display:flex;gap:5px;margin-top:7px}
+.mini button{font-size:11px;padding:7px}
+.total{background:#342c12;color:var(--gold);border:1px solid #8d7124;border-radius:9px;padding:12px;margin-top:12px;font-weight:bold}
+.muted{font-size:12px;color:#aaa}
+.empty{text-align:center;color:#aaa;padding:20px;background:#222;border-radius:9px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:550px;font-size:13px}
+td,th{padding:9px;border-bottom:1px solid #444;text-align:left}
+th{color:var(--gold);background:#252525}
+table input{min-width:65px;padding:7px}
 .hidden{display:none!important}
-#lockScreen{position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
-.lockBox{background:#fff;width:100%;max-width:360px;padding:25px;border-radius:18px;text-align:center}.lockBox input{text-align:center;font-size:22px;letter-spacing:5px;font-weight:bold}
-footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{top:118px}}
-@media print{header,.nav,.no-print,footer,#lockScreen{display:none!important}.view{display:none!important}.view.active{display:block!important}}
+#lockScreen{position:fixed;inset:0;background:#080808;z-index:9999;display:flex;justify-content:center;align-items:center;padding:20px}
+.lockBox{width:100%;max-width:360px;background:#202020;border:2px solid var(--gold);padding:25px;border-radius:16px;text-align:center}
+.lockBox h1{color:var(--gold)}
+.lockBox input{text-align:center;font-size:22px;letter-spacing:5px;margin:10px 0}
+footer{text-align:center;color:#888;font-size:12px;padding:20px}
+@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.brand h2{font-size:16px}.topbuttons button{font-size:11px;padding:8px}.entry{align-items:flex-start}.mini{flex-wrap:wrap}}
+@media print{header,.nav,.overlay,.no-print,footer,#lockScreen{display:none!important}.view{display:none!important}.view.active{display:block!important}body{background:white;color:black}.panel{background:white;color:black;border:0}.entry{color:black;background:white}}
 </style>
 </head>
 <body>
-<div id="lockScreen"><div class="lockBox"><h1>🏗️ YASIN INFRA</h1><p>V25 FINAL - Locked 🔒</p><p style="font-size:13px">Complete Construction Business Management<br>Mobile + Computer | Offline + Backup</p><input id="passInput" type="password" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter')checkPass()"><button class="primary" style="width:100%;margin-top:12px" onclick="checkPass()">🔓 UNLOCK KARO</button><p id="passMsg" style="color:red"></p><small>Password: <b>0027</b></small></div></div>
 
-<header><div class="headrow"><div><h1>🏗️ YASIN INFRA - V25 FINAL</h1><small>Complete Construction Business Management | Mobile + Computer | Offline + Backup</small></div><div class="topbtns"><button class="gold" onclick="lockApp()">🔒 LOCK KARO</button><button class="green2" onclick="goWebsite()">🌐 WEBSITE PE WAPAS</button><button class="dark" onclick="show('dashboard')">🏠 HOME</button></div></div></header>
+<div id="lockScreen">
+ <div class="lockBox">
+  <h1>🏗️ YASIN INFRA</h1>
+  <h3>V16 BLACK GOLD</h3>
+  <p>Construction Management Software</p>
+  <input id="passInput" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')checkPass()">
+  <button class="gold" style="width:100%" onclick="checkPass()">🔓 UNLOCK</button>
+  <p id="passMsg" style="color:#ff7777"></p>
+ </div>
+</div>
+
+<header>
+ <div class="head">
+  <div class="brand">
+   <h2>🏗️ YASIN INFRA</h2>
+   <small>V16 BLACK GOLD FINAL</small>
+  </div>
+  <div class="topbuttons">
+   <button class="menuBtn" onclick="toggleMenu()">☰ MENU</button>
+   <button class="darkbtn" onclick="lockApp()">🔒 LOCK</button>
+   <button class="darkbtn" onclick="goWebsite()">🌐 WEBSITE</button>
+  </div>
+ </div>
+</header>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<nav class="nav" id="nav">
+ <div class="navhead">
+  <b style="color:#f5c542">🏗️ YASIN INFRA MENU</b>
+  <button class="gold" onclick="toggleMenu()">✕</button>
+ </div>
+ <button class="item active" onclick="show('dashboard',this)">📊 Dashboard</button>
+ <div id="menuItems"></div>
+ <button class="item" onclick="show('reports',this)">📑 Reports</button>
+ <button class="item" onclick="show('settings',this)">⚙️ Settings</button>
+</nav>
 
 <div class="wrap">
-<nav class="nav no-print" id="nav"></nav>
-
 <section id="dashboard" class="view active">
-<div class="panel"><h2>📊 DASHBOARD - Ek Nazar Me Sab</h2><div class="stats" id="dashStats"></div><div class="total" id="dashSummary"></div>
-<div class="actions"><button class="gold" onclick="backupData()">💾 BACKUP Download Karo</button><button onclick="document.getElementById('restoreFile').click()">📂 BACKUP Wapas Lao</button><input id="restoreFile" type="file" accept="application/json" class="hidden" onchange="restoreData(event)"><button onclick="window.print()">🖨️ PDF / Print Report</button><button class="good" onclick="exportCSV()">📗 Excel (CSV) Download</button></div>
-<button class="green2" style="width:100%;margin-top:10px" onclick="goWebsite()">🌐 WEBSITE PE WAPAS JAO</button>
-<p class="muted">Har hafte Backup download karke WhatsApp pe khud ko bhej de. Mobile kharab ho jaye to bhi data safe rahega.</p>
-<hr><h3>🔑 Password Badlo</h3><div class="grid"><div class="field"><label>Naya Password</label><input id="newPass" type="password" placeholder="Naya Password"></div></div><div class="actions"><button class="dark" onclick="changePass()">Password Change Karo</button></div>
-</div>
-<div class="panel"><h3>Hal ki Entry - Tareekh ke saath</h3><div id="recent" class="list"></div></div>
+ <div class="panel">
+  <h2>📊 DASHBOARD</h2>
+  <p class="muted">YASIN INFRA DEVELOPERS | आपका पूरा हिसाब एक जगह</p>
+  <div id="syncStatus" class="muted">☁️ Firebase: Local Mode - Config dalne ke baad Online Sync ON hoga</div>
+  <div class="stats" id="stats"></div>
+  <div class="total" id="summary"></div>
+  <div class="actions no-print">
+   <button class="gold" onclick="backupData()">💾 BACKUP</button>
+   <button class="darkbtn" onclick="document.getElementById('restoreFile').click()">📂 RESTORE</button>
+   <button class="darkbtn" onclick="window.print()">🖨️ PDF / PRINT</button>
+   <button class="green" onclick="exportCSV()">📗 CSV EXCEL</button>
+   <input type="file" id="restoreFile" accept=".json,application/json" class="hidden" onchange="restoreData(event)">
+  </div>
+ </div>
+ <div class="panel">
+  <h3>🕒 हाल की एंट्री</h3>
+  <div id="recent"></div>
+ </div>
 </section>
-
-<section id="labour" class="view"><div class="panel"><h2>1. 👷 Majdur</h2><div class="grid"><div class="field"><label>Naam *</label><input id="lName"></div><div class="field"><label>Kaam / Site</label><input id="lWork"></div><div class="field"><label>Tareekh *</label><input id="lDate" type="date"></div><div class="field"><label>Hajiri</label><select id="lAttend"><option>Present</option><option>Half Day</option><option>Absent</option></select></div><div class="field"><label>Rate ₹</label><input id="lRate" type="number"></div><div class="field"><label>Type</label><select id="lType"><option>Payment</option><option>Advance</option><option>Baki</option></select></div><div class="field"><label>Rakam ₹</label><input id="lAmount" type="number"></div></div><div class="actions"><button class="primary" onclick="saveEntry('labour')">Save / Update</button><button onclick="clearForm('labour')">Naya Form</button></div><div id="labourSummary" class="total"></div><div id="labourList" class="list"></div></div></section>
-
-<section id="expenses" class="view"><div class="panel"><h2>2. 🏢 Office</h2><div class="grid"><div class="field"><label>Kharcha *</label><input id="eName"></div><div class="field"><label>Rakam ₹</label><input id="eAmount" type="number"></div><div class="field"><label>Tareekh *</label><input id="eDate" type="date"></div><div class="field"><label>Note</label><input id="eNote"></div></div><div class="actions"><button class="primary" onclick="saveEntry('expenses')">Save / Update</button><button onclick="clearForm('expenses')">Naya Form</button></div><div id="expensesList" class="list"></div><div id="expensesTotal" class="total"></div></div></section>
-
-<section id="staff" class="view"><div class="panel"><h2>3. 👨‍💼 Staff</h2><div class="grid"><div class="field"><label>Naam *</label><input id="sName"></div><div class="field"><label>Pad</label><input id="sPost"></div><div class="field"><label>Mobile</label><input id="sMobile"></div><div class="field"><label>Salary ₹</label><input id="sSalary" type="number"></div><div class="field"><label>Tareekh *</label><input id="sDate" type="date"></div><div class="field"><label>Note</label><input id="sNote"></div></div><div class="actions"><button class="primary" onclick="saveEntry('staff')">Save / Update</button><button onclick="clearForm('staff')">Naya Form</button></div><div id="staffList" class="list"></div></div></section>
-
-<section id="parties" class="view"><div class="panel"><h2>4. 👥 Party</h2><div class="grid"><div class="field"><label>Party *</label><input id="pName"></div><div class="field"><label>Site</label><input id="pSite"></div><div class="field"><label>Type</label><select id="pType"><option>Jama (मिला)</option><option>Kharch (दिया)</option><option>Advance</option></select></div><div class="field"><label>Rakam ₹</label><input id="pAmount" type="number"></div><div class="field"><label>Tareekh *</label><input id="pDate" type="date"></div><div class="field"><label>Note</label><input id="pNote"></div></div><div class="actions"><button class="primary" onclick="saveEntry('parties')">Save / Update</button><button onclick="clearForm('parties')">Naya Form</button></div><div id="partiesSummary" class="total"></div><div id="partiesList" class="list"></div></div></section>
-
-<section id="projects" class="view"><div class="panel"><h2>5. 🏗️ Project</h2><div class="grid"><div class="field"><label>Project *</label><input id="prName"></div><div class="field"><label>Party</label><input id="prParty"></div><div class="field"><label>Site</label><input id="prSite"></div><div class="field"><label>Status</label><select id="prStatus"><option>चालू</option><option>अधूरा</option><option>पूरा</option><option>रुका हुआ</option></select></div><div class="field"><label>Deal ₹</label><input id="prDeal" type="number"></div><div class="field"><label>Mila ₹</label><input id="prReceived" type="number"></div><div class="field"><label>Kharcha ₹</label><input id="prCost" type="number"></div><div class="field"><label>Tareekh *</label><input id="prDate" type="date"></div></div><div class="actions"><button class="primary" onclick="saveEntry('projects')">Save / Update</button><button onclick="clearForm('projects')">Naya Form</button></div><div id="projectsList" class="list"></div></div></section>
-
-<section id="materials" class="view"><div class="panel"><h2>6. 🧱 Material</h2><div class="grid"><div class="field"><label>Material *</label><input id="mName"></div><div class="field"><label>Site</label><input id="mSite"></div><div class="field"><label>Tareekh *</label><input id="mDate" type="date"></div><div class="field"><label>Unit</label><select id="mUnit"><option>Bag</option><option>Ton</option><option>Brass</option><option>Piece</option><option>Kg</option><option>Sq.Ft</option></select></div><div class="field"><label>Aaya Qty</label><input id="mIn" type="number"></div><div class="field"><label>Gaya Qty</label><input id="mOut" type="number"></div></div><div class="actions"><button class="primary" onclick="saveEntry('materials')">Save / Update</button><button onclick="clearForm('materials')">Naya Form</button></div><div id="materialsSummary" class="total"></div><div id="materialsList" class="list"></div></div></section>
-
-<section id="purchases" class="view"><div class="panel"><h2>7. 🛒 Purchase</h2><div class="grid"><div class="field"><label>Saman *</label><input id="puItem"></div><div class="field"><label>Dukandar</label><input id="puShop"></div><div class="field"><label>Site</label><input id="puSite"></div><div class="field"><label>Kul ₹</label><input id="puAmount" type="number"></div><div class="field"><label>Status</label><select id="puStatus"><option>Paid</option><option>Credit / उधार</option><option>Partial</option></select></div><div class="field"><label>Tareekh *</label><input id="puDate" type="date"></div><div class="field"><label>Diya ₹</label><input id="puPaid" type="number"></div></div><div class="actions"><button class="primary" onclick="saveEntry('purchases')">Save / Update</button><button onclick="clearForm('purchases')">Naya Form</button></div><div id="purchasesList" class="list"></div><div id="purchasesTotal" class="total"></div></div></section>
-
-<section id="sales" class="view"><div class="panel"><h2>8. 💰 Sales</h2><div class="grid"><div class="field"><label>Kaam *</label><input id="saItem"></div><div class="field"><label>Party</label><input id="saParty"></div><div class="field"><label>Project</label><input id="saProject"></div><div class="field"><label>Kul ₹</label><input id="saAmount" type="number"></div><div class="field"><label>Mila ₹</label><input id="saReceived" type="number"></div><div class="field"><label>Tareekh *</label><input id="saDate" type="date"></div></div><div class="actions"><button class="primary" onclick="saveEntry('sales')">Save / Update</button><button onclick="clearForm('sales')">Naya Form</button></div><div id="salesList" class="list"></div><div id="salesTotal" class="total"></div></div></section>
-
-<section id="invoices" class="view"><div class="panel"><h2>9. 🧾 Bill - 21 ITEM</h2><div class="grid"><div class="field"><label>Bill No.</label><input id="iNumber" value="YI-001"></div><div class="field"><label>Customer</label><input id="iCustomer"></div><div class="field"><label>Site</label><input id="iSite"></div><div class="field"><label>Tareekh *</label><input id="iDate" type="date"></div></div><p class="muted">Qty + Rate dono badal sakte ho.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Kaam</th><th>Qty</th><th>Rate ₹</th><th>Amount ₹</th></tr></thead><tbody id="billRows"></tbody></table></div><div class="total" id="invoiceTotal">Kul Bill: ₹0</div><div class="actions"><button class="good" onclick="printInvoice()">🖨 Bill Print / PDF</button><button class="primary" onclick="shareInvoice()">WhatsApp Par Bhejo</button><button onclick="clearBill()">Bill Clear Karo</button></div></div></section>
-
-<section id="documents" class="view"><div class="panel"><h2>10. 📁 Document</h2><div class="grid"><div class="field"><label>Type</label><select id="dType"><option>PAN Card</option><option>Aadhaar</option><option>GST Certificate</option><option>Udyam Certificate</option><option>Agreement</option><option>Bank Passbook</option><option>Other</option></select></div><div class="field"><label>Kiska</label><input id="dOwner"></div><div class="field"><label>Kahan Rakha</label><input id="dLocation"></div><div class="field"><label>Note</label><input id="dNote"></div></div><div class="actions"><button class="primary" onclick="saveEntry('documents')">Save / Update</button><button onclick="clearForm('documents')">Naya Form</button></div><div id="documentsList" class="list"></div></div></section>
-
-<section id="cashbook" class="view"><div class="panel"><h2>11. 🏦 Bank</h2><div class="grid"><div class="field"><label>Khata</label><select id="bAccount"><option>Cash</option><option>Bank</option></select></div><div class="field"><label>Entry</label><select id="bType"><option>आया (Income)</option><option>गया (Expense)</option></select></div><div class="field"><label>Vivaran *</label><input id="bDesc"></div><div class="field"><label>Rakam ₹ *</label><input id="bAmount" type="number"></div><div class="field"><label>Tareekh *</label><input id="bDate" type="date"></div><div class="field"><label>Note</label><input id="bNote"></div></div><div class="actions"><button class="primary" onclick="saveEntry('cashbook')">Save / Update</button><button onclick="clearForm('cashbook')">Naya Form</button></div><div id="cashbookSummary" class="total"></div><div id="cashbookList" class="list"></div></div></section>
-
-<section id="reports" class="view"><div class="panel"><h2>📑 Reports</h2><div class="grid"><div class="field"><label>Module</label><select id="reportType"><option value="all">Sabhi</option><option value="labour">Majdur</option><option value="expenses">Office</option><option value="staff">Staff</option><option value="parties">Party</option><option value="projects">Project</option><option value="materials">Material</option><option value="purchases">Purchase</option><option value="sales">Sales</option><option value="cashbook">Bank</option></select></div><div class="field"><label>Se</label><input id="rFrom" type="date"></div><div class="field"><label>Tak</label><input id="rTo" type="date"></div></div><div class="actions"><button class="primary" onclick="makeReport()">Report Dekho</button><button onclick="exportCSV()">CSV / Excel</button></div><div id="reportResult" class="list"></div></div></section>
-<footer>© YASIN INFRA - V25 FINAL | Mob: 9067580027<br>Sab nazar me rahega, kuch dimag me rakhne ki zarurat nahi!</footer>
+<div id="moduleViews"></div>
+<section id="reports" class="view">
+ <div class="panel">
+  <h2>📑 REPORTS</h2>
+  <div class="grid">
+   <div><label>मॉड्यूल</label><select id="reportType"></select></div>
+   <div><label>शुरुआती तारीख</label><input type="date" id="rFrom"></div>
+   <div><label>अंतिम तारीख</label><input type="date" id="rTo"></div>
+  </div>
+  <div class="actions">
+   <button class="gold" onclick="makeReport()">रिपोर्ट देखें</button>
+   <button class="darkbtn" onclick="exportCSV()">CSV डाउनलोड</button>
+   <button class="darkbtn" onclick="window.print()">प्रिंट / PDF</button>
+  </div>
+  <div id="reportResult"></div>
+ </div>
+</section>
+<section id="settings" class="view">
+ <div class="panel">
+  <h2>⚙️ SETTINGS</h2>
+  <h3>🔐 Password बदलें</h3>
+  <label>नया Password</label>
+  <input id="newPass" type="password" placeholder="नया Password">
+  <div class="actions"><button class="gold" onclick="changePass()">PASSWORD CHANGE</button></div>
+  <hr style="border-color:#444;margin:20px 0">
+  <h3>💾 Data Backup</h3>
+  <div class="actions">
+   <button class="gold" onclick="backupData()">BACKUP DOWNLOAD</button>
+   <button class="darkbtn" onclick="document.getElementById('restoreFile').click()">RESTORE DATA</button>
+  </div>
+  <p class="muted">डेटा इस डिवाइस के ब्राउज़र + Firebase में सेव होगा। समय-समय पर Backup जरूर डाउनलोड करें।</p>
+  <hr style="border-color:#444;margin:20px 0">
+  <h3>🌐 Website</h3>
+  <button class="darkbtn" onclick="goWebsite()">WEBSITE पर वापस जाएँ</button>
+ </div>
+</section>
+<footer>© YASIN INFRA DEVELOPERS | V16 BLACK GOLD FINAL</footer>
 </div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-const DBKEY='yasin_infra_v25_final_db';
-const ITEMS=[["Besmit",150],["Biltp Work",300],["Biltp Pura",500],["Khudai",80],["Shuttering",120],["Bandhkam",400],["Plaster",90],["Tiles / Flooring",110],["Painting / Putty",60],["Plumbing",70],["Electrical",80],["Waterproofing",45],["Cement Work",350],["Reti / Khadi",0],["Sariya Work",0],["Eet / Brick Work",0],["Labour Charge",0],["Transport",0],["Machine / Mixer",0],["Extra Material",0],["Other / Extra Kaam",0]];
-const modules={labour:{title:'Majdur'},expenses:{title:'Office'},staff:{title:'Staff'},parties:{title:'Party'},projects:{title:'Project'},materials:{title:'Material'},purchases:{title:'Purchase'},sales:{title:'Sales'},documents:{title:'Document'},cashbook:{title:'Bank'}};
+// ===== FIREBASE CONFIG - YAHAN APNA CONFIG DALO =====
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_API_KEY_HERE",
+  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
+  databaseURL: "https://PASTE_YOUR_PROJECT-default-rtdb.firebaseio.com",
+  projectId: "PASTE_YOUR_PROJECT",
+  storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
+  messagingSenderId: "PASTE_SENDER_ID",
+  appId: "PASTE_APP_ID"
+};
+let firebaseReady = false;
+try{
+  if(firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("PASTE")){
+    firebase.initializeApp(firebaseConfig);
+    firebaseReady = true;
+    document.getElementById('syncStatus').textContent = '☁️ Firebase: Connected - Online Sync ON';
+  }
+}catch(e){ firebaseReady = false; }
+function syncToFirebase(){
+  if(!firebaseReady) return;
+  try{ firebase.database().ref('yasin_infra_v16/data').set(db); }catch(e){}
+}
+function loadFromFirebase(){
+  if(!firebaseReady) return;
+  firebase.database().ref('yasin_infra_v16/data').once('value').then(snap=>{
+    if(snap.exists()){
+      let d = snap.val();
+      Object.keys(CONFIG).forEach(k=>{ if(!Array.isArray(d[k])) d[k]=[]; });
+      db = d; persistLocalOnly(); renderAll();
+    }
+  });
+}
+
+const DBKEY='yasin_infra_v16_black_gold';
+const PASSKEY='yid16_pass';
+const CONFIG={
+ officeIncome:{title:'💰 ऑफिस इनकम',fields:[['name','इनकम का विवरण','text',1],['amount','रकम ₹','number',1],['date','तारीख','date',1],['note','नोट','text']]},
+ officeExpense:{title:'🏢 ऑफिस खर्च',fields:[['name','खर्च का विवरण','text',1],['amount','रकम ₹','number',1],['date','तारीख','date',1],['note','नोट','text']]},
+ homeExpense:{title:'🏠 घर खर्च',fields:[['name','खर्च का विवरण','text',1],['amount','रकम ₹','number',1],['date','तारीख','date',1],['note','नोट','text']]},
+ extraExpense:{title:'🛠️ एक्स्ट्रा खर्च',fields:[['name','सामान / मशीन / खर्च','text',1],['category','खर्च का प्रकार','select',0,['सेंटिंग','मिक्सर मशीन','मशीन किराया','औजार','ट्रांसपोर्ट','मरम्मत','अन्य']],['amount','रकम ₹','number',1],['date','तारीख','date',1],['note','नोट','text']]},
+ parties:{title:'👥 पार्टी',fields:[['name','पार्टी का नाम','text',1],['site','साइट','text'],['type','लेनदेन','select',0,['जमा (मिला)','खर्च (दिया)','Advance']],['amount','रकम ₹','number',1],['date','तारीख','date',1],['note','नोट','text']]},
+ projects:{title:'🏗️ प्रोजेक्ट',fields:[['name','प्रोजेक्ट का नाम','text',1],['party','पार्टी','text'],['site','साइट','text'],['status','स्थिति','select',0,['चालू','अधूरा','पूरा','रुका हुआ']],['deal','कुल कॉन्ट्रैक्ट ₹','number'],['received','मिला ₹','number'],['cost','कुल खर्च ₹','number'],['date','तारीख','date',1]]},
+ materials:{title:'🧱 मटेरियल',fields:[['name','मटेरियल का नाम','text',1],['site','साइट','text'],['unit','यूनिट','select',0,['Bag','Ton','Brass','Piece','Kg','Sq.Ft','CFT','Other']],['inQty','आया Qty','number'],['outQty','इस्तेमाल Qty','number'],['date','तारीख','date',1]]},
+ purchases:{title:'🛒 खरीदारी',fields:[['item','सामान','text',1],['shop','दुकानदार','text'],['site','साइट','text'],['amount','कुल रकम ₹','number',1],['paid','दिया ₹','number'],['status','पेमेंट स्थिति','select',0,['Paid','Credit / उधार','Partial']],['date','तारीख','date',1],['note','नोट','text']]},
+ sales:{title:'💵 बिक्री',fields:[['item','काम / बिक्री विवरण','text',1],['party','पार्टी','text'],['project','प्रोजेक्ट','text'],['amount','कुल रकम ₹','number',1],['received','मिला ₹','number'],['date','तारीख','date',1],['note','नोट','text']]},
+ documents:{title:'📁 डॉक्यूमेंट',fields:[['type','डॉक्यूमेंट प्रकार','select',0,['PAN Card','Aadhaar','GST Certificate','Udyam Certificate','Agreement','Bank Passbook','Other']],['owner','किसका डॉक्यूमेंट','text'],['location','कहाँ रखा है','text'],['date','तारीख','date'],['note','नोट','text']]},
+ cashbook:{title:'🏦 बैंक / कैशबुक',fields:[['account','खाता','select',0,['Cash','Bank']],['type','लेनदेन','select',0,['आया (Income)','गया (Expense)']],['name','विवरण','text',1],['amount','रकम ₹','number',1],['date','तारीख','date',1],['note','नोट','text']]}
+};
 let db=loadDB(),editing=null,activeReport=[];
-function loadDB(){try{return JSON.parse(localStorage.getItem(DBKEY))||{}}catch(e){return {}}}
-function persist(){try{localStorage.setItem(DBKEY,JSON.stringify(db));return true}catch(e){alert('Storage bhar gaya');return false}}
+function loadDB(){ try{ let d=JSON.parse(localStorage.getItem(DBKEY)||'{}'); Object.keys(CONFIG).forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]}); return d; }catch(e){return Object.fromEntries(Object.keys(CONFIG).map(k=>[k,[]]))} }
 function arr(k){return Array.isArray(db[k])?db[k]:[]}
+function persistLocalOnly(){ try{localStorage.setItem(DBKEY,JSON.stringify(db));return true}catch(e){return false} }
+function persist(){ let ok=persistLocalOnly(); if(ok) syncToFirebase(); if(!ok) alert('Storage भर गया। Backup डाउनलोड करें।'); return ok; }
 function money(n){return '₹'+(Number(n)||0).toLocaleString('en-IN')}
-function today(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function fmtDate(d){if(!d)return 'Tareekh nahi';let p=d.split('-');if(p.length===3)return p[2]+'/'+p[1]+'/'+p[0];return d}
-function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function val(id){return document.getElementById(id).value.trim()}
-function num(id){return Math.max(0,Number(val(id))||0)}
-function setDefaults(){document.querySelectorAll('input[type=date]').forEach(x=>{if(!x.value)x.value=today()})}
-function getPass(){return localStorage.getItem('yid25_pass')||'0027'}
-function checkPass(){if(document.getElementById('passInput').value===getPass()){document.getElementById('lockScreen').style.display='none';sessionStorage.setItem('yid_unlocked','yes')}else{document.getElementById('passMsg').innerText='❌ Galat Password!';document.getElementById('passInput').value=''}}
-function lockApp(){document.getElementById('lockScreen').style.display='flex';document.getElementById('passInput').value='';sessionStorage.removeItem('yid_unlocked')}
-function goWebsite(){window.location.href='https://yasin-infra.github.io/v16/';}
-function changePass(){let np=document.getElementById('newPass').value.trim();if(np.length<4)return alert('Password kam se kam 4 ank ka rakho');localStorage.setItem('yid25_pass',np);alert('Password badal gaya! Naya: '+np);document.getElementById('newPass').value=''}
-if(sessionStorage.getItem('yid_unlocked')==='yes'){document.getElementById('lockScreen').style.display='none'}
-const navItems=[['dashboard','📊 Dashboard'],['labour','1. Majdur'],['expenses','2. Office'],['staff','3. Staff'],['parties','4. Party'],['projects','5. Project'],['materials','6. Material'],['purchases','7. Purchase'],['sales','8. Sales'],['invoices','9. Bill'],['documents','10. Document'],['cashbook','11. Bank'],['reports','📑 Reports']];
-function buildNav(){let n=document.getElementById('nav');navItems.forEach(([id,label],i)=>{let b=document.createElement('button');b.textContent=label;b.className=i===0?'active':'';b.onclick=()=>show(id,b);n.appendChild(b)})}
-function show(id,btn){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');else{let i=navItems.findIndex(x=>x[0]===id);document.querySelectorAll('.nav button')[i]?.classList.add('active')};window.scrollTo(0,0)}
-function clearForm(k){editing=null;let ids={labour:['lName','lWork','lDate','lAttend','lRate','lType','lAmount'],expenses:['eName','eAmount','eDate','eNote'],staff:['sName','sPost','sMobile','sSalary','sDate','sNote'],parties:['pName','pSite','pType','pAmount','pDate','pNote'],projects:['prName','prParty','prSite','prStatus','prDeal','prReceived','prCost','prDate'],materials:['mName','mSite','mDate','mUnit','mIn','mOut'],purchases:['puItem','puShop','puSite','puAmount','puStatus','puDate','puPaid'],sales:['saItem','saParty','saProject','saAmount','saReceived','saDate'],documents:['dType','dOwner','dLocation','dNote'],cashbook:['bAccount','bType','bDesc','bAmount','bDate','bNote']};(ids[k]||[]).forEach(id=>{let e=document.getElementById(id);if(e){if(e.type==='date')e.value=today();else if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=''}})}
-function getForm(k){let m={labour:{name:val('lName'),work:val('lWork'),date:val('lDate'),attend:val('lAttend'),rate:num('lRate'),type:val('lType'),amount:num('lAmount')},expenses:{name:val('eName'),amount:num('eAmount'),date:val('eDate'),note:val('eNote')},staff:{name:val('sName'),post:val('sPost'),mobile:val('sMobile'),salary:num('sSalary'),date:val('sDate'),note:val('sNote')},parties:{name:val('pName'),site:val('pSite'),type:val('pType'),amount:num('pAmount'),date:val('pDate'),note:val('pNote')},projects:{name:val('prName'),party:val('prParty'),site:val('prSite'),status:val('prStatus'),deal:num('prDeal'),received:num('prReceived'),cost:num('prCost'),date:val('prDate')},materials:{name:val('mName'),site:val('mSite'),date:val('mDate'),unit:val('mUnit'),inQty:num('mIn'),outQty:num('mOut')},purchases:{item:val('puItem'),shop:val('puShop'),site:val('puSite'),amount:num('puAmount'),status:val('puStatus'),date:val('puDate'),paid:num('puPaid')},sales:{item:val('saItem'),party:val('saParty'),project:val('saProject'),amount:num('saAmount'),received:num('saReceived'),date:val('saDate')},documents:{type:val('dType'),owner:val('dOwner'),location:val('dLocation'),note:val('dNote')},cashbook:{account:val('bAccount'),type:val('bType'),desc:val('bDesc'),amount:num('bAmount'),date:val('bDate'),note:val('bNote')}};return m[k]}
-function saveEntry(k){let x=getForm(k);let req={labour:'name',expenses:'name',staff:'name',parties:'name',projects:'name',materials:'name',purchases:'item',sales:'item',documents:'type',cashbook:'desc'}[k];if(!x[req])return alert('Jaruri naam bharein');if(!x.date&&k!=='documents')return alert('Tareekh bharein');if(['labour','expenses','parties','purchases','sales','cashbook'].includes(k)&&!(x.amount>0))return alert('Rakam 0 se adhik bharein');db[k]=arr(k);if(editing&&editing.k===k){let i=db[k].findIndex(z=>z.id===editing.id);if(i>=0)db[k][i]={...db[k][i],...x};editing=null}else db[k].push({...x,id:String(Date.now())+Math.random(),created:new Date().toISOString()});if(persist()){clearForm(k);renderAll();alert('Save ho gaya ✅ - '+fmtDate(x.date))}}
-function editEntry(k,id){let x=arr(k).find(z=>z.id===id);if(!x)return;editing={k:k,id:id};let map={labour:{name:'lName',work:'lWork',date:'lDate',attend:'lAttend',rate:'lRate',type:'lType',amount:'lAmount'},expenses:{name:'eName',amount:'eAmount',date:'eDate',note:'eNote'},staff:{name:'sName',post:'sPost',mobile:'sMobile',salary:'sSalary',date:'sDate',note:'sNote'},parties:{name:'pName',site:'pSite',type:'pType',amount:'pAmount',date:'pDate',note:'pNote'},projects:{name:'prName',party:'prParty',site:'prSite',status:'prStatus',deal:'prDeal',received:'prReceived',cost:'prCost',date:'prDate'},materials:{name:'mName',site:'mSite',date:'mDate',unit:'mUnit',inQty:'mIn',outQty:'mOut'},purchases:{item:'puItem',shop:'puShop',site:'puSite',amount:'puAmount',status:'puStatus',date:'puDate',paid:'puPaid'},sales:{item:'saItem',party:'saParty',project:'saProject',amount:'saAmount',received:'saReceived',date:'saDate'},documents:{type:'dType',owner:'dOwner',location:'dLocation',note:'dNote'},cashbook:{account:'bAccount',type:'bType',desc:'bDesc',amount:'bAmount',date:'bDate',note:'bNote'}}[k];Object.entries(map).forEach(([f,id2])=>{let e=document.getElementById(id2);if(e)e.value=x[f]??''});show(k);window.scrollTo({top:0,behavior:'smooth'})}
-function deleteEntry(k,id){if(!confirm('Pakka delete karna hai?'))return;db[k]=arr(k).filter(x=>x.id!==id);persist();renderAll()}
-function entryCard(k,x){let title=x.name||x.item||x.desc||x.type||'Entry';let amount=x.amount!=null?money(x.amount):x.salary!=null?'Salary '+money(x.salary):x.deal!=null?'Deal '+money(x.deal):x.inQty!=null?'Aaya '+x.inQty+' / Gaya '+x.outQty:'';let det=Object.entries(x).filter(([f])=>!['id','created','name','item','desc','amount','date'].includes(f)).map(([f,v])=>safe(f)+': '+safe(v)).join(' • ');return `<div class="entry"><div><b>📅 ${safe(fmtDate(x.date))} | ${safe(title)}</b><small>${det}</small></div><div><b>${amount}</b><div class="mini"><button onclick="editEntry('${k}','${x.id}')">Edit</button><button class="danger" onclick="deleteEntry('${k}','${x.id}')">Delete</button></div></div></div>`}
-function renderList(k,id){let a=arr(k).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));document.getElementById(id).innerHTML=a.length?a.map(x=>entryCard(k,x)).join(''):'<div class="empty">Abhi koi entry nahi hai.</div>'}
-function renderAll(){Object.keys(modules).forEach(k=>{let id=k+'List';if(document.getElementById(id))renderList(k,id)});let total=(k,f)=>arr(k).reduce((s,x)=>s+(Number(x[f])||0),0);let t=today();let aajPresent=arr('labour').filter(x=>x.date===t&&x.attend==='Present').length;let partyJama=arr('parties').filter(x=>x.type.includes('Jama')).reduce((s,x)=>s+x.amount,0);let partyDiya=arr('parties').filter(x=>!x.type.includes('Jama')).reduce((s,x)=>s+x.amount,0);let cash=0,bank=0;arr('cashbook').forEach(x=>{let s=x.type.includes('आया')?1:-1;if(x.account==='Cash')cash+=s*x.amount;else bank+=s*x.amount});let deal=total('projects','deal'),cost=total('projects','cost');let stockIn=total('materials','inQty'),stockOut=total('materials','outQty');document.getElementById('dashStats').innerHTML=[['Aaj Present',aajPresent],['Majdur Total',money(total('labour','amount'))],['Party Baki',money(partyDiya-partyJama)],['Total Sale',money(total('sales','amount'))],['Bank: '+money(bank)+' | Cash: '+money(cash),'Bank + Cash'],['Project Profit',money(deal-cost)],['Material Stock',(stockIn-stockOut)],['Total Expense',money(total('expenses','amount'))]].map(x=>`<div class="stat"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');document.getElementById('dashSummary').textContent='Bank: '+money(bank)+' | Cash: '+money(cash)+' | Project Profit: '+money(deal-cost)+' | Material Stock: '+(stockIn-stockOut);let set=(id,txt)=>{let e=document.getElementById(id);if(e)e.textContent=txt};set('labourSummary','Kul: '+money(total('labour','amount')));set('expensesTotal','Kul: '+money(total('expenses','amount')));set('partiesSummary','Jama: '+money(partyJama)+' | Diya: '+money(partyDiya));set('materialsSummary','Stock Bacha: '+(stockIn-stockOut));set('purchasesTotal','Purchase: '+money(total('purchases','amount'))+' | Paid: '+money(total('purchases','paid')));set('salesTotal','Sales: '+money(total('sales','amount'))+' | Mila: '+money(total('sales','received')));set('cashbookSummary','Cash: '+money(cash)+' | Bank: '+money(bank));let recent=Object.keys(modules).flatMap(k=>arr(k).map(x=>({...x,_k:k}))).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,8);document.getElementById('recent').innerHTML=recent.length?recent.map(x=>`<div class="entry"><div><b>📅 ${safe(fmtDate(x.date))} | ${safe(modules[x._k].title)} — ${safe(x.name||x.item||x.desc||x.type||'')}</b></div><b>${x.amount!=null?money(x.amount):''}</b></div>`).join(''):'<div class="empty">Abhi koi entry nahi.</div>'}
-function buildBill(){document.getElementById('billRows').innerHTML=ITEMS.map((it,i)=>`<tr><td>${i+1}</td><td>${it[0]}</td><td><input id="q${i}" type="number" value="0" oninput="calcInvoice()"></td><td><input id="r${i}" type="number" value="${it[1]}" oninput="calcInvoice()"></td><td id="a${i}">0</td></tr>`).join('')}
-function calcInvoice(){let sum=0;ITEMS.forEach((it,i)=>{let q=Number(document.getElementById('q'+i).value)||0;let r=Number(document.getElementById('r'+i).value)||0;let amt=q*r;document.getElementById('a'+i).textContent=amt.toLocaleString('en-IN');sum+=amt});document.getElementById('invoiceTotal').textContent='Kul Bill: '+money(sum)}
-function clearBill(){ITEMS.forEach((it,i)=>{document.getElementById('q'+i).value=0;document.getElementById('r'+i).value=it[1]});calcInvoice()}
-function invoiceText(){let t=`YASIN INFRA BILL\nBill No: ${val('iNumber')}\nCustomer: ${val('iCustomer')}\nSite: ${val('iSite')}\nDate: ${fmtDate(val('iDate'))}\n----------------\n`;ITEMS.forEach((it,i)=>{let q=Number(document.getElementById('q'+i).value)||0;if(q>0){let r=Number(document.getElementById('r'+i).value)||0;t+=`${it[0]}: ${q} x ${r} = ${(q*r).toLocaleString('en-IN')}\n`}});t+=`----------------\n${document.getElementById('invoiceTotal').textContent}`;return t}
-function shareInvoice(){window.open('https://wa.me/?text='+encodeURIComponent(invoiceText()),'_blank')}
-function printInvoice(){let w=window.open('','_blank');if(!w)return alert('Popup allow karein');w.document.write('<html><head><title>BILL</title><style>body{font-family:Arial;padding:25px}pre{white-space:pre-wrap;font:16px/1.7 Arial}</style></head><body><h2>YASIN INFRA</h2><pre>'+safe(invoiceText())+'</pre><script>window.onload=()=>window.print()<\/script></body></html>');w.document.close()}
-function backupData(){let txt=JSON.stringify({app:'YASIN INFRA V25 FINAL',data:db});let blob=new Blob([txt],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='YASIN_V25_Backup_'+today()+'.json';a.click()}
-function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let obj=JSON.parse(r.result);db=obj.data||obj;persist();renderAll();alert('Restore ho gaya ✅')}catch(err){alert('Sahi Backup nahi hai')};e.target.value=''};r.readAsText(f)}
-function makeReport(){let k=val('reportType'),from=val('rFrom'),to=val('rTo');activeReport=k==='all'?Object.keys(modules).flatMap(kk=>arr(kk).map(x=>({module:modules[kk].title,...x}))):arr(k).map(x=>({module:modules[k].title,...x}));activeReport=activeReport.filter(x=>(!from||!x.date||x.date>=from)&&(!to||!x.date||x.date<=to));activeReport.sort((a,b)=>(b.date||'').localeCompare(a.date||''));document.getElementById('reportResult').innerHTML=activeReport.map(x=>`<div class="entry"><div><b>📅 ${safe(fmtDate(x.date))} | ${safe(x.module)} — ${safe(x.name||x.item||x.desc||x.type||'')}</b></div><b>${x.amount!=null?money(x.amount):''}</b></div>`).join('')||'<div class="empty">Koi entry nahi</div>'}
-function exportCSV(){if(!activeReport.length)makeReport();if(!activeReport.length)return alert('Entry nahi hai');let keys=[...new Set(activeReport.flatMap(x=>Object.keys(x)))];let csv=[keys.join(','),...activeReport.map(x=>keys.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Report_'+today()+'.csv';a.click()}
-buildNav();setDefaults();buildBill();renderAll();calcInvoice();
+function today(){ let d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function fmtDate(d){ if(!d)return '-'; let p=d.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:d; }
+function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toggleMenu(){ document.getElementById('nav').classList.toggle('open'); document.getElementById('overlay').classList.toggle('open'); }
+function goWebsite(){location.href='https://yasin-infra.github.io/v16/'}
+function getPass(){return localStorage.getItem(PASSKEY)||'0027'}
+function checkPass(){ if(document.getElementById('passInput').value===getPass()){ document.getElementById('lockScreen').style.display='none'; sessionStorage.setItem('yid16_unlocked','yes'); }else{ document.getElementById('passMsg').textContent='गलत Password!'; document.getElementById('passInput').value=''; } }
+function lockApp(){ sessionStorage.removeItem('yid16_unlocked'); document.getElementById('lockScreen').style.display='flex'; document.getElementById('passInput').value=''; }
+function changePass(){ let p=document.getElementById('newPass').value.trim(); if(p.length<4)return alert('कम से कम 4 अक्षर का Password रखें'); localStorage.setItem(PASSKEY,p); document.getElementById('newPass').value=''; alert('Password बदल गया'); }
+if(sessionStorage.getItem('yid16_unlocked')==='yes')document.getElementById('lockScreen').style.display='none';
+function buildModules(){
+ let menu=document.getElementById('menuItems'); let views=document.getElementById('moduleViews'); let report=document.getElementById('reportType');
+ report.innerHTML='<option value="all">सभी मॉड्यूल</option>';
+ Object.entries(CONFIG).forEach(([k,c])=>{
+  let b=document.createElement('button'); b.className='item';b.textContent=c.title; b.onclick=()=>show(k,b);menu.appendChild(b);
+  report.innerHTML+=`<option value="${k}">${c.title}</option>`;
+  let sec=document.createElement('section'); sec.id=k;sec.className='view';
+  sec.innerHTML=`<div class="panel"><h2>${c.title}</h2><div class="grid" id="${k}_form"></div><div class="actions"><button class="gold" onclick="saveEntry('${k}')">💾 SAVE / UPDATE</button><button class="darkbtn" onclick="clearForm('${k}')">नया फॉर्म</button></div><div class="total" id="${k}_total"></div><h3>सभी एंट्री</h3><div id="${k}_list"></div></div>`;
+  views.appendChild(sec);
+  let form=document.getElementById(k+'_form');
+  c.fields.forEach(f=>{ let [id,label,type,required,options]=f; let html=''; if(type==='select'){ html=`<select id="${k}_${id}">${options.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`; }else{ html=`<input id="${k}_${id}" type="${type}" ${type==='number'?'min="0" step="any"':''} ${required?'required':''}>`; } let div=document.createElement('div'); div.innerHTML=`<label>${label}${required?' *':''}</label>${html}`; form.appendChild(div); });
+ });
+}
+function show(id,btn){ document.querySelectorAll('.view').forEach(x=>x.classList.remove('active')); let sec=document.getElementById(id); if(sec)sec.classList.add('active'); document.querySelectorAll('.nav button.item').forEach(x=>x.classList.remove('active')); if(btn)btn.classList.add('active'); else document.querySelectorAll('.nav button.item').forEach(x=>{ if(x.getAttribute('onclick')?.includes("'"+id+"'"))x.classList.add('active'); }); if(document.getElementById('nav').classList.contains('open'))toggleMenu(); window.scrollTo(0,0); }
+function getForm(k){ let x={}; CONFIG[k].fields.forEach(f=>{ let el=document.getElementById(k+'_'+f[0]); x[f[0]]=el.value.trim(); }); return x; }
+function clearForm(k){ editing=null; CONFIG[k].fields.forEach(f=>{ let el=document.getElementById(k+'_'+f[0]); el.value=f[2]==='date'?today():''; }); }
+function saveEntry(k){
+ let x=getForm(k); let required=CONFIG[k].fields.filter(f=>f[3]).map(f=>f[0]);
+ if(required.some(f=>!x[f]))return alert('सभी जरूरी जानकारी भरें');
+ if(CONFIG[k].fields.some(f=>f[0]==='amount')&&!(Number(x.amount)>0))return alert('रकम 0 से अधिक भरें');
+ if(k==='projects'&&Number(x.received)>Number(x.deal)&&Number(x.deal)>0)return alert('मिली रकम कॉन्ट्रैक्ट से ज्यादा है। जाँच करें।');
+ if(k==='purchases'&&Number(x.paid)>Number(x.amount)&&Number(x.amount)>0)return alert('पेमेंट कुल रकम से ज्यादा है।');
+ if(k==='sales'&&Number(x.received)>Number(x.amount)&&Number(x.amount)>0)return alert('मिली रकम कुल बिक्री से ज्यादा है।');
+ db[k]=arr(k);
+ if(editing&&editing.k===k){ let i=db[k].findIndex(z=>z.id===editing.id); if(i>=0)db[k][i]={...db[k][i],...x}; }else{ db[k].push({...x,id:String(Date.now())+Math.random(),created:new Date().toISOString()}); }
+ if(persist()){clearForm(k);renderAll();alert('एंट्री सेव हो गई ✅')}
+}
+function editEntry(k,id){ let x=arr(k).find(z=>z.id===id);if(!x)return; editing={k,id}; CONFIG[k].fields.forEach(f=>document.getElementById(k+'_'+f[0]).value=x[f[0]]??''); show(k); }
+function deleteEntry(k,id){ if(!confirm('क्या आप यह एंट्री हमेशा के लिए Delete करना चाहते हैं?'))return; db[k]=arr(k).filter(x=>x.id!==id); persist();renderAll(); }
+function entryCard(k,x){ let title=x.name||x.item||x.type||'Entry'; let amount=x.amount!==undefined?money(x.amount):''; let details=CONFIG[k].fields.filter(f=>!['name','item','amount','date'].includes(f[0])&&x[f[0]]!==undefined&&x[f[0]]!=='').map(f=>esc(f[1])+': '+esc(x[f[0]])).join(' • '); return `<div class="entry"><div style="min-width:0"><b>${esc(fmtDate(x.date))} | ${esc(title)}</b><small>${details}</small></div><div style="text-align:right;flex-shrink:0"><b style="color:#f5c542">${amount}</b><div class="mini"><button class="gold" onclick="editEntry('${k}','${x.id}')">✏️ Edit</button><button class="red" onclick="deleteEntry('${k}','${x.id}')">🗑️ Delete</button></div></div></div>`; }
+function renderList(k){ let a=arr(k).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')); document.getElementById(k+'_list').innerHTML=a.length?a.map(x=>entryCard(k,x)).join(''):'<div class="empty">अभी कोई एंट्री नहीं है</div>'; let sum=a.reduce((s,x)=>s+(Number(x.amount)||0),0); let el=document.getElementById(k+'_total'); if(el)el.textContent='कुल रकम: '+money(sum)+' | कुल एंट्री: '+a.length; }
+function total(k,f='amount'){return arr(k).reduce((s,x)=>s+(Number(x[f])||0),0)}
+function renderDashboard(){
+ let officeIn=total('officeIncome'),officeOut=total('officeExpense'); let home=total('homeExpense'),extra=total('extraExpense'); let sales=total('sales'),received=total('sales','received'); let projects=total('projects','deal'),cost=total('projects','cost');
+ let cash=0,bank=0; arr('cashbook').forEach(x=>{ let n=Number(x.amount)||0,s=x.type.includes('आया')?1:-1; if(x.account==='Cash')cash+=s*n;else bank+=s*n; });
+ let items=[['ऑफिस इनकम',money(officeIn)],['ऑफिस खर्च',money(officeOut)],['घर खर्च',money(home)],['एक्स्ट्रा खर्च',money(extra)],['कुल बिक्री',money(sales)],['बिक्री मिली',money(received)],['प्रोजेक्ट मुनाफा',money(projects-cost)],['कुल खरीदारी',money(total('purchases'))],['कैश बैलेंस',money(cash)],['बैंक बैलेंस',money(bank)],['पार्टी जमा',money(arr('parties').filter(x=>x.type.includes('जमा')).reduce((s,x)=>s+Number(x.amount||0),0))],['पार्टी खर्च',money(arr('parties').filter(x=>!x.type.includes('जमा')).reduce((s,x)=>s+Number(x.amount||0),0))]];
+ document.getElementById('stats').innerHTML=items.map(x=>`<div class="stat"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');
+ document.getElementById('summary').textContent='ऑफिस इनकम: '+money(officeIn)+' | सभी खर्च: '+money(officeOut+home+extra)+' | बैंक + कैश: '+money(bank+cash);
+ let recent=Object.keys(CONFIG).flatMap(k=>arr(k).map(x=>({...x,_k:k}))).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,8);
+ document.getElementById('recent').innerHTML=recent.length?recent.map(x=>`<div class="entry"><div><b>${esc(CONFIG[x._k].title)} | ${esc(x.name||x.item||x.type||'')}</b><small>${esc(fmtDate(x.date))}</small></div><b style="color:#f5c542">${x.amount!==undefined?money(x.amount):''}</b></div>`).join(''):'<div class="empty">अभी कोई एंट्री नहीं</div>';
+}
+function renderAll(){ Object.keys(CONFIG).forEach(renderList); renderDashboard(); }
+function backupData(){ let blob=new Blob([JSON.stringify({app:'YASIN INFRA V16',data:db},null,2)],{type:'application/json'}); let a=document.createElement('a'),url=URL.createObjectURL(blob); a.href=url;a.download='YASIN_INFRA_V16_BACKUP_'+today()+'.json';a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000); }
+function restoreData(e){ let file=e.target.files[0];if(!file)return; let r=new FileReader(); r.onload=()=>{ try{ let obj=JSON.parse(r.result),d=obj.data||obj; if(!d||typeof d!=='object')throw Error('Invalid'); Object.keys(CONFIG).forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]}); if(!confirm('पुराना डेटा बदलकर Backup वाला डेटा लाना है?'))return; db=d;persist();renderAll();alert('Backup Restore हो गया ✅'); }catch(err){alert('गलत Backup फाइल है')} finally{e.target.value=''} }; r.readAsText(file); }
+function makeReport(){ let k=document.getElementById('reportType').value; let from=document.getElementById('rFrom').value,to=document.getElementById('rTo').value; activeReport=Object.keys(CONFIG).filter(x=>k==='all'||x===k).flatMap(x=>arr(x).map(y=>({...y,module:CONFIG[x].title}))); activeReport=activeReport.filter(x=>(!from||!x.date||x.date>=from)&&(!to||!x.date||x.date<=to)); activeReport.sort((a,b)=>(b.date||'').localeCompare(a.date||'')); document.getElementById('reportResult').innerHTML=activeReport.length?activeReport.map(x=>`<div class="entry"><div><b>${esc(x.module)} | ${esc(x.name||x.item||x.type||'')}</b><small>${esc(fmtDate(x.date))}</small></div><b style="color:#f5c542">${x.amount!==undefined?money(x.amount):''}</b></div>`).join(''):'<div class="empty">कोई एंट्री नहीं मिली</div>'; }
+function exportCSV(){ if(!activeReport.length)makeReport(); if(!activeReport.length){ activeReport=Object.keys(CONFIG).flatMap(k=>arr(k).map(x=>({...x,module:CONFIG[k].title}))); } if(!activeReport.length)return alert('कोई डेटा नहीं है'); let keys=[...new Set(activeReport.flatMap(x=>Object.keys(x)))]; let csv=[keys.join(','),...activeReport.map(x=>keys.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n'); let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}); let a=document.createElement('a'),url=URL.createObjectURL(blob); a.href=url;a.download='YASIN_REPORT_'+today()+'.csv';a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000); }
+buildModules();
+Object.keys(CONFIG).forEach(k=>{ CONFIG[k].fields.forEach(f=>{ let el=document.getElementById(k+'_'+f[0]); if(el&&f[2]==='date')el.value=today(); }); });
+renderAll();
+loadFromFirebase();
 </script>
 </body>
 </html>
