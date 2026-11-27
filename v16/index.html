@@ -55,9 +55,11 @@ th{color:var(--gold);background:#252525}
 table input{min-width:65px;padding:7px}
 .hidden{display:none!important}
 #lockScreen{position:fixed;inset:0;background:#080808;z-index:9999;display:flex;justify-content:center;align-items:center;padding:20px}
-.lockBox{width:100%;max-width:360px;background:#202020;border:2px solid var(--gold);padding:25px;border-radius:16px;text-align:center}
-.lockBox h1{color:var(--gold)}
-.lockBox input{text-align:center;font-size:22px;letter-spacing:5px;margin:10px 0}
+.lockBox{width:100%;max-width:320px;background:#202020;border:2px solid var(--gold);padding:18px 18px 16px;border-radius:16px;text-align:center}
+.lockBox h1{color:var(--gold);font-size:26px;margin:5px 0}
+.lockBox h3{margin:5px 0;font-size:16px}
+.lockBox p{margin:5px 0;font-size:13px}
+.lockBox input{text-align:center;font-size:18px;letter-spacing:3px;margin:10px 0;padding:10px}
 footer{text-align:center;color:#888;font-size:12px;padding:20px}
 @media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.brand h2{font-size:16px}.topbuttons button{font-size:11px;padding:8px}.entry{align-items:flex-start}.mini{flex-wrap:wrap}}
 @media print{header,.nav,.overlay,.no-print,footer,#lockScreen{display:none!important}.view{display:none!important}.view.active{display:block!important}body{background:white;color:black}.panel{background:white;color:black;border:0}.entry{color:black;background:white}}
@@ -165,7 +167,6 @@ footer{text-align:center;color:#888;font-size:12px;padding:20px}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-// ===== FIREBASE CONFIG - YAHAN APNA CONFIG DALO =====
 const firebaseConfig = {
   apiKey: "PASTE_YOUR_API_KEY_HERE",
   authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
@@ -197,7 +198,6 @@ function loadFromFirebase(){
     }
   });
 }
-
 const DBKEY='yasin_infra_v16_black_gold';
 const PASSKEY='yid16_pass';
 const CONFIG={
@@ -223,7 +223,7 @@ function today(){ let d=new Date(); return d.getFullYear()+'-'+String(d.getMonth
 function fmtDate(d){ if(!d)return '-'; let p=d.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:d; }
 function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function toggleMenu(){ document.getElementById('nav').classList.toggle('open'); document.getElementById('overlay').classList.toggle('open'); }
-function goWebsite(){location.href='https://yasin-infra.github.io/v16/'}
+function goWebsite(){location.href='https://yidhasegaon.in/'}
 function getPass(){return localStorage.getItem(PASSKEY)||'0027'}
 function checkPass(){ if(document.getElementById('passInput').value===getPass()){ document.getElementById('lockScreen').style.display='none'; sessionStorage.setItem('yid16_unlocked','yes'); }else{ document.getElementById('passMsg').textContent='गलत Password!'; document.getElementById('passInput').value=''; } }
 function lockApp(){ sessionStorage.removeItem('yid16_unlocked'); document.getElementById('lockScreen').style.display='flex'; document.getElementById('passInput').value=''; }
