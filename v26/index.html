@@ -129,13 +129,13 @@ footer{background:#000;border-top:3px solid var(--gold);text-align:center;color:
 </div>
 </div>
 
-<div id="v15" class="hidden"><div class="card"><h2>V15 - Purana Wala</h2><p>Tera purana V15 yaha rahega.</p></div></div>
+<div id="vyd84" class="hidden"><div class="card"><h2>yd84 - Yasin Infra</h2><p>yd84 wala version yaha khulega. Ab ye button kaam karega!</p><button class="btn gold" onclick="showVer('v27','bV27')">⬅️ V27 par wapas jao</button></div></div>
 <div id="v16" class="hidden"><div class="card"><h2>V16 - Purana Wala</h2><p>Tera purana V16 yaha rahega.</p></div></div>
 
 <footer>© 2026 YASIN INFRA DEVELOPERS<br>HASEGAON • V27 FINAL<br>BLACK • GOLD • DREAM • PLAN • BUILD</footer>
 
 <script>
-function showVer(id,btn){ ['v27','v15','v16'].forEach(function(v){document.getElementById(v).classList.add('hidden')}); document.getElementById(id).classList.remove('hidden'); ['bV27','bV15','bV16'].forEach(function(b){document.getElementById(b).classList.remove('on')}); document.getElementById(btn).classList.add('on'); window.scrollTo(0,0); }
+function showVer(id,btn){ ['v27','vyd84','v16'].forEach(function(v){var el=document.getElementById(v); if(el) el.classList.add('hidden')}); var target=document.getElementById(id); if(target) target.classList.remove('hidden'); ['bV27','byd84','bV16'].forEach(function(b){var be=document.getElementById(b); if(be) be.classList.remove('on')}); var bEl=document.getElementById(btn); if(bEl) bEl.classList.add('on'); window.scrollTo(0,0); }
 const $=id=>document.getElementById(id);
 const num=id=>{let el=$(id); if(!el) return 0; return Math.max(0,parseFloat(el.value)||0);};
 const money=n=>Math.round(n).toLocaleString('en-IN');
