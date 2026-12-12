@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1. Agreement - Yasin Infra Developers</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef2f5; margin: 0; padding: 15px; color: #333; }
+        .container { max-width: 900px; margin: auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .top-nav { margin-bottom: 15px; }
+        .home-btn { display: inline-block; background: #34495e; color: white; text-decoration: none; padding: 8px 15px; border-radius: 5px; font-size: 13px; font-weight: bold; }
+        .header-brand { text-align: center; border-bottom: 3px solid #1a5276; padding-bottom: 12px; margin-bottom: 20px; }
+        .header-brand h1 { margin: 0; color: #1a5276; font-size: 26px; }
+        .header-brand p { margin: 5px 0 0; color: #555; font-size: 14px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+        .form-group { display: flex; flex-direction: column; }
+        label { font-weight: bold; margin-bottom: 5px; font-size: 13px; color: #2c3e50; }
+        input, select { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+        .btn-group { margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 11px 22px; font-size: 15px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; color: white; }
+        .btn-green { background-color: #28a745; }
+        .btn-blue { background-color: #007bff; }
+        .print-box { margin-top: 30px; padding: 35px; border: 2px solid #000; background: #fff; line-height: 1.7; display: none; }
+        .doc-letterhead { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; }
+        .doc-letterhead h2 { margin: 0; font-size: 22px; text-transform: uppercase; }
+        .doc-letterhead p { margin: 4px 0 0; font-size: 13px; }
+        .doc-title { text-align: center; text-decoration: underline; font-size: 18px; font-weight: bold; margin-bottom: 20px; }
+        .signatures { display: flex; justify-content: space-between; margin-top: 60px; font-weight: bold; }
+        @media print {
+            body * { visibility: hidden; }
+            #agreementOutput, #agreementOutput * { visibility: visible; }
+            #agreementOutput { position: absolute; left: 0; top: 0; width: 100%; border: none; padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top-nav"><a href="index.html" class="home-btn">🏠 Home / Dashboard</a></div>
+    <div class="header-brand">
+        <h1>Yasin Infra Developers</h1>
+        <p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p>
+    </div>
+    <h3 style="color:#1a5276; margin-top:0;">📄 निर्माण कार्य अनुबंध पत्र (Agreement Generator)</h3>
+    <div class="form-grid">
+        <div class="form-group">
+            <label>भाषा चुनें (Language):</label>
+            <select id="agLang"><option value="hi">हिंदी (Hindi)</option><option value="en">अंग्रेजी (English)</option></select>
+        </div>
+        <div class="form-group">
+            <label>ठेके का प्रकार (Contract Type):</label>
+            <select id="agType"><option value="material">With Material (मटेरियल सहित)</option><option value="labour">Only Labour (सिर्फ लेबर रेट)</option></select>
+        </div>
+        <div class="form-group"><label>ठेकेदार / प्रोप्राइटर का नाम:</label><input type="text" id="agContractor" placeholder="उदा. यासीन शेख"></div>
+        <div class="form-group"><label>तारीख (Date):</label><input type="text" id="agDate" value="09/12/2026"></div>
+        <div class="form-group"><label>पार्टी (मकान मालिक) का नाम:</label><input type="text" id="agClient" placeholder="उदा. सुरेश देशमुख"></div>
+        <div class="form-group"><label>पार्टी का पता और मोबाइल:</label><input type="text" id="agAddress" placeholder="उदा. हसेगाव, ता. औसा, जि. लातूर"></div>
+        <div class="form-group"><label>प्लॉट नंबर / साइट का पता:</label><input type="text" id="agPlot" placeholder="उदा. प्लॉट नं. 12, भुसनी रोड"></div>
+        <div class="form-group"><label>कुल एरिया (Sq. Ft.):</label><input type="number" id="agArea" placeholder="उदा. 1000"></div>
+        <div class="form-group"><label>रेट (प्रति Sq. Ft. ₹):</label><input type="number" id="agRate" placeholder="उदा. 1650 या 350"></div>
+        <div class="form-group"><label>समय-सीमा (महीने / Months):</label><input type="text" id="agDuration" placeholder="उदा. 8 महीने"></div>
+    </div>
+    <div class="btn-group">
+        <button class="btn btn-green" onclick="generateAgreement()">एग्रीमेंट बनाएं (Generate)</button>
+        <button class="btn btn-blue" onclick="window.print()">प्रिंट / PDF सेव करें</button>
+    </div>
+    <div id="agreementOutput" class="print-box"></div>
+</div>
+<script>
+function generateAgreement() {
+    const lang = document.getElementById('agLang').value;
+    const type = document.getElementById('agType').value;
+    const contractor = document.getElementById('agContractor').value || "Proprietor, Yasin Infra Developers";
+    const date = document.getElementById('agDate').value || "__________";
+    const client = document.getElementById('agClient').value || "[Client Name]";
+    const address = document.getElementById('agAddress').value || "[Client Address]";
+    const plot = document.getElementById('agPlot').value || "[Plot No]";
+    const area = parseFloat(document.getElementById('agArea').value) || 0;
+    const rate = parseFloat(document.getElementById('agRate').value) || 0;
+    const duration = document.getElementById('agDuration').value || "[Duration]";
+    const totalAmount = (area * rate).toLocaleString('en-IN');
+
+    let content = "";
+    if (lang === "hi") {
+        let terms = type === "material" ? `
+            <p><strong>1. ठेके का प्रकार (With Material):</strong> यह निर्माण कार्य <strong>मटेरियल सहित</strong> तय किया गया है। सीमेंट (UltraTech/ACC), सरिया (Tata/JSW), ईंट, रेत और गिट्टी अच्छी गुणवत्ता की ठेकेदार द्वारा लगाई जाएगी।</p>
+            <p><strong>2. भुगतान के चरण:</strong> एडवांस 15% | प्लिंथ लेवल 20% | छत (Slab) 25% | चिनाई व प्लास्टर 20% | फ्लोरिंग व पेंटिंग 15% | हैंडओवर 5%।</p>
+        ` : `
+            <p><strong>1. ठेके का प्रकार (Only Labour):</strong> यह ठेका <strong>केवल मजदूरी (Labour Rate)</strong> पर तय हुआ है। सारा मटेरियल मालिक द्वारा समय पर साइट पर दिया जाएगा। शटरिंग और औजार ठेकेदार के रहेंगे।</p>
+            <p><strong>2. भुगतान के चरण:</strong> एडवांस 10% | फाउंडेशन व कॉलम 15% | प्लिंथ 15% | छत (Slab) ढलाई 25% | चिनाई 15% | प्लास्टर 15% | हैंडओवर 5%।</p>
+        `;
+        content = `
+            <div class="doc-letterhead"><h2>Yasin Infra Developers</h2><p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p></div>
+            <div class="doc-title">निर्माण कार्य अनुबंध पत्र (${type === 'material' ? 'With Material' : 'Only Labour'})</div>
+            <p>यह अनुबंध आज दिनांक <strong>${date}</strong> को हसेगाव, जिला लातूर (महाराष्ट्र) में निम्नलिखित दो पक्षों के बीच किया जा रहा है:</p>
+            <p><strong>प्रथम पक्ष (मकान मालिक):</strong> श्री/श्रीमती <strong>${client}</strong>, निवासी: ${address}।<br>
+            <strong>द्वितीय पक्ष (ठेकेदार):</strong> <strong>Yasin Infra Developers</strong>, द्वारा श्री <strong>${contractor}</strong>, पता: भुसनी रोड, हसेगाव – 413531, जि. लातूर।</p>
+            <p><strong>कार्य और कुल लागत:</strong> प्रथम पक्ष अपने प्लॉट <strong>${plot}</strong> (क्षेत्रफल: <strong>${area} Sq. Ft.</strong>) पर निर्माण कार्य <strong>₹ ${rate} प्रति Sq. Ft.</strong> की दर से द्वितीय पक्ष को सौंपते हैं। कुल अनुमानित राशि <strong>₹ ${totalAmount}/-</strong> तय हुई है।</p>
+            ${terms}
+            <p><strong>3. अन्य शर्तें:</strong> कार्य <strong>${duration}</strong> में पूरा होगा। नक्शे से बाहर के अतिरिक्त काम का खर्च अलग से देय होगा। पानी और बिजली की व्यवस्था मालिक द्वारा की जाएगी। न्यायक्षेत्र लातूर रहेगा।</p>
+            <div class="signatures"><div>प्रथम पक्ष (मालिक)</div><div>गवाह (Witness)</div><div>द्वितीय पक्ष (Yasin Infra Developers)</div></div>
+        `;
+    } else {
+        let terms = type === "material" ? `
+            <p><strong>1. Contract Type (With Material):</strong> This construction contract is <strong>With Material</strong>. Quality materials including Cement (UltraTech/ACC), Steel (Tata/JSW), Bricks, Sand, and Aggregate will be provided by the Contractor.</p>
+            <p><strong>2. Payment Schedule:</strong> Advance 15% | Plinth Level 20% | Slab Casting 25% | Brickwork & Plaster 20% | Flooring & Painting 15% | Handover 5%.</p>
+        ` : `
+            <p><strong>1. Contract Type (Only Labour):</strong> This contract is strictly on a <strong>Labour Rate basis</strong>. All construction materials must be supplied on time at the site by the Owner. Shuttering and tools belong to the Contractor.</p>
+            <p><strong>2. Payment Schedule:</strong> Advance 10% | Foundation & Columns 15% | Plinth 15% | Slab Casting 25% | Brickwork 15% | Plastering 15% | Final Handover 5%.</p>
+        `;
+        content = `
+            <div class="doc-letterhead"><h2>Yasin Infra Developers</h2><p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p></div>
+            <div class="doc-title">CONSTRUCTION CONTRACT AGREEMENT (${type === 'material' ? 'With Material' : 'Only Labour'})</div>
+            <p>This Agreement is executed on <strong>${date}</strong> at Hasegaon, Dist. Latur, Maharashtra between:</p>
+            <p><strong>FIRST PARTY (Owner):</strong> Mr./Mrs. <strong>${client}</strong>, Residing at: ${address}.<br>
+            <strong>SECOND PARTY (Contractor):</strong> <strong>Yasin Infra Developers</strong>, represented by Mr. <strong>${contractor}</strong>, Office: Bhusni Road, Hasegaon – 413531, Dist. Latur.</p>
+            <p><strong>Scope & Total Cost:</strong> The Owner awards the construction work at Plot <strong>${plot}</strong> (Total Area: <strong>${area} Sq. Ft.</strong>) to the Contractor at the rate of <strong>₹ ${rate} per Sq. Ft.</strong> The total estimated contract value is <strong>₹ ${totalAmount}/-</strong>.</p>
+            ${terms}
+            <p><strong>3. General Terms:</strong> The project shall be completed within <strong>${duration}</strong>. Any extra work outside the approved plan will be charged separately. Water and electricity at the site will be provided by the Owner. Jurisdiction shall be Latur court.</p>
+            <div class="signatures"><div>First Party (Owner)</div><div>Witness</div><div>Second Party (Yasin Infra Developers)</div></div>
+        `;
+    }
+    const out = document.getElementById('agreementOutput');
+    out.innerHTML = content;
+    out.style.display = "block";
+}
+</script>
+</body>
+</html>
