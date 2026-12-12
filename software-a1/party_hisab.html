@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3. Party Hisab - Yasin Infra Developers</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef2f5; margin: 0; padding: 15px; color: #333; }
+        .container { max-width: 1020px; margin: auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .top-nav { margin-bottom: 15px; }
+        .home-btn { display: inline-block; background: #34495e; color: white; text-decoration: none; padding: 8px 15px; border-radius: 5px; font-size: 13px; font-weight: bold; }
+        .header-brand { text-align: center; border-bottom: 3px solid #1a5276; padding-bottom: 12px; margin-bottom: 20px; }
+        .header-brand h1 { margin: 0; color: #1a5276; font-size: 26px; }
+        .header-brand p { margin: 5px 0 0; color: #555; font-size: 14px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .form-group { display: flex; flex-direction: column; }
+        label { font-weight: bold; margin-bottom: 5px; font-size: 13px; color: #2c3e50; }
+        input, select { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+        .btn-group { margin-top: 20px; display: flex; gap: 12px; justify-content: center; }
+        .btn { padding: 11px 22px; font-size: 15px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; color: white; }
+        .btn-green { background-color: #28a745; }
+        .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 4px; border: none; color: white; cursor: pointer; font-weight: bold; margin: 2px; }
+        .btn-blue { background-color: #007bff; }
+        .btn-purple { background-color: #6f42c1; }
+        .btn-wa { background-color: #25D366; }
+        .btn-red { background-color: #dc3545; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #1a5276; color: white; }
+        .badge-paid { color: #28a745; font-weight: bold; }
+        .badge-due { color: #dc3545; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top-nav"><a href="index.html" class="home-btn">🏠 Home / Dashboard</a></div>
+    <div class="header-brand">
+        <h1>Yasin Infra Developers</h1>
+        <p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p>
+    </div>
+    <h3 style="color:#1a5276; margin-top:0;">🏢 पार्टी हिसाब-किताब (Party Ledger)</h3>
+    <div class="form-grid">
+        <div class="form-group"><label>पार्टी / साइट का नाम:</label><input type="text" id="hName" placeholder="उदा. सुरेश देशमुख"></div>
+        <div class="form-group"><label>मोबाइल नंबर (WhatsApp):</label><input type="text" id="hMobile" placeholder="उदा. 98XXXXXXXX"></div>
+        <div class="form-group">
+            <label>काम का प्रकार:</label>
+            <select id="hType"><option value="With Material">With Material</option><option value="Only Labour">Only Labour</option></select>
+        </div>
+        <div class="form-group"><label>कुल तय रकम (Total Bill ₹):</label><input type="number" id="hTotal" placeholder="उदा. 1500000"></div>
+        <div class="form-group"><label>जमा हुई रकम (Paid Amount ₹):</label><input type="number" id="hPaid" placeholder="उदा. 500000"></div>
+    </div>
+    <div class="btn-group">
+        <button class="btn btn-green" onclick="saveHisab()">रिकॉर्ड सेव करें (Save)</button>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>पार्टी का नाम</th><th>काम</th><th>कुल बिल (₹)</th><th>जमा (Paid ₹)</th><th>बाकी (Due ₹)</th><th>एक्शन</th></tr>
+            </thead>
+            <tbody id="hisabTableBody"></tbody>
+        </table>
+    </div>
+</div>
+<script>
+let hisabData = JSON.parse(localStorage.getItem('yasinHisabData')) || [];
+
+function renderHisab() {
+    const tbody = document.getElementById('hisabTableBody');
+    tbody.innerHTML = "";
+    hisabData.forEach((item, index) => {
+        const due = item.total - item.paid;
+        tbody.innerHTML += `
+            <tr>
+                <td><strong>${item.name}</strong><br><small style="color:#555;">${item.mobile ? '📞 ' + item.mobile : ''}</small></td>
+                <td>${item.type}</td>
+                <td>₹ ${Number(item.total).toLocaleString('en-IN')}</td>
+                <td class="badge-paid">₹ ${Number(item.paid).toLocaleString('en-IN')}</td>
+                <td class="badge-due">₹ ${due.toLocaleString('en-IN')}</td>
+                <td>
+                    <button class="btn-sm btn-blue" onclick="addPayment(${index})">+ जमा</button>
+                    <button class="btn-sm btn-purple" onclick="editHisab(${index})">Edit</button>
+                    <button class="btn-sm btn-wa" onclick="sendPartyWA(${index})">WhatsApp</button>
+                    <button class="btn-sm btn-red" onclick="deleteHisab(${index})">हटाएं</button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+function saveHisab() {
+    const name = document.getElementById('hName').value;
+    const mobile = document.getElementById('hMobile').value.trim();
+    const type = document.getElementById('hType').value;
+    const total = parseFloat(document.getElementById('hTotal').value) || 0;
+    const paid = parseFloat(document.getElementById('hPaid').value) || 0;
+    if (!name) { alert("कृपया पार्टी का नाम लिखें!"); return; }
+    hisabData.push({ name, mobile, type, total, paid });
+    localStorage.setItem('yasinHisabData', JSON.stringify(hisabData));
+    renderHisab();
+    document.getElementById('hName').value = "";
+    document.getElementById('hMobile').value = "";
+    document.getElementById('hTotal').value = "";
+    document.getElementById('hPaid').value = "";
+}
+
+function addPayment(index) {
+    const extra = prompt("पार्टी ने अभी कितने रुपये (₹) जमा किए हैं?");
+    if (extra && !isNaN(extra)) {
+        hisabData[index].paid += parseFloat(extra);
+        localStorage.setItem('yasinHisabData', JSON.stringify(hisabData));
+        renderHisab();
+    }
+}
+
+function editHisab(index) {
+    const item = hisabData[index];
+    const newName = prompt("पार्टी का नाम सुधारें:", item.name);
+    if (newName === null) return;
+    const newMobile = prompt("मोबाइल नंबर सुधारें:", item.mobile || "");
+    if (newMobile === null) return;
+    const newTotal = prompt("कुल बिल (Total Bill ₹) सुधारें:", item.total);
+    if (newTotal === null) return;
+    const newPaid = prompt("जमा हुई कुल रकम (Paid Amount ₹) सुधारें:", item.paid);
+    if (newPaid === null) return;
+
+    hisabData[index].name = newName.trim() || item.name;
+    hisabData[index].mobile = newMobile.trim();
+    hisabData[index].total = isNaN(parseFloat(newTotal)) ? item.total : parseFloat(newTotal);
+    hisabData[index].paid = isNaN(parseFloat(newPaid)) ? item.paid : parseFloat(newPaid);
+    localStorage.setItem('yasinHisabData', JSON.stringify(hisabData));
+    renderHisab();
+}
+
+function sendPartyWA(index) {
+    const item = hisabData[index];
+    const due = item.total - item.paid;
+    const mobile = (item.mobile || "").replace(/\D/g, '');
+    const msg = `*Yasin Infra Developers*\n(Bhusni Road, Hasegaon, Latur)\n\nनमस्ते *${item.name}* जी,\nआपके कंस्ट्रक्शन काम (${item.type}) का हिसाब विवरण:\n\n• *कुल बिल (Total):* ₹${Number(item.total).toLocaleString('en-IN')}\n• *कुल जमा (Paid):* ₹${Number(item.paid).toLocaleString('en-IN')}\n• *बाकी राशि (Balance Due):* ₹${due.toLocaleString('en-IN')}\n\nधन्यवाद!`;
+    const phoneParam = mobile.length === 10 ? "91" + mobile : mobile;
+    const url = phoneParam ? `https://wa.me{phoneParam}?text=${encodeURIComponent(msg)}` : `https://wa.me{encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+}
+
+function deleteHisab(index) {
+    if (confirm("क्या आप वाकई इस पार्टी का रिकॉर्ड हटाना चाहते हैं?")) {
+        hisabData.splice(index, 1);
+        localStorage.setItem('yasinHisabData', JSON.stringify(hisabData));
+        renderHisab();
+    }
+}
+renderHisab();
+</script>
+</body>
+</html>
