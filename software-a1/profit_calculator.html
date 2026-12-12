@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7. Profit & Emergency Fund - Yasin Infra Developers</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0d0d0d; margin: 0; padding: 15px; color: #f1f1f1; }
+        .container { max-width: 1020px; margin: auto; background: #171717; border: 1px solid #2a2a2a; padding: 25px; border-radius: 14px; }
+        .top-nav { margin-bottom: 15px; }
+        .home-btn { display: inline-block; background: #252525; color: #7aa2f7; border: 1px solid #3a3a3a; text-decoration: none; padding: 8px 15px; border-radius: 6px; font-size: 13px; font-weight: bold; }
+        .header-brand { text-align: center; border-bottom: 2px solid #2a2a2a; padding-bottom: 12px; margin-bottom: 20px; }
+        .header-brand h1 { margin: 0; color: #7aa2f7; font-size: 26px; }
+        .header-brand p { margin: 5px 0 0; color: #9e9e9e; font-size: 13px; }
+        
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .form-group { display: flex; flex-direction: column; }
+        label { font-weight: bold; margin-bottom: 6px; font-size: 13px; color: #cccccc; }
+        input { padding: 11px; border: 1px solid #333; background: #0d0d0d; color: #fff; border-radius: 6px; font-size: 15px; }
+        input:focus { border-color: #7aa2f7; outline: none; }
+
+        /* लाइव रिजल्ट बॉक्स (टाइप करते ही दिखेगा) */
+        .live-calc-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            margin: 25px 0;
+            background: #11141a;
+            border: 1px solid #2b3548;
+            padding: 18px;
+            border-radius: 12px;
+        }
+        .calc-item {
+            background: #171717;
+            padding: 14px;
+            border-radius: 8px;
+            border-left: 4px solid #7aa2f7;
+        }
+        .calc-item span { font-size: 12px; color: #9e9e9e; display: block; margin-bottom: 5px; }
+        .calc-item strong { font-size: 20px; }
+
+        .btn-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 25px; }
+        .btn { padding: 11px 22px; font-size: 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; color: white; }
+        .btn-green { background-color: #2ea043; }
+        .btn-red { background-color: #da3633; padding: 6px 10px; font-size: 12px; }
+
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+        th, td { border: 1px solid #2b2b2b; padding: 10px; text-align: left; }
+        th { background-color: #20242c; color: #7aa2f7; white-space: nowrap; }
+        .text-green { color: #3fb950; font-weight: bold; }
+        .text-orange { color: #d29922; font-weight: bold; }
+        .text-red { color: #f85149; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top-nav"><a href="index.html" class="home-btn">🏠 Home / Dashboard</a></div>
+    <div class="header-brand">
+        <h1>Yasin Infra Developers</h1>
+        <p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p>
+    </div>
+
+    <h3 style="margin-top:0; color:#7aa2f7;">💰 साइट प्रॉफिट और इमरजेंसी फंड कैलकुलेटर</h3>
+    <p style="font-size:13px; color:#9e9e9e; margin-top:-8px;">छोटा या बड़ा कोई भी अमाउंट डालें—प्रॉफिट और इमरजेंसी फंड अपने आप निकल आएगा:</p>
+
+    <div class="form-grid">
+        <div class="form-group">
+            <label>साइट / काम का नाम:</label>
+            <input type="text" id="pSite" placeholder="उदा. हसेगाव प्लास्टर काम">
+        </div>
+        <div class="form-group">
+            <label>पार्टी से कुल तय रकम (Bill ₹):</label>
+            <input type="number" id="pBill" placeholder="उदा. 10000 या 50000" oninput="calculateLive()">
+        </div>
+        <div class="form-group">
+            <label>मटेरियल खर्च (Material ₹):</label>
+            <input type="number" id="pMat" placeholder="0 (यदि Only Labour है)" oninput="calculateLive()">
+        </div>
+        <div class="form-group">
+            <label>लेबर व मिस्त्री खर्च (Labour ₹):</label>
+            <input type="number" id="pLab" placeholder="उदा. 6000" oninput="calculateLive()">
+        </div>
+        <div class="form-group">
+            <label>अन्य ऊपरी खर्च (गाड़ी/चाय/औजार ₹):</label>
+            <input type="number" id="pOther" placeholder="उदा. 500" oninput="calculateLive()">
+        </div>
+        <div class="form-group">
+            <label>इमरजेंसी फंड हिस्सा (% में):</label>
+            <input type="number" id="pEmerPct" value="20" min="0" max="100" oninput="calculateLive()">
+        </div>
+    </div>
+
+    <!-- लाइव कैलकुलेशन कार्ड्स -->
+    <div class="live-calc-box">
+        <div class="calc-item" style="border-left-color: #f85149;">
+            <span>कुल खर्च (Total Expense)</span>
+            <strong id="liveTotalExp" style="color: #f85149;">₹ 0</strong>
+        </div>
+        <div class="calc-item" style="border-left-color: #58a6ff;">
+            <span>कुल शुद्ध मुनाफा (Total Profit)</span>
+            <strong id="liveNetProfit" style="color: #58a6ff;">₹ 0 (0%)</strong>
+        </div>
+        <div class="calc-item" style="border-left-color: #d29922;">
+            <span>🛡️ इमरजेंसी फंड में जमा (Reserve)</span>
+            <strong id="liveEmerFund" style="color: #d29922;">₹ 0</strong>
+        </div>
+        <div class="calc-item" style="border-left-color: #3fb950;">
+            <span>✅ आपका असली मुनाफा (Take-Home)</span>
+            <strong id="liveFinalProfit" style="color: #3fb950;">₹ 0</strong>
+        </div>
+    </div>
+
+    <div class="btn-group">
+        <button class="btn btn-green" onclick="saveProfitRecord()">💾 इस साइट का हिसाब सेव करें</button>
+    </div>
+
+    <h4 style="color:#cccccc; margin-bottom:8px;">📋 सेव किए गए प्रोजेक्ट्स और इमरजेंसी फंड रिकॉर्ड</h4>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>साइट व तारीख</th>
+                    <th>कुल बिल</th>
+                    <th>कुल खर्च</th>
+                    <th>शुद्ध मुनाफा</th>
+                    <th>🛡️ इमरजेंसी फंड</th>
+                    <th>✅ असली बचत</th>
+                    <th>एक्शन</th>
+                </tr>
+            </thead>
+            <tbody id="profitTableBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+let profitData = JSON.parse(localStorage.getItem('yasinProfitData')) || [];
+
+function calculateLive() {
+    const bill = parseFloat(document.getElementById('pBill').value) || 0;
+    const mat = parseFloat(document.getElementById('pMat').value) || 0;
+    const lab = parseFloat(document.getElementById('pLab').value) || 0;
+    const other = parseFloat(document.getElementById('pOther').value) || 0;
+    const emerPct = parseFloat(document.getElementById('pEmerPct').value) || 0;
+
+    const totalExp = mat + lab + other;
+    const netProfit = bill - totalExp;
+    const profitMargin = bill > 0 ? ((netProfit / bill) * 100).toFixed(1) : 0;
+
+    // इमरजेंसी फंड केवल पॉजिटिव मुनाफे पर निकलेगा
+    const emerFund = netProfit > 0 ? Math.round((netProfit * emerPct) / 100) : 0;
+    const finalProfit = netProfit - emerFund;
+
+    document.getElementById('liveTotalExp').innerText = "₹ " + totalExp.toLocaleString('en-IN');
+    
+    const netEl = document.getElementById('liveNetProfit');
+    netEl.innerText = "₹ " + netProfit.toLocaleString('en-IN') + ` (${profitMargin}%)`;
+    netEl.style.color = netProfit >= 0 ? "#58a6ff" : "#f85149";
+
+    document.getElementById('liveEmerFund').innerText = "₹ " + emerFund.toLocaleString('en-IN');
+    
+    const finalEl = document.getElementById('liveFinalProfit');
+    finalEl.innerText = "₹ " + finalProfit.toLocaleString('en-IN');
+    finalEl.style.color = finalProfit >= 0 ? "#3fb950" : "#f85149";
+}
+
+function saveProfitRecord() {
+    const site = document.getElementById('pSite').value.trim();
+    const bill = parseFloat(document.getElementById('pBill').value) || 0;
+    const mat = parseFloat(document.getElementById('pMat').value) || 0;
+    const lab = parseFloat(document.getElementById('pLab').value) || 0;
+    const other = parseFloat(document.getElementById('pOther').value) || 0;
+    const emerPct = parseFloat(document.getElementById('pEmerPct').value) || 0;
+
+    if (!site || bill <= 0) {
+        alert("कृपया साइट का नाम और कुल बिल रकम लिखें!");
+        return;
+    }
+
+    const totalExp = mat + lab + other;
+    const netProfit = bill - totalExp;
+    const emerFund = netProfit > 0 ? Math.round((netProfit * emerPct) / 100) : 0;
+    const finalProfit = netProfit - emerFund;
+    const today = new Date().toLocaleDateString('en-IN');
+
+    profitData.unshift({ site, bill, totalExp, netProfit, emerFund, finalProfit, date: today });
+    localStorage.setItem('yasinProfitData', JSON.stringify(profitData));
+    renderProfitTable();
+
+    document.getElementById('pSite').value = "";
+    document.getElementById('pBill').value = "";
+    document.getElementById('pMat').value = "";
+    document.getElementById('pLab').value = "";
+    document.getElementById('pOther').value = "";
+    calculateLive();
+}
+
+function renderProfitTable() {
+    const tbody = document.getElementById('profitTableBody');
+    tbody.innerHTML = "";
+    profitData.forEach((item, index) => {
+        tbody.innerHTML += `
+            <tr>
+                <td><strong>${item.site}</strong><br><small style="color:#888;">${item.date}</small></td>
+                <td>₹ ${Number(item.bill).toLocaleString('en-IN')}</td>
+                <td>₹ ${Number(item.totalExp).toLocaleString('en-IN')}</td>
+                <td class="${item.netProfit >= 0 ? 'text-green' : 'text-red'}">₹ ${Number(item.netProfit).toLocaleString('en-IN')}</td>
+                <td class="text-orange">₹ ${Number(item.emerFund).toLocaleString('en-IN')}</td>
+                <td class="${item.finalProfit >= 0 ? 'text-green' : 'text-red'}">₹ ${Number(item.finalProfit).toLocaleString('en-IN')}</td>
+                <td><button class="btn btn-red" onclick="deleteProfit(${index})">हटाएं</button></td>
+            </tr>
+        `;
+    });
+}
+
+function deleteProfit(index) {
+    if (confirm("क्या आप इस प्रॉफिट रिकॉर्ड को हटाना चाहते हैं?")) {
+        profitData.splice(index, 1);
+        localStorage.setItem('yasinProfitData', JSON.stringify(profitData));
+        renderProfitTable();
+    }
+}
+
+renderProfitTable();
+</script>
+</body>
+</html>
