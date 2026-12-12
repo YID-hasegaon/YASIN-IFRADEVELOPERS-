@@ -1,44 +1,452 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SOFTWARE A1 - YASIN INFRA - HASEGAON</title>
-<style>body{font-family:Arial;margin:0;background:#f0f0f0;padding-bottom:80px}#login{position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column}.loginBox{background:#111;border:3px solid gold;border-radius:20px;padding:25px;width:85%;max-width:320px;text-align:center}.loginBox h2{color:gold;margin:0}.loginBox input{width:100%;padding:15px;margin:12px 0;border-radius:10px;border:2px solid gold;background:#000;color:gold;font-size:26px;text-align:center;letter-spacing:8px;box-sizing:border-box}.loginBox button{width:100%;padding:14px;background:gold;color:#000;border:none;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}.header{background:#000;color:gold;text-align:center;padding:12px;border-bottom:3px solid gold;position:sticky;top:0;z-index:100}.header h2{margin:0;font-size:18px}.section{display:none;background:#fff;margin:10px;padding:14px;border-radius:12px}.section.active{display:block}input,select{width:100%;padding:11px;margin:5px 0;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;font-size:14px}label{font-weight:bold;font-size:12px}.btn{width:100%;padding:12px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:8px;background:#25D366;color:#fff}.btn2{background:#2196F3}.btnG{background:#eee;color:#000}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1px solid #444;padding:6px;font-size:12px;text-align:left}th{background:gold;color:#000}.del{background:#e74c3c;color:#fff;border:none;border-radius:4px;padding:4px 8px}.editBtn{background:#2196F3;color:#fff;border:none;border-radius:4px;padding:4px 8px}.summary{margin-top:10px;padding:12px;background:#fff3cd;border-left:5px solid #ffc107;font-weight:bold;font-size:13px;line-height:1.7}.bottomNav{position:fixed;bottom:0;left:0;width:100%;background:#000;border-top:3px solid gold;display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;z-index:999}.bottomNav button{padding:10px 1px;border:none;background:#000;color:#fff;font-weight:bold;font-size:10px;cursor:pointer}.bottomNav button.active{background:gold;color:#000}.bottomNav button span{font-size:18px;display:block}.chartRow{display:flex;align-items:end;gap:3px;height:150px;border-bottom:2px solid #000;padding:0 4px;margin-top:10px;overflow-x:auto}.barBox{flex:1;min-width:42px;text-align:center}.bar{margin:0 auto;border-radius:6px 6px 0 0}.barKamai{background:#FFC107}.barProfit{background:#25D366}.profitPreview{background:#e8f5e9;border:2px solid #25D366;border-radius:10px;padding:12px;text-align:center;font-weight:bold;color:green;font-size:16px;margin-top:6px}details{border:1px solid gold;border-radius:10px;padding:10px;background:#FFF8E1;margin:6px 0}summary{cursor:pointer;font-weight:bold}.workBtn{background:#111;color:#fff;border:1px solid gold;border-radius:8px;padding:10px;font-weight:bold;margin:3px 0;width:100%}.liveBox{background:#000;color:gold;border:2px solid gold;border-radius:10px;padding:12px;text-align:center}</style></head><body>
-<div id="login"><div class="loginBox"><div style="font-size:48px">👑</div><h2>SOFTWARE A1</h2><small style="color:#fff">YASIN INFRA - HASEGAON</small><p style="color:gold;font-size:12px">🔒 Password - 8090</p><input type="tel" id="passInput" placeholder="8090" maxlength="4" inputmode="numeric"><button onclick="checkPass()">UNLOCK 🔓</button><div id="wrongMsg" style="color:#ff4444;display:none">❌ Galat Password!</div><button onclick="forceOpen()" style="background:#333;color:#fff;margin-top:10px">Na Khule To Yaha Dabao</button></div></div>
-<div class="header"><h2>👑 SOFTWARE A1 - YASIN INFRA</h2><small>Hasegaon | Tareekh Auto | Half Day Puri</small><button onclick="logout()" style="background:#222;color:gold;border:1px solid gold;border-radius:6px;padding:4px 10px">Lock 🔒</button></div>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yasin Infra Developers - Pro Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d0d0d;
+            margin: 0;
+            padding: 15px;
+            color: #f1f1f1;
+        }
+        .container { max-width: 980px; margin: auto; }
+        .header-brand {
+            text-align: center;
+            background: #171717;
+            border: 1px solid #2b2b2b;
+            padding: 20px 15px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+        .header-brand h1 { margin: 0; color:gold ; font-size: 26px; }
+        .header-brand p { margin: 5px 0 0; color: #6e6c6c; font-size: 13px; }
+        .section-title { font-size: 15px; font-weight: bold; color:gold ; margin: 20px 0 12px; }
 
-<div id="party" class="section active"><h3>🏦 Party - Jama / Kharch / Advance</h3><label>Tareekh - Auto</label><input type="date" id="pDate" readonly><input id="pName" placeholder="Party Naam"><input id="pSite" placeholder="Site"><select id="pType"><option>Jama</option><option>Kharch</option><option>Advance</option></select><input id="pRupya" type="number" placeholder="Rupya"><button class="btn" id="pSaveBtn" onclick="saveParty()">+ Add Party</button><div id="pList"></div><div class="summary" id="pTotal"></div></div>
+        /* सॉफ्टवेयर मेनू कार्ड्स */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+        .menu-card {
+            background: #171717;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 16px;
+            text-decoration: none;
+            color: #f1f1f1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.2s;
+        }
+        .menu-card:hover { border-color: #7ad4f7; background: #1e222d; }
+        .menu-card h3 { margin: 0 0 4px; font-size: 16px; color: #ffffff; }
+        .menu-card p { margin: 0; font-size: 12px; color: #9e9e9e; }
+        .arrow-pill {
+            background: #252525;
+            color: #7aa2f7;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
 
-<div id="worker" class="section"><h3>👷 Worker - 6 Kaam</h3><label>Tareekh - Auto</label><input type="date" id="wDate" readonly><input id="wName" placeholder="Worker Naam"><details><summary>👇 Kaam Chuno - Dabao To Khulega</summary><div><button class="workBtn" onclick="setWork('Khudai Kam')">1. Khudai Kam</button><button class="workBtn" onclick="setWork('Santing Kam')">2. Santing Kam</button><button class="workBtn" onclick="setWork('Badhakam')">3. Badhakam</button><button class="workBtn" onclick="setWork('Gilawa Kam')">4. Gilawa Kam</button><button class="workBtn" onclick="setWork('Bed Concrete Kam')">5. Bed Concrete Kam</button><button class="workBtn" onclick="setWork('Flooring Kam')">6. Flooring Kam</button></div><p id="selectedWork">Chuna Kaam: General</p></details><input type="hidden" id="wWork" value="General"><select id="wStatus"><option>Present</option><option>Half Day</option><option>Absent</option></select><label>Mazduri ₹ - Half Day me bhi PURI</label><input id="wWage" type="number" placeholder="500"><label>Payment Type</label><select id="wPayType"><option>Advance Payment</option><option>Kaam Ka Payment</option><option>Udhar / Baki Dena Payment</option></select><label>Abhi Kitna Diya ₹</label><input id="wPaid" type="number" value="0"><button class="btn" id="wSaveBtn" onclick="saveWorker()">+ Add Worker</button><div id="wList"></div><div class="summary" id="wTotal"></div></div>
+        /* लाइव हिसाब कार्ड्स */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        .stat-card {
+            background: #171717;
+            border: 1px solid #2a2a2a;
+            padding: 14px;
+            border-radius: 12px;
+        }
+        .stat-card span { font-size: 12px; color: #9e9e9e; display: block; margin-bottom: 5px; }
+        .stat-card strong { font-size: 18px; }
 
-<div id="material" class="section"><h3>🧱 Material</h3><label>Tareekh - Auto</label><input type="date" id="mDate" readonly><input id="mName" placeholder="Cement / Reti"><input id="mQty" type="number" placeholder="Qty"><input id="mRate" type="number" placeholder="Rate"><button class="btn" onclick="saveMaterial()">+ Add Material</button><div id="mList"></div><div class="summary" id="mTotal"></div></div>
+        /* सालाना कारोबार लक्ष्य कार्ड */
+        .target-card {
+            background-color: #171717;
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+        .target-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .target-header h2 { margin: 0; font-size: 20px; color: #ffffff; }
+        .target-header p { margin: 4px 0 0; font-size: 13px; color: #9e9e9e; }
+        .edit-target-btn {
+            background: #252525;
+            color: #7aa2f7;
+            border: 1px solid #3a3a3a;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
 
-<div id="chart" class="section"><div class="liveBox"><h3 style="margin:0">📈 Chart + Profit</h3><div id="liveTotal"></div></div><div style="background:#FFF8E1;border:2px solid gold;border-radius:12px;padding:12px;margin-top:10px"><label>Kamai ₹</label><input type="number" id="cKamai" placeholder="150000" oninput="calcProfit()"><label>Kharch ₹</label><input type="number" id="cKharch" placeholder="90000" oninput="calcProfit()"><div class="profitPreview" id="profitPreview">Profit: ₹0</div><button class="btn" onclick="saveChart()">+ Add / Update</button></div><div class="chartRow" id="chartBars"></div><div id="chartList"></div><div style="margin-top:12px"><h3>🛡️ Emergency Fund - 20%</h3><label>Site Bill ₹</label><input type="number" id="eBill" placeholder="50000" oninput="calcEmer()"><label>Kul Kharch ₹</label><input type="number" id="eExp" placeholder="35000" oninput="calcEmer()"><div class="profitPreview" id="emerPreview">Profit: ₹0 | Emergency: ₹0 | Haath me: ₹0</div></div></div>
+        /* बार चार्ट एरिया */
+        .chart-wrapper { display: flex; height: 230px; margin-top: 25px; padding-bottom: 10px; }
+        .y-axis {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-right: 12px;
+            font-size: 12px;
+            color: #9e9e9e;
+            text-align: right;
+            padding-bottom: 26px;
+        }
+        .bars-area {
+            flex: 1;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            border-bottom: 1px solid #333;
+            position: relative;
+        }
+        .grid-line { position: absolute; left: 0; right: 0; border-top: 1px dashed #2c2c2c; z-index: 0; }
+        .bar-col { display: flex; flex-direction: column; align-items: center; width: 22%; z-index: 1; position: relative; }
+        .bar-val { font-size: 12px; font-weight: bold; color: #ffffff; margin-bottom: 6px; text-align: center; }
+        .bar-fill { width: 100%; max-width: 56px; background-color: #7ea6f8; border-radius: 8px 8px 0 0; transition: height 0.5s ease; }
+        .bar-label { margin-top: 8px; font-size: 12px; color: #cccccc; text-align: center; position: absolute; bottom: -24px; white-space: nowrap; }
 
-<div id="files" class="section"><h3>📁 Backup / Files</h3><p>SOFTWARE A1 - Sab Data Ek Jagah</p><button class="btn" onclick="backupData()">⬇️ Backup Download</button><input type="file" id="restoreFile" accept=".json" style="margin-top:8px"><button class="btn btn2" onclick="restoreData()">⬆️ Restore Karo</button><button class="btn btnG" onclick="downloadExcel()">📗 Excel Download</button></div>
+        .work-table { width: 100%; border-collapse: collapse; margin-top: 35px; font-size: 14px; }
+        .work-table th { text-align: left; color: #a0a0a0; font-weight: bold; padding: 12px 5px; border-bottom: 1px solid #2e2e2e; }
+        .work-table td { padding: 14px 5px; border-bottom: 1px solid #242424; color: #f1f1f1; }
+        .work-table th:last-child, .work-table td:last-child { text-align: right; font-weight: bold; }
 
-<div class="bottomNav"><button id="btn_party" class="active" onclick="show('party')"><span>🏦</span>Party</button><button id="btn_worker" onclick="show('worker')"><span>👷</span>Worker</button><button id="btn_material" onclick="show('material')"><span>🧱</span>Material</button><button id="btn_chart" onclick="show('chart')"><span>📈</span>Chart</button><button id="btn_files" onclick="show('files')"><span>📁</span>Files</button></div>
+        .backup-box {
+            background: #171717;
+            border: 1px solid #2a2a2a;
+            padding: 16px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .btn { padding: 9px 16px; font-size: 13px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; color: white; }
+        .btn-green { background-color: #2ea043; }
+        .btn-dark { background-color: #30363d; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-brand">
+        <h1>Yasin Infra Developers</h1>
+        <p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p>
+    </div>
+
+    <!-- 1. सबसे ऊपर: सभी 7 सॉफ्टवेयर पेज -->
+    <div class="section-title">🛠️ सॉफ्टवेयर मेनू (7 Tools)</div>
+    <div class="menu-grid">
+        <a href="agreement.html" class="menu-card">
+            <div><h3>1. एग्रीमेंट (Agreement)</h3><p>With Material व Only Labour</p></div>
+            <span class="arrow-pill">खोलें →</span>
+        </a>
+        <a href="quotation.html" class="menu-card">
+            <div><h3>2. कोटेशन (Quotation)</h3><p>रेट व मटेरियल एस्टीमेट</p></div>
+            <span class="arrow-pill">खोलें →</span>
+        </a>
+        <a href="party_hisab.html" class="menu-card">
+            <div><h3>3. पार्टी हिसाब</h3><p>क्लाइंट जमा व बाकी रिकॉर्ड</p></div>
+            <span class="arrow-pill">खोलें →</span>
+        </a>
+        <a href="labour_hajiri.html" class="menu-card">
+            <div><h3>4. लेबर हाजिरी व खर्ची</h3><p>रोज की हाजिरी (P/H) हिसाब</p></div>
+            <span class="arrow-pill">खोलें →</span>
+        </a>
+        <a href="worker_hisab.html" class="menu-card">
+            <div><h3>5. मजदूर हिसाब</h3><p>Advance व काम का पेमेंट</p></div>
+            <span class="arrow-pill">खोलें →</span>
+        </a>
+        <a href="material_expense.html" class="menu-card">
+            <div><h3>6. मटेरियल खर्च</h3><p>सीमेंट, सरिया, रेत सप्लायर बिल</p></div>
+            <span class="arrow-pill">खोलें →</span>
+        </a>
+        <a href="profit_calculator.html" class="menu-card" style="border-color: #2ea043;">
+            <div><h3 style="color:#3fb950;">7. 💰 प्रॉफिट व इमरजेंसी फंड</h3><p>हर काम का मुनाफा और बचत निकालें</p></div>
+            <span class="arrow-pill" style="color:#3fb950;">खोलें →</span>
+        </a>
+    </div>
+
+    <!-- 2. बीच में: लाइव बिजनेस हिसाब -->
+    <div class="section-title">📊 लाइव खाता और इमरजेंसी फंड (Live Summary)</div>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span>पार्टी से कुल जमा</span>
+            <strong id="dashPartyPaid" style="color: #3fb950;">₹ 0</strong>
+        </div>
+        <div class="stat-card">
+            <span>पार्टी से बाकी लेना</span>
+            <strong id="dashPartyDue" style="color: #f85149;">₹ 0</strong>
+        </div>
+        <div class="stat-card">
+            <span>🛡️ कुल इमरजेंसी फंड</span>
+            <strong id="dashEmerFund" style="color: #d29922;">₹ 0</strong>
+        </div>
+        <div class="stat-card">
+            <span>✅ कुल असली मुनाफा</span>
+            <strong id="dashFinalProfit" style="color: #3fb950;">₹ 0</strong>
+        </div>
+        <div class="stat-card">
+            <span>कुल मटेरियल खर्च</span>
+            <strong id="dashMatTotal" style="color: #a371f7;">₹ 0</strong>
+        </div>
+        <div class="stat-card">
+            <span>लेबर हाजिरी बाकी</span>
+            <strong id="dashLabourNet" style="color: #58a6ff;">₹ 0</strong>
+        </div>
+    </div>
+
+    <!-- 3. नीचे: सालाना कारोबार लक्ष्य चार्ट कार्ड -->
+    <div class="target-card">
+        <div class="target-header">
+            <div>
+                <h2>सालाना कारोबार का प्रस्तावित लक्ष्य</h2>
+                <p>प्रस्तावित तिमाही कारोबार लक्ष्य, रुपये में (<span id="totalTargetText">कुल ₹4,00,000</span>)</p>
+            </div>
+            <button class="edit-target-btn" onclick="editBusinessTargets()">✏️ लक्ष्य बदलें (Edit)</button>
+        </div>
+
+        <div class="chart-wrapper">
+            <div class="y-axis" id="yAxisLabels">
+                <span>₹1.5 लाख</span>
+                <span>₹1.1 लाख</span>
+                <span>₹75 हज़ार</span>
+                <span>₹35 हज़ार</span>
+                <span>₹0</span>
+            </div>
+            <div class="bars-area" id="barsContainer">
+                <div class="grid-line" style="bottom: 100%;"></div>
+                <div class="grid-line" style="bottom: 75%;"></div>
+                <div class="grid-line" style="bottom: 50%;"></div>
+                <div class="grid-line" style="bottom: 25%;"></div>
+            </div>
+        </div>
+
+        <table class="work-table">
+            <thead>
+                <tr>
+                    <th>काम का प्रकार</th>
+                    <th>सालाना लक्ष्य</th>
+                </tr>
+            </thead>
+            <tbody id="workTargetBody"></tbody>
+        </table>
+    </div>
+
+    <!-- 4. सबसे नीचे: बैकअप सेक्शन -->
+    <div class="backup-box">
+        <div>
+            <strong style="color:#f1f1f1; font-size:14px;">💾 डेटा बैकअप (Data Backup)</strong>
+            <p style="margin:3px 0 0; font-size:12px; color:#9e9e9e;">सारा हिसाब और प्रॉफिट रिकॉर्ड सुरक्षित रखने के लिए फाइल डाउनलोड करें।</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+            <button class="btn btn-green" onclick="downloadBackup()">⬇️ Backup लें</button>
+            <button class="btn btn-dark" onclick="document.getElementById('restoreFile').click()">⬆️ वापस डालें</button>
+            <input type="file" id="restoreFile" accept=".json" style="display:none;" onchange="restoreBackup(event)">
+        </div>
+    </div>
+</div>
+
 <script>
-function cleanNum(s){var m={'०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9'};s=String(s||'');var o='';for(var i=0;i<s.length;i++){o+=m[s[i]]!==undefined?m[s[i]]:s[i];}return o.replace(/\s/g,'');}
-function checkPass(){if(cleanNum(document.getElementById('passInput').value)==='8090'){document.getElementById('login').style.display='none';try{localStorage.setItem('manager_auth','yes');}catch(e){}}else{document.getElementById('wrongMsg').style.display='block';}}
-function forceOpen(){document.getElementById('login').style.display='none';}
-function logout(){try{localStorage.removeItem('manager_auth');}catch(e){}document.getElementById('login').style.display='flex';}
-try{if(localStorage.getItem('manager_auth')==='yes'){document.getElementById('login').style.display='none';}}catch(e){}
-function show(id){document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});document.getElementById(id).classList.add('active');document.querySelectorAll('.bottomNav button').forEach(function(b){b.classList.remove('active');});document.getElementById('btn_'+id).classList.add('active');}
-function todayStr(){return new Date().toISOString().slice(0,10);}
-var today=todayStr();['pDate','wDate','mDate'].forEach(function(id){document.getElementById(id).value=today;});
-var d=JSON.parse(localStorage.getItem('a1_data')||'{"party":[],"worker":[],"material":[]}');var chartData=JSON.parse(localStorage.getItem('a1_chart')||'[]');var editP=null,editW=null;
-function saveAll(){localStorage.setItem('a1_data',JSON.stringify(d));localStorage.setItem('a1_chart',JSON.stringify(chartData));render();renderChart();}
-function setWork(w){document.getElementById('wWork').value=w;document.getElementById('selectedWork').textContent='Chuna Kaam: '+w;}
-function del(cat,id){if(!confirm('Delete kare?'))return;d[cat]=d[cat].filter(function(x){return x.id!=id;});saveAll();}
-function saveParty(){var name=document.getElementById('pName').value.trim(),amt=Number(document.getElementById('pRupya').value);if(!name||!amt){alert('Naam aur Rupya dalo');return;}var obj={id:editP||Date.now(),date:todayStr(),name:name,site:document.getElementById('pSite').value,type:document.getElementById('pType').value,amount:amt};if(editP){var i=d.party.findIndex(function(x){return x.id===editP;});if(i>=0)d.party[i]=obj;}else d.party.push(obj);editP=null;document.getElementById('pName').value='';document.getElementById('pRupya').value='';saveAll();}
-function saveWorker(){var name=document.getElementById('wName').value.trim(),wage=Number(document.getElementById('wWage').value),st=document.getElementById('wStatus').value,paid=Number(document.getElementById('wPaid').value)||0,payType=document.getElementById('wPayType').value;if(!name||wage<=0){alert('Naam aur Mazduri dalo');return;}var earned=(st==='Absent')?0:wage;var bakaya=earned-paid;if(payType==='Udhar / Baki Dena Payment'){paid=0;bakaya=earned;}var obj={id:editW||Date.now(),date:todayStr(),name:name,work:document.getElementById('wWork').value,status:st,earned:earned,advance:paid,payType:payType,bakaya:bakaya};if(editW){var i=d.worker.findIndex(function(x){return x.id===editW;});if(i>=0)d.worker[i]=obj;}else d.worker.push(obj);editW=null;document.getElementById('wName').value='';document.getElementById('wWage').value='';saveAll();}
-function saveMaterial(){var name=document.getElementById('mName').value.trim(),qty=Number(document.getElementById('mQty').value),rate=Number(document.getElementById('mRate').value);if(!name||qty<=0||rate<=0){alert('Sab bharo');return;}d.material.push({id:Date.now(),date:todayStr(),name:name,qty:qty,rate:rate,total:qty*rate});document.getElementById('mName').value='';saveAll();}
-function calcProfit(){var k=Number(document.getElementById('cKamai').value)||0,kh=Number(document.getElementById('cKharch').value)||0;document.getElementById('profitPreview').textContent='Profit: ₹'+(k-kh).toLocaleString('en-IN');}
-function saveChart(){var k=Number(document.getElementById('cKamai').value)||0,kh=Number(document.getElementById('cKharch').value)||0;if(k<=0){alert('Kamai likho');return;}var date=todayStr();var same=chartData.find(function(x){return x.date.slice(0,7)===date.slice(0,7);});if(same){same.kamai=k;same.kharch=kh;}else chartData.push({id:Date.now(),date:date,kamai:k,kharch:kh});saveAll();}
-function calcEmer(){var b=Number(document.getElementById('eBill').value)||0,e=Number(document.getElementById('eExp').value)||0,p=b-e,em=p>0?Math.round(p*20/100):0;document.getElementById('emerPreview').textContent='Profit: ₹'+p.toLocaleString('en-IN')+' | Emergency 20%: ₹'+em.toLocaleString('en-IN')+' | Haath me: ₹'+(p-em).toLocaleString('en-IN');}
-function renderChart(){chartData.sort(function(a,b){return a.date.localeCompare(b.date);});var h='';var maxK=Math.max.apply(null,chartData.map(function(x){return Number(x.kamai);}).concat([1]));chartData.forEach(function(r){var prof=Number(r.kamai)-Number(r.kharch);h+='<div class="barBox"><div class="bar barKamai" style="height:'+(Number(r.kamai)/maxK*120)+'px;width:12px"></div><div class="bar barProfit" style="height:'+(Math.abs(prof)/maxK*120)+'px;width:12px"></div><div>'+r.date.slice(0,7)+'</div></div>';});document.getElementById('chartBars').innerHTML=h||'Koi data nahi';var th='<table><tr><th>Mahina</th><th>Kamai</th><th>Kharch</th><th>Profit</th></tr>';chartData.slice().reverse().forEach(function(r){th+='<tr><td>'+r.date+'</td><td>'+r.kamai+'</td><td>'+r.kharch+'</td><td>'+(Number(r.kamai)-Number(r.kharch))+'</td></tr>';});th+='</table>';document.getElementById('chartList').innerHTML=th;}
-function backupData(){var all={data:d,chart:chartData};var blob=new Blob([JSON.stringify(all)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Software_A1_Backup_'+todayStr()+'.json';a.click();}
-function restoreData(){var f=document.getElementById('restoreFile').files[0];if(!f){alert('File chuno');return;}var rd=new FileReader();rd.onload=function(e){try{var bk=JSON.parse(e.target.result);d=bk.data||d;chartData=bk.chart||chartData;saveAll();alert('Restore ho gaya');}catch(err){alert('Sahi file nahi');}};rd.readAsText(f);}
-function downloadExcel(){var csv='Party\nDate,Name,Site,Type,Amount\n';d.party.forEach(function(r){csv+=r.date+','+r.name+','+r.site+','+r.type+','+r.amount+'\n';});csv+='\nWorker\nDate,Name,Work,Haziri,Earned,Payment,Diya,Bakaya\n';d.worker.forEach(function(r){csv+=r.date+','+r.name+','+r.work+','+r.status+','+r.earned+','+r.payType+','+r.advance+','+r.bakaya+'\n';});var blob=new Blob(['\ufeff'+csv],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Software_A1.csv';a.click();}
-function render(){var ph='<table><tr><th>Date</th><th>Party</th><th>Type</th><th>Rs</th><th>X</th></tr>';var j=0,k=0;d.party.forEach(function(r){if(r.type==='Jama')j+=Number(r.amount);else k+=Number(r.amount);});d.party.slice().reverse().forEach(function(r){ph+='<tr><td>'+r.date+'</td><td>'+r.name+'</td><td>'+r.type+'</td><td>'+r.amount+'</td><td><button class="del" onclick="del(\'party\','+r.id+')">X</button></td></tr>';});ph+='</table>';document.getElementById('pList').innerHTML=ph;document.getElementById('pTotal').textContent='Jama: ₹'+j+' | Kharch: ₹'+k+' | Baki: ₹'+(j-k);
-var wh='<table><tr><th>Date</th><th>Naam</th><th>Kaam</th><th>Haziri</th><th>Mazduri</th><th>Payment</th><th>Bakaya</th><th>X</th></tr>';var tb=0;d.worker.forEach(function(r){tb+=Number(r.bakaya);});d.worker.slice().reverse().forEach(function(r){wh+='<tr><td>'+r.date+'</td><td>'+r.name+'</td><td>'+r.work+'</td><td>'+r.status+'</td><td>'+r.earned+'</td><td>'+r.payType+'</td><td><b>'+r.bakaya+'</b></td><td><button class="del" onclick="del(\'worker\','+r.id+')">X</button></td></tr>';});wh+='</table>';document.getElementById('wList').innerHTML=wh;document.getElementById('wTotal').textContent='Kul Bakaya: ₹'+tb;
-var mh='<table><tr><th>Date</th><th>Material</th><th>Qty</th><th>Total</th><th>X</th></tr>';var tm=0;d.material.forEach(function(r){tm+=Number(r.total);});d.material.slice().reverse().forEach(function(r){mh+='<tr><td>'+r.date+'</td><td>'+r.name+'</td><td>'+r.qty+'</td><td>'+r.total+'</td><td><button class="del" onclick="del(\'material\','+r.id+')">X</button></td></tr>';});mh+='</table>';document.getElementById('mList').innerHTML=mh;document.getElementById('mTotal').textContent='Kul Material: ₹'+tm;document.getElementById('liveTotal').textContent='Jama: ₹'+j+' | Bakaya: ₹'+tb+' | Material: ₹'+tm;}
-render();renderChart();
-</script></body></html>
+let targetConfig = JSON.parse(localStorage.getItem('yasinSmallTargetConfig')) || {
+    q1: 60000,
+    q2: 85000,
+    q3: 115000,
+    q4: 140000,
+    work1: 150000,
+    work2: 100000,
+    work3: 90000,
+    work4: 60000
+};
+
+function formatShortRupee(num) {
+    if (num >= 100000) {
+        return "₹" + (num / 100000).toFixed(2).replace(/\.00$/, '') + " लाख";
+    } else if (num >= 1000) {
+        return "₹" + Math.round(num / 1000) + " हज़ार";
+    }
+    return "₹" + num.toLocaleString('en-IN');
+}
+
+function renderTargetChart() {
+    const qVals = [targetConfig.q1, targetConfig.q2, targetConfig.q3, targetConfig.q4];
+    const qLabels = ["पहली तिमाही", "दूसरी तिमाही", "तीसरी तिमाही", "चौथी तिमाही"];
+    const maxVal = Math.max(150000, ...qVals);
+
+    const yAxis = document.getElementById('yAxisLabels');
+    yAxis.innerHTML = `
+        <span>${formatShortRupee(maxVal)}</span>
+        <span>${formatShortRupee(Math.round(maxVal * 0.75))}</span>
+        <span>${formatShortRupee(Math.round(maxVal * 0.5))}</span>
+        <span>${formatShortRupee(Math.round(maxVal * 0.25))}</span>
+        <span>₹0</span>
+    `;
+
+    const barsContainer = document.getElementById('barsContainer');
+    barsContainer.querySelectorAll('.bar-col').forEach(el => el.remove());
+
+    qVals.forEach((val, idx) => {
+        const heightPct = Math.min(100, (val / maxVal) * 100);
+        const col = document.createElement('div');
+        col.className = 'bar-col';
+        col.style.height = '100%';
+        col.style.justifyContent = 'flex-end';
+        col.innerHTML = `
+            <div class="bar-val">₹${val.toLocaleString('en-IN')}</div>
+            <div class="bar-fill" style="height: ${heightPct}%;"></div>
+            <div class="bar-label">${qLabels[idx]}</div>
+        `;
+        barsContainer.appendChild(col);
+    });
+
+    const totalQuarter = qVals.reduce((a, b) => a + b, 0);
+    document.getElementById('totalTargetText').innerText = `कुल ₹${totalQuarter.toLocaleString('en-IN')}`;
+
+    const tbody = document.getElementById('workTargetBody');
+    tbody.innerHTML = `
+        <tr><td>छोटे निर्माण और स्लैब/चिनाई काम</td><td>₹${Number(targetConfig.work1).toLocaleString('en-IN')}</td></tr>
+        <tr><td>ओनली लेबर कॉन्ट्रैक्ट (Only Labour)</td><td>₹${Number(targetConfig.work2).toLocaleString('en-IN')}</td></tr>
+        <tr><td>रेनोवेशन, प्लास्टर और रिपेयरिंग</td><td>₹${Number(targetConfig.work3).toLocaleString('en-IN')}</td></tr>
+        <tr><td>दुकान / बाउंड्री वॉल / छोटे ठेके</td><td>₹${Number(targetConfig.work4).toLocaleString('en-IN')}</td></tr>
+    `;
+}
+
+function editBusinessTargets() {
+    const q1 = prompt("पहली तिमाही लक्ष्य (सीधे रुपये में, जैसे 60000):", targetConfig.q1);
+    if (q1 === null) return;
+    const q2 = prompt("दूसरी तिमाही लक्ष्य (रुपये में, जैसे 85000):", targetConfig.q2);
+    if (q2 === null) return;
+    const q3 = prompt("तीसरी तिमाही लक्ष्य (रुपये में, जैसे 115000):", targetConfig.q3);
+    if (q3 === null) return;
+    const q4 = prompt("चौथी तिमाही लक्ष्य (रुपये में, जैसे 140000):", targetConfig.q4);
+    if (q4 === null) return;
+
+    const w1 = prompt("छोटे निर्माण और स्लैब/चिनाई सालाना लक्ष्य (रुपये में):", targetConfig.work1);
+    if (w1 === null) return;
+    const w2 = prompt("ओनली लेबर कॉन्ट्रैक्ट लक्ष्य (रुपये में):", targetConfig.work2);
+    if (w2 === null) return;
+    const w3 = prompt("रेनोवेशन, प्लास्टर और रिपेयरिंग लक्ष्य (रुपये में):", targetConfig.work3);
+    if (w3 === null) return;
+    const w4 = prompt("दुकान / बाउंड्री वॉल / छोटे ठेके लक्ष्य (रुपये में):", targetConfig.work4);
+    if (w4 === null) return;
+
+    targetConfig = {
+        q1: parseFloat(q1) || 0,
+        q2: parseFloat(q2) || 0,
+        q3: parseFloat(q3) || 0,
+        q4: parseFloat(q4) || 0,
+        work1: parseFloat(w1) || 0,
+        work2: parseFloat(w2) || 0,
+        work3: parseFloat(w3) || 0,
+        work4: parseFloat(w4) || 0
+    };
+
+    localStorage.setItem('yasinSmallTargetConfig', JSON.stringify(targetConfig));
+    renderTargetChart();
+}
+
+function loadDashboardSummary() {
+    const hisabData = JSON.parse(localStorage.getItem('yasinHisabData')) || [];
+    const labourData = JSON.parse(localStorage.getItem('yasinLabourData')) || [];
+    const materialData = JSON.parse(localStorage.getItem('yasinMaterialData')) || [];
+    const profitData = JSON.parse(localStorage.getItem('yasinProfitData')) || [];
+
+    let partyPaid = 0, partyDue = 0;
+    hisabData.forEach(item => {
+        partyPaid += Number(item.paid) || 0;
+        partyDue += (Number(item.total) || 0) - (Number(item.paid) || 0);
+    });
+
+    let matTotal = 0;
+    materialData.forEach(m => { matTotal += Number(m.total) || 0; });
+
+    let labourNet = 0;
+    labourData.forEach(emp => {
+        const earned = (Number(emp.days) || 0) * (Number(emp.rate) || 0);
+        labourNet += earned - (Number(emp.kharchi) || 0);
+    });
+
+    let totalEmerFund = 0, totalFinalProfit = 0;
+    profitData.forEach(p => {
+        totalEmerFund += Number(p.emerFund) || 0;
+        totalFinalProfit += Number(p.finalProfit) || 0;
+    });
+
+    document.getElementById('dashPartyPaid').innerText = "₹ " + partyPaid.toLocaleString('en-IN');
+    document.getElementById('dashPartyDue').innerText = "₹ " + partyDue.toLocaleString('en-IN');
+    document.getElementById('dashEmerFund').innerText = "₹ " + totalEmerFund.toLocaleString('en-IN');
+    document.getElementById('dashFinalProfit').innerText = "₹ " + totalFinalProfit.toLocaleString('en-IN');
+    document.getElementById('dashMatTotal').innerText = "₹ " + matTotal.toLocaleString('en-IN');
+    document.getElementById('dashLabourNet').innerText = "₹ " + labourNet.toLocaleString('en-IN');
+}
+
+function downloadBackup() {
+    const backup = {
+        yasinSmallTargetConfig: targetConfig,
+        yasinHisabData: JSON.parse(localStorage.getItem('yasinHisabData')) || [],
+        yasinLabourData: JSON.parse(localStorage.getItem('yasinLabourData')) || [],
+        yasinWorkerData: JSON.parse(localStorage.getItem('yasinWorkerData')) || [],
+        yasinMaterialData: JSON.parse(localStorage.getItem('yasinMaterialData')) || [],
+        yasinProfitData: JSON.parse(localStorage.getItem('yasinProfitData')) || [],
+        backupDate: new Date().toLocaleString('en-IN')
+    };
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backup, null, 2));
+    const dlAnchor = document.createElement('a');
+    dlAnchor.setAttribute("href", dataStr);
+    dlAnchor.setAttribute("download", "Yasin_Infra_Full_Backup_" + new Date().toISOString().slice(0,10) + ".json");
+    document.body.appendChild(dlAnchor);
+    dlAnchor.click();
+    dlAnchor.remove();
+}
+
+function restoreBackup(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const data = JSON.parse(e.target.result);
+            if (data.yasinSmallTargetConfig) { targetConfig = data.yasinSmallTargetConfig; localStorage.setItem('yasinSmallTargetConfig', JSON.stringify(targetConfig)); }
+            if (data.yasinHisabData) localStorage.setItem('yasinHisabData', JSON.stringify(data.yasinHisabData));
+            if (data.yasinLabourData) localStorage.setItem('yasinLabourData', JSON.stringify(data.yasinLabourData));
+            if (data.yasinWorkerData) localStorage.setItem('yasinWorkerData', JSON.stringify(data.yasinWorkerData));
+            if (data.yasinMaterialData) localStorage.setItem('yasinMaterialData', JSON.stringify(data.yasinMaterialData));
+            if (data.yasinProfitData) localStorage.setItem('yasinProfitData', JSON.stringify(data.yasinProfitData));
+            alert("बैकअप सफलतापूर्वक रिस्टोर हो गया है!");
+            renderTargetChart();
+            loadDashboardSummary();
+        } catch (err) {
+            alert("गलत फाइल चुनी गई है! कृपया सही Backup (.json) फाइल चुनें।");
+        }
+    };
+    reader.readAsText(file);
+}
+
+renderTargetChart();
+loadDashboardSummary();
+</script>
+
+</body>
+</html>
