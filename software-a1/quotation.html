@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2. Quotation - Yasin Infra Developers</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef2f5; margin: 0; padding: 15px; color: #333; }
+        .container { max-width: 900px; margin: auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .top-nav { margin-bottom: 15px; }
+        .home-btn { display: inline-block; background: #34495e; color: white; text-decoration: none; padding: 8px 15px; border-radius: 5px; font-size: 13px; font-weight: bold; }
+        .header-brand { text-align: center; border-bottom: 3px solid #1a5276; padding-bottom: 12px; margin-bottom: 20px; }
+        .header-brand h1 { margin: 0; color: #1a5276; font-size: 26px; }
+        .header-brand p { margin: 5px 0 0; color: #555; font-size: 14px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+        .form-group { display: flex; flex-direction: column; }
+        label { font-weight: bold; margin-bottom: 5px; font-size: 13px; color: #2c3e50; }
+        input, select { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+        .btn-group { margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 11px 22px; font-size: 15px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; color: white; }
+        .btn-orange { background-color: #e67e22; }
+        .btn-blue { background-color: #007bff; }
+        .btn-wa { background-color: #25D366; }
+        .print-box { margin-top: 30px; padding: 35px; border: 2px solid #000; background: #fff; line-height: 1.7; display: none; }
+        .doc-letterhead { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; }
+        .doc-letterhead h2 { margin: 0; font-size: 22px; text-transform: uppercase; }
+        .doc-letterhead p { margin: 4px 0 0; font-size: 13px; }
+        .doc-title { text-align: center; text-decoration: underline; font-size: 18px; font-weight: bold; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+        th, td { border: 1px solid #000; padding: 10px; text-align: left; }
+        th { background-color: #f0f0f0; }
+        .signatures { display: flex; justify-content: space-between; margin-top: 60px; font-weight: bold; }
+        @media print {
+            body * { visibility: hidden; }
+            #quotationOutput, #quotationOutput * { visibility: visible; }
+            #quotationOutput { position: absolute; left: 0; top: 0; width: 100%; border: none; padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top-nav"><a href="index.html" class="home-btn">🏠 Home / Dashboard</a></div>
+    <div class="header-brand">
+        <h1>Yasin Infra Developers</h1>
+        <p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p>
+    </div>
+    <h3 style="color:#1a5276; margin-top:0;">📋 निर्माण कार्य कोटेशन / एस्टीमेट (Quotation Maker)</h3>
+    <div class="form-grid">
+        <div class="form-group"><label>क्लाइंट का नाम:</label><input type="text" id="qClient" placeholder="उदा. अमित कुलकर्णी"></div>
+        <div class="form-group"><label>मोबाइल नंबर (WhatsApp के लिए):</label><input type="text" id="qMobile" placeholder="उदा. 98XXXXXXXX"></div>
+        <div class="form-group"><label>पता (Address):</label><input type="text" id="qAddress" placeholder="उदा. लातूर"></div>
+        <div class="form-group">
+            <label>काम का प्रकार:</label>
+            <select id="qType"><option value="With Material (मटेरियल सहित)">With Material (मटेरियल सहित)</option><option value="Only Labour (केवल लेबर)">Only Labour (केवल लेबर)</option></select>
+        </div>
+        <div class="form-group"><label>अनुमानित एरिया (Sq. Ft.):</label><input type="number" id="qArea" placeholder="उदा. 1200"></div>
+        <div class="form-group"><label>रेट (प्रति Sq. Ft. ₹):</label><input type="number" id="qRate" placeholder="उदा. 1700"></div>
+        <div class="form-group"><label>मटेरियल / काम की खासियत:</label><input type="text" id="qSpecs" value="सीमेंट: UltraTech/ACC, सरिया: Tata/JSW, ईंट: फर्स्ट क्लास लाल ईंट"></div>
+    </div>
+    <div class="btn-group">
+        <button class="btn btn-orange" onclick="generateQuotation()">कोटेशन तैयार करें</button>
+        <button class="btn btn-blue" onclick="window.print()">प्रिंट / PDF सेव करें</button>
+        <button class="btn btn-wa" onclick="sendQuotationWA()">📱 WhatsApp पर भेजें</button>
+    </div>
+    <div id="quotationOutput" class="print-box"></div>
+</div>
+<script>
+function generateQuotation() {
+    const client = document.getElementById('qClient').value || "[Client Name]";
+    const mobile = document.getElementById('qMobile').value || "";
+    const address = document.getElementById('qAddress').value || "[Address]";
+    const type = document.getElementById('qType').value;
+    const area = parseFloat(document.getElementById('qArea').value) || 0;
+    const rate = parseFloat(document.getElementById('qRate').value) || 0;
+    const specs = document.getElementById('qSpecs').value;
+    const total = (area * rate).toLocaleString('en-IN');
+
+    const content = `
+        <div class="doc-letterhead"><h2>Yasin Infra Developers</h2><p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p></div>
+        <div class="doc-title">निर्माण कार्य कोटेशन / एस्टीमेट (QUOTATION)</div>
+        <p><strong>प्रति (To):</strong> श्री/श्रीमती <strong>${client}</strong> (${address} ${mobile ? '| मो. ' + mobile : ''})<br>
+        <strong>दिनांक (Date):</strong> 09/12/2026</p>
+        <table>
+            <tr><th>कार्य का विवरण (Description)</th><th>एरिया (Sq. Ft.)</th><th>रेट (₹/Sq. Ft.)</th><th>कुल अनुमानित राशि (₹)</th></tr>
+            <tr>
+                <td><strong>${type}</strong><br><small>${specs}</small></td>
+                <td>${area} Sq. Ft.</td>
+                <td>₹ ${rate}</td>
+                <td><strong>₹ ${total}/-</strong></td>
+            </tr>
+        </table>
+        <p style="margin-top: 20px;"><strong>नोट (Terms):</strong><br>
+        • यह एस्टीमेट नक्शे के अनुसार दिया गया है। वास्तविक नाप (Slab Area) के अनुसार फाइनल बिल बनेगा।<br>
+        • बोरवेल, सेप्टिक टैंक, बाउंड्री वॉल और सरकारी परमिशन का खर्च इस रेट में शामिल नहीं है।</p>
+        <div class="signatures"><div>क्लाइंट हस्ताक्षर</div><div>Yasin Infra Developers (Authorized Signatory)</div></div>
+    `;
+    const out = document.getElementById('quotationOutput');
+    out.innerHTML = content;
+    out.style.display = "block";
+}
+
+function sendQuotationWA() {
+    const client = document.getElementById('qClient').value || "Sir/Madam";
+    const mobile = document.getElementById('qMobile').value.replace(/\D/g, '');
+    const type = document.getElementById('qType').value;
+    const area = parseFloat(document.getElementById('qArea').value) || 0;
+    const rate = parseFloat(document.getElementById('qRate').value) || 0;
+    const specs = document.getElementById('qSpecs').value;
+    const total = (area * rate).toLocaleString('en-IN');
+
+    if (area <= 0 || rate <= 0) { alert("कृपया पहले एरिया और रेट भरें!"); return; }
+
+    const msg = `*Yasin Infra Developers*\n(Bhusni Road, Hasegaon, Latur)\n\nनमस्ते *${client}* जी,\nआपके निर्माण कार्य का कोटेशन नीचे दिया गया है:\n\n• *काम:* ${type}\n• *एरिया:* ${area} Sq. Ft.\n• *रेट:* ₹${rate} / Sq. Ft.\n• *कुल अनुमानित खर्च:* ₹${total}/-\n• *मटेरियल:* ${specs}\n\nधन्यवाद!`;
+    const phoneParam = mobile.length === 10 ? "91" + mobile : mobile;
+    const url = phoneParam ? `https://wa.me{phoneParam}?text=${encodeURIComponent(msg)}` : `https://wa.me{encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+}
+</script>
+</body>
+</html>
