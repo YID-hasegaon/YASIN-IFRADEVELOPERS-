@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4. Labour Hajiri - Yasin Infra Developers</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef2f5; margin: 0; padding: 15px; color: #333; }
+        .container { max-width: 1080px; margin: auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .top-nav { margin-bottom: 15px; }
+        .home-btn { display: inline-block; background: #34495e; color: white; text-decoration: none; padding: 8px 15px; border-radius: 5px; font-size: 13px; font-weight: bold; }
+        .header-brand { text-align: center; border-bottom: 3px solid #1a5276; padding-bottom: 12px; margin-bottom: 20px; }
+        .header-brand h1 { margin: 0; color: #1a5276; font-size: 26px; }
+        .header-brand p { margin: 5px 0 0; color: #555; font-size: 14px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 15px; }
+        .form-group { display: flex; flex-direction: column; }
+        label { font-weight: bold; margin-bottom: 5px; font-size: 13px; color: #2c3e50; }
+        input, select { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+        .btn-group { margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 11px 20px; font-size: 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; color: white; }
+        .btn-green { background-color: #28a745; }
+        .btn-dark { background-color: #34495e; }
+        .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 4px; border: none; color: white; cursor: pointer; font-weight: bold; margin: 2px; }
+        .btn-orange { background-color: #e67e22; }
+        .btn-blue { background-color: #007bff; }
+        .btn-purple { background-color: #6f42c1; }
+        .btn-wa { background-color: #25D366; }
+        .btn-red { background-color: #dc3545; }
+        .summary-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 20px 0; }
+        .sum-card { background: #f8f9fa; border-left: 4px solid #1a5276; padding: 12px 15px; border-radius: 6px; }
+        .sum-card span { font-size: 12px; color: #666; display: block; }
+        .sum-card strong { font-size: 18px; color: #1a5276; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #1a5276; color: white; white-space: nowrap; }
+        .badge-paid { color: #28a745; font-weight: bold; }
+        .badge-due { color: #dc3545; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top-nav"><a href="index.html" class="home-btn">🏠 Home / Dashboard</a></div>
+    <div class="header-brand">
+        <h1>Yasin Infra Developers</h1>
+        <p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p>
+    </div>
+    <h3 style="color:#1a5276; margin-top:0;">📅 लेबर रोज की हाजिरी और खर्ची (Attendance)</h3>
+    <div class="form-grid">
+        <div class="form-group"><label>मिस्त्री / मजदूर का नाम:</label><input type="text" id="lName" placeholder="उदा. रमेश मिस्त्री"></div>
+        <div class="form-group">
+            <label>काम (Role):</label>
+            <select id="lRole"><option value="मिस्त्री (Mason)">मिस्त्री (Mason)</option><option value="मजदूर / हेल्पर (Helper)">मजदूर / हेल्पर (Helper)</option><option value="सेंटरिंग कारीगर">सेंटरिंग कारीगर</option><option value="प्लंबर / इलेक्ट्रिशियन">प्लंबर / इलेक्ट्रिशियन</option></select>
+        </div>
+        <div class="form-group"><label>रोज की मजदूरी (Daily Rate ₹):</label><input type="number" id="lRate" placeholder="उदा. 800 या 500"></div>
+        <div class="form-group"><label>मोबाइल नंबर (WhatsApp):</label><input type="text" id="lMobile" placeholder="उदा. 98XXXXXXXX"></div>
+        <div class="form-group"><label>साइट का नाम (Optional):</label><input type="text" id="lSite" placeholder="उदा. हसेगाव साइट"></div>
+    </div>
+    <div class="btn-group">
+        <button class="btn btn-green" onclick="addLabour()">+ नया कारीगर/मजदूर जोड़ें</button>
+        <button class="btn btn-dark" onclick="resetAllLabourWeek()">हफ्ते का हिसाब क्लियर करें (Reset)</button>
+    </div>
+    <div class="summary-bar">
+        <div class="sum-card"><span>कुल बनी मजदूरी (Total Earned)</span><strong id="sumEarned">₹ 0</strong></div>
+        <div class="sum-card" style="border-left-color: #e67e22;"><span>कुल दी गई खर्ची (Total Kharchi)</span><strong id="sumKharchi" style="color: #e67e22;">₹ 0</strong></div>
+        <div class="sum-card" style="border-left-color: #28a745;"><span>कुल बाकी पेमेंट (Net Payable)</span><strong id="sumNet" style="color: #28a745;">₹ 0</strong></div>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>नाम व काम</th><th>रोज का रेट</th><th>आज की हाजिरी लगाएं</th><th>कुल दिन</th><th>कुल मजदूरी</th><th>खर्ची (Advance)</th><th>बाकी पेमेंट</th><th>एक्शन</th></tr>
+            </thead>
+            <tbody id="labourTableBody"></tbody>
+        </table>
+    </div>
+</div>
+<script>
+let labourData = JSON.parse(localStorage.getItem('yasinLabourData')) || [];
+
+function renderLabour() {
+    const tbody = document.getElementById('labourTableBody');
+    tbody.innerHTML = "";
+    let totalEarnedAll = 0, totalKharchiAll = 0;
+
+    labourData.forEach((emp, index) => {
+        const earned = emp.days * emp.rate;
+        const net = earned - emp.kharchi;
+        totalEarnedAll += earned;
+        totalKharchiAll += emp.kharchi;
+
+        tbody.innerHTML += `
+            <tr>
+                <td><strong>${emp.name}</strong><br><small style="color:#555;">${emp.role} ${emp.site ? '('+emp.site+')' : ''} ${emp.mobile ? '<br>📞 '+emp.mobile : ''}</small></td>
+                <td>₹ ${emp.rate}</td>
+                <td>
+                    <button class="btn-sm btn-green" onclick="markAttendance(${index}, 1)">P (पूरा)</button>
+                    <button class="btn-sm btn-orange" onclick="markAttendance(${index}, 0.5)">H (आधा)</button>
+                    <button class="btn-sm btn-dark" onclick="markAttendance(${index}, -0.5)">-0.5</button>
+                </td>
+                <td><strong>${emp.days} दिन</strong></td>
+                <td>₹ ${earned.toLocaleString('en-IN')}</td>
+                <td style="color:#e67e22; font-weight:bold;">
+                    ₹ ${emp.kharchi.toLocaleString('en-IN')} 
+                    <button class="btn-sm btn-blue" onclick="addKharchi(${index})">+ खर्ची</button>
+                </td>
+                <td class="${net >= 0 ? 'badge-paid' : 'badge-due'}">₹ ${net.toLocaleString('en-IN')}</td>
+                <td>
+                    <button class="btn-sm btn-purple" onclick="editLabour(${index})">Edit</button>
+                    <button class="btn-sm btn-wa" onclick="sendLabourWA(${index})">WhatsApp</button>
+                    <button class="btn-sm btn-red" onclick="deleteLabour(${index})">हटाएं</button>
+                </td>
+            </tr>
+        `;
+    });
+
+    document.getElementById('sumEarned').innerText = "₹ " + totalEarnedAll.toLocaleString('en-IN');
+    document.getElementById('sumKharchi').innerText = "₹ " + totalKharchiAll.toLocaleString('en-IN');
+    document.getElementById('sumNet').innerText = "₹ " + (totalEarnedAll - totalKharchiAll).toLocaleString('en-IN');
+}
+
+function addLabour() {
+    const name = document.getElementById('lName').value;
+    const role = document.getElementById('lRole').value;
+    const rate = parseFloat(document.getElementById('lRate').value) || 0;
+    const mobile = document.getElementById('lMobile').value.trim();
+    const site = document.getElementById('lSite').value;
+    if (!name || rate <= 0) { alert("कृपया मिस्त्री/मजदूर का नाम और सही रेट लिखें!"); return; }
+    labourData.push({ name, role, rate, mobile, site, days: 0, kharchi: 0 });
+    localStorage.setItem('yasinLabourData', JSON.stringify(labourData));
+    renderLabour();
+    document.getElementById('lName').value = "";
+    document.getElementById('lRate').value = "";
+    document.getElementById('lMobile').value = "";
+    document.getElementById('lSite').value = "";
+}
+
+function markAttendance(index, val) {
+    if (labourData[index].days + val < 0) return;
+    labourData[index].days += val;
+    localStorage.setItem('yasinLabourData', JSON.stringify(labourData));
+    renderLabour();
+}
+
+function addKharchi(index) {
+    const amt = prompt(labourData[index].name + " को आज कितनी खर्ची / एडवांस (₹) दी?");
+    if (amt && !isNaN(amt)) {
+        labourData[index].kharchi += parseFloat(amt);
+        localStorage.setItem('yasinLabourData', JSON.stringify(labourData));
+        renderLabour();
+    }
+}
+
+function editLabour(index) {
+    const emp = labourData[index];
+    const newName = prompt("नाम सुधारें:", emp.name);
+    if (newName === null) return;
+    const newMobile = prompt("मोबाइल नंबर सुधारें:", emp.mobile || "");
+    if (newMobile === null) return;
+    const newRate = prompt("रोज की मजदूरी (Daily Rate ₹) सुधारें:", emp.rate);
+    if (newRate === null) return;
+    const newDays = prompt("कुल दिन (Total Days) सुधारें:", emp.days);
+    if (newDays === null) return;
+    const newKharchi = prompt("कुल खर्ची (Advance ₹) सुधारें:", emp.kharchi);
+    if (newKharchi === null) return;
+
+    labourData[index].name = newName.trim() || emp.name;
+    labourData[index].mobile = newMobile.trim();
+    labourData[index].rate = isNaN(parseFloat(newRate)) ? emp.rate : parseFloat(newRate);
+    labourData[index].days = isNaN(parseFloat(newDays)) ? emp.days : parseFloat(newDays);
+    labourData[index].kharchi = isNaN(parseFloat(newKharchi)) ? emp.kharchi : parseFloat(newKharchi);
+    localStorage.setItem('yasinLabourData', JSON.stringify(labourData));
+    renderLabour();
+}
+
+function sendLabourWA(index) {
+    const emp = labourData[index];
+    const earned = emp.days * emp.rate;
+    const net = earned - emp.kharchi;
+    const mobile = (emp.mobile || "").replace(/\D/g, '');
+    const msg = `*Yasin Infra Developers*\n\nनमस्ते *${emp.name}* (${emp.role}),\nआपकी हाजिरी और मजदूरी का हिसाब:\n\n• *कुल हाजिरी:* ${emp.days} दिन (₹${emp.rate}/दिन)\n• *कुल बनी मजदूरी:* ₹${earned.toLocaleString('en-IN')}\n• *ली गई खर्ची:* ₹${emp.kharchi.toLocaleString('en-IN')}\n• *बाकी पेमेंट (Net):* ₹${net.toLocaleString('en-IN')}\n\nधन्यवाद!`;
+    const phoneParam = mobile.length === 10 ? "91" + mobile : mobile;
+    const url = phoneParam ? `https://wa.me{phoneParam}?text=${encodeURIComponent(msg)}` : `https://wa.me{encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+}
+
+function resetAllLabourWeek() {
+    if (confirm("क्या आप सभी मजदूरों का पेमेंट करके उनके दिन और खर्ची 0 (Zero) करना चाहते हैं?")) {
+        labourData.forEach(emp => { emp.days = 0; emp.kharchi = 0; });
+        localStorage.setItem('yasinLabourData', JSON.stringify(labourData));
+        renderLabour();
+    }
+}
+
+function deleteLabour(index) {
+    if (confirm("क्या आप इस कारीगर/मजदूर का नाम लिस्ट से हटाना चाहते हैं?")) {
+        labourData.splice(index, 1);
+        localStorage.setItem('yasinLabourData', JSON.stringify(labourData));
+        renderLabour();
+    }
+}
+renderLabour();
+</script>
+</body>
+</html>
