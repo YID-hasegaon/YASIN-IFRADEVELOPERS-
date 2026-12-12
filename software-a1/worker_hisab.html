@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5. Worker Hisab - Yasin Infra Developers</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef2f5; margin: 0; padding: 15px; color: #333; }
+        .container { max-width: 1020px; margin: auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .top-nav { margin-bottom: 15px; }
+        .home-btn { display: inline-block; background: #34495e; color: white; text-decoration: none; padding: 8px 15px; border-radius: 5px; font-size: 13px; font-weight: bold; }
+        .header-brand { text-align: center; border-bottom: 3px solid #1a5276; padding-bottom: 12px; margin-bottom: 20px; }
+        .header-brand h1 { margin: 0; color: #1a5276; font-size: 26px; }
+        .header-brand p { margin: 5px 0 0; color: #555; font-size: 14px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .form-group { display: flex; flex-direction: column; }
+        label { font-weight: bold; margin-bottom: 5px; font-size: 13px; color: #2c3e50; }
+        input, select { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+        .btn-group { margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 11px 22px; font-size: 15px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; color: white; }
+        .btn-orange { background-color: #e67e22; }
+        .btn-green { background-color: #28a745; }
+        .btn-dark { background-color: #34495e; }
+        .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 4px; border: none; color: white; cursor: pointer; font-weight: bold; margin: 2px; }
+        .btn-purple { background-color: #6f42c1; }
+        .btn-wa { background-color: #25D366; }
+        .btn-red { background-color: #dc3545; }
+        .summary-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 20px 0; }
+        .sum-card { background: #f8f9fa; border-left: 4px solid #1a5276; padding: 12px 15px; border-radius: 6px; }
+        .sum-card span { font-size: 12px; color: #666; display: block; }
+        .sum-card strong { font-size: 18px; color: #1a5276; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #1a5276; color: white; white-space: nowrap; }
+        .badge-paid { color: #28a745; font-weight: bold; }
+        .badge-due { color: #dc3545; font-weight: bold; }
+        .badge-adv { color: #e67e22; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top-nav"><a href="index.html" class="home-btn">🏠 Home / Dashboard</a></div>
+    <div class="header-brand">
+        <h1>Yasin Infra Developers</h1>
+        <p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p>
+    </div>
+
+    <div id="worker" class="section">
+        <h3 style="margin-top:0; color:#1a5276;">👷 मजदूर हिसाब</h3>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Category:</label>
+                <select id="wCat">
+                    <option>Khudai</option>
+                    <option>Shuttering</option>
+                    <option>Eet Bandhkam</option>
+                    <option>Plaster</option>
+                    <option>Bandhkam+Plaster</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Worker Naam:</label><input id="wName" placeholder="Worker Naam"></div>
+            <div class="form-group">
+                <label>Payment Type:</label>
+                <select id="wType">
+                    <option value="Advance">Advance</option>
+                    <option value="Kam ka Payment" selected>Kam ka Payment</option>
+                    <option value="Kam ka Bacha Huwa Payment">Kam ka Bacha Huwa Payment</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Rupya (₹):</label><input id="wRupya" type="number" placeholder="Rupya"></div>
+            <div class="form-group"><label>Mobile:</label><input id="wMobile" placeholder="Mobile"></div>
+        </div>
+        <div class="btn-group">
+            <button id="wSubmitBtn" class="btn btn-orange" onclick="addWorker()">Add</button>
+            <button id="wCancelEditBtn" class="btn btn-dark" style="display:none;" onclick="cancelWorkerEdit()">Cancel Edit</button>
+        </div>
+
+        <div class="summary-bar">
+            <div class="sum-card" style="border-left-color: #e67e22;"><span>कुल Advance</span><strong id="wSumAdv" style="color: #e67e22;">₹ 0</strong></div>
+            <div class="sum-card" style="border-left-color: #28a745;"><span>कुल Kam ka Payment</span><strong id="wSumPaid" style="color: #28a745;">₹ 0</strong></div>
+            <div class="sum-card" style="border-left-color: #dc3545;"><span>कुल Kam ka Bacha Huwa Payment</span><strong id="wSumDue" style="color: #dc3545;">₹ 0</strong></div>
+        </div>
+
+        <div id="wList" class="table-wrap"></div>
+    </div>
+</div>
+
+<script>
+let workerData = JSON.parse(localStorage.getItem('yasinWorkerData')) || [];
+let editingWorkerIndex = -1;
+
+function renderWorkerList() {
+    const wList = document.getElementById('wList');
+    let sumAdv = 0, sumPaid = 0, sumDue = 0;
+
+    if (workerData.length === 0) {
+        wList.innerHTML = "<p style='text-align:center; color:#777; margin-top:15px;'>अभी कोई रिकॉर्ड नहीं है। ऊपर फॉर्म भरकर Add करें।</p>";
+    } else {
+        let rows = "";
+        workerData.forEach((w, index) => {
+            const amt = Number(w.rupya) || 0;
+            let badgeClass = "";
+            if (w.type === "Advance") { sumAdv += amt; badgeClass = "badge-adv"; }
+            else if (w.type === "Kam ka Payment") { sumPaid += amt; badgeClass = "badge-paid"; }
+            else { sumDue += amt; badgeClass = "badge-due"; }
+
+            rows += `
+                <tr>
+                    <td><strong>${w.name}</strong><br><small style="color:#555;">${w.mobile ? '📞 ' + w.mobile : ''}</small></td>
+                    <td>${w.cat}</td>
+                    <td class="${badgeClass}">${w.type}</td>
+                    <td><strong>₹ ${amt.toLocaleString('en-IN')}</strong></td>
+                    <td><small>${w.date || ''}</small></td>
+                    <td>
+                        <button class="btn-sm btn-purple" onclick="editWorker(${index})">Edit</button>
+                        <button class="btn-sm btn-wa" onclick="sendWorkerWA(${index})">WhatsApp</button>
+                        <button class="btn-sm btn-red" onclick="deleteWorker(${index})">हटाएं</button>
+                    </td>
+                </tr>
+            `;
+        });
+
+        wList.innerHTML = `
+            <table>
+                <thead>
+                    <tr><th>Worker Naam & Mobile</th><th>Category</th><th>Payment Type</th><th>Rupya (₹)</th><th>Date</th><th>Action</th></tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>
+        `;
+    }
+
+    document.getElementById('wSumAdv').innerText = "₹ " + sumAdv.toLocaleString('en-IN');
+    document.getElementById('wSumPaid').innerText = "₹ " + sumPaid.toLocaleString('en-IN');
+    document.getElementById('wSumDue').innerText = "₹ " + sumDue.toLocaleString('en-IN');
+}
+
+function addWorker() {
+    const cat = document.getElementById('wCat').value;
+    const name = document.getElementById('wName').value.trim();
+    const type = document.getElementById('wType').value;
+    const rupya = parseFloat(document.getElementById('wRupya').value) || 0;
+    const mobile = document.getElementById('wMobile').value.trim();
+
+    if (!name || rupya <= 0) {
+        alert("कृपया Worker Naam और सही Rupya लिखें!");
+        return;
+    }
+
+    if (editingWorkerIndex > -1) {
+        workerData[editingWorkerIndex] = { ...workerData[editingWorkerIndex], cat, name, type, rupya, mobile };
+        editingWorkerIndex = -1;
+        document.getElementById('wSubmitBtn').innerText = "Add";
+        document.getElementById('wSubmitBtn').className = "btn btn-orange";
+        document.getElementById('wCancelEditBtn').style.display = "none";
+    } else {
+        const today = new Date().toLocaleDateString('en-IN');
+        workerData.unshift({ cat, name, type, rupya, mobile, date: today });
+    }
+
+    localStorage.setItem('yasinWorkerData', JSON.stringify(workerData));
+    renderWorkerList();
+
+    document.getElementById('wName').value = "";
+    document.getElementById('wRupya').value = "";
+    document.getElementById('wMobile').value = "";
+}
+
+function editWorker(index) {
+    const w = workerData[index];
+    document.getElementById('wCat').value = w.cat;
+    document.getElementById('wName').value = w.name;
+    document.getElementById('wType').value = w.type;
+    document.getElementById('wRupya').value = w.rupya;
+    document.getElementById('wMobile').value = w.mobile || "";
+
+    editingWorkerIndex = index;
+    const submitBtn = document.getElementById('wSubmitBtn');
+    submitBtn.innerText = "✓ Update Karein";
+    submitBtn.className = "btn btn-green";
+    document.getElementById('wCancelEditBtn').style.display = "inline-block";
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function cancelWorkerEdit() {
+    editingWorkerIndex = -1;
+    document.getElementById('wName').value = "";
+    document.getElementById('wRupya').value = "";
+    document.getElementById('wMobile').value = "";
+    const submitBtn = document.getElementById('wSubmitBtn');
+    submitBtn.innerText = "Add";
+    submitBtn.className = "btn btn-orange";
+    document.getElementById('wCancelEditBtn').style.display = "none";
+}
+
+function sendWorkerWA(index) {
+    const w = workerData[index];
+    const mobile = (w.mobile || "").replace(/\D/g, '');
+    const msg = `*Yasin Infra Developers*\n\nनमस्ते *${w.name}*,\nआपके काम का पेमेंट विवरण:\n\n• *काम (Category):* ${w.cat}\n• *विवरण:* ${w.type}\n• *रकम (Amount):* ₹${Number(w.rupya).toLocaleString('en-IN')}\n• *तारीख:* ${w.date || ''}\n\nधन्यवाद!`;
+    const phoneParam = mobile.length === 10 ? "91" + mobile : mobile;
+    const url = phoneParam ? `https://wa.me{phoneParam}?text=${encodeURIComponent(msg)}` : `https://wa.me{encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+}
+
+function deleteWorker(index) {
+    if (confirm("क्या आप इस मजदूर हिसाब की एंट्री को हटाना चाहते हैं?")) {
+        if (editingWorkerIndex === index) cancelWorkerEdit();
+        workerData.splice(index, 1);
+        localStorage.setItem('yasinWorkerData', JSON.stringify(workerData));
+        renderWorkerList();
+    }
+}
+renderWorkerList();
+</script>
+</body>
+</html>
