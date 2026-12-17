@@ -17,20 +17,24 @@
         label { font-weight: bold; margin-bottom: 5px; font-size: 13px; color: #2c3e50; }
         input, select { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
         .btn-group { margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-        .btn { padding: 11px 22px; font-size: 15px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; color: white; }
+        .btn { padding: 11px 22px; font-size: 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; color: white; }
         .btn-orange { background-color: #e67e22; }
         .btn-green { background-color: #28a745; }
+        .btn-blue-main { background-color: #007bff; }
         .btn-dark { background-color: #34495e; }
         .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 4px; border: none; color: white; cursor: pointer; font-weight: bold; margin: 2px; }
         .btn-purple { background-color: #6f42c1; }
         .btn-wa { background-color: #25D366; }
         .btn-red { background-color: #dc3545; }
-        .summary-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 20px 0; }
+        .filter-bar { background: #f1f5f9; padding: 12px 15px; border-radius: 6px; margin-top: 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border: 1px solid #dce3ec; }
+        .filter-bar label { margin: 0; font-size: 14px; color: #1a5276; }
+        .filter-bar select { min-width: 200px; background: white; }
+        .summary-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 15px 0 20px; }
         .sum-card { background: #f8f9fa; border-left: 4px solid #1a5276; padding: 12px 15px; border-radius: 6px; }
         .sum-card span { font-size: 12px; color: #666; display: block; }
         .sum-card strong { font-size: 18px; color: #1a5276; }
         .table-wrap { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
         th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
         th { background-color: #1a5276; color: white; white-space: nowrap; }
         .badge-paid { color: #28a745; font-weight: bold; }
@@ -47,16 +51,16 @@
     </div>
 
     <div id="worker" class="section">
-        <h3 style="margin-top:0; color:#1a5276;">👷 मजदूर हिसाब</h3>
+        <h3 style="margin-top:0; color:#1a5276;">👷 मजदूर / कारीगर पेमेंट हिसाब</h3>
         <div class="form-grid">
             <div class="form-group">
-                <label>Category:</label>
+                <label>Category (काम):</label>
                 <select id="wCat">
-                    <option>Khudai</option>
-                    <option>Shuttering</option>
-                    <option>Eet Bandhkam</option>
-                    <option>Plaster</option>
-                    <option>Bandhkam+Plaster</option>
+                    <option value="Khudai">Khudai</option>
+                    <option value="Shuttering">Shuttering</option>
+                    <option value="Eet Bandhkam">Eet Bandhkam</option>
+                    <option value="Plaster">Plaster</option>
+                    <option value="Bandhkam+Plaster">Bandhkam+Plaster</option>
                 </select>
             </div>
             <div class="form-group"><label>Worker Naam:</label><input id="wName" placeholder="Worker Naam"></div>
@@ -68,18 +72,31 @@
                     <option value="Kam ka Bacha Huwa Payment">Kam ka Bacha Huwa Payment</option>
                 </select>
             </div>
-            <div class="form-group"><label>Rupya (₹):</label><input id="wRupya" type="number" placeholder="Rupya"></div>
-            <div class="form-group"><label>Mobile:</label><input id="wMobile" placeholder="Mobile"></div>
+            <div class="form-group"><label>Rupya (₹):</label><input id="wRupya" type="number" min="0" placeholder="Rupya"></div>
+            <div class="form-group"><label>Mobile (WhatsApp):</label><input id="wMobile" type="tel" placeholder="Mobile"></div>
         </div>
         <div class="btn-group">
-            <button id="wSubmitBtn" class="btn btn-orange" onclick="addWorker()">Add</button>
+            <button id="wSubmitBtn" class="btn btn-orange" onclick="addWorker()">+ Add Record</button>
             <button id="wCancelEditBtn" class="btn btn-dark" style="display:none;" onclick="cancelWorkerEdit()">Cancel Edit</button>
+            <button class="btn btn-blue-main" onclick="downloadWorkerCSV()">📥 Excel (CSV) डाउनलोड करें</button>
+        </div>
+
+        <div class="filter-bar">
+            <label for="wCatFilter">🔍 काम के अनुसार छांटें (Category Filter):</label>
+            <select id="wCatFilter" onchange="renderWorkerList()">
+                <option value="ALL">सभी काम (All Categories)</option>
+                <option value="Khudai">Khudai</option>
+                <option value="Shuttering">Shuttering</option>
+                <option value="Eet Bandhkam">Eet Bandhkam</option>
+                <option value="Plaster">Plaster</option>
+                <option value="Bandhkam+Plaster">Bandhkam+Plaster</option>
+            </select>
         </div>
 
         <div class="summary-bar">
             <div class="sum-card" style="border-left-color: #e67e22;"><span>कुल Advance</span><strong id="wSumAdv" style="color: #e67e22;">₹ 0</strong></div>
             <div class="sum-card" style="border-left-color: #28a745;"><span>कुल Kam ka Payment</span><strong id="wSumPaid" style="color: #28a745;">₹ 0</strong></div>
-            <div class="sum-card" style="border-left-color: #dc3545;"><span>कुल Kam ka Bacha Huwa Payment</span><strong id="wSumDue" style="color: #dc3545;">₹ 0</strong></div>
+            <div class="sum-card" style="border-left-color: #dc3545;"><span>कुल Bacha Huwa Payment</span><strong id="wSumDue" style="color: #dc3545;">₹ 0</strong></div>
         </div>
 
         <div id="wList" class="table-wrap"></div>
@@ -90,37 +107,46 @@
 let workerData = JSON.parse(localStorage.getItem('yasinWorkerData')) || [];
 let editingWorkerIndex = -1;
 
+function escapeHTML(str) {
+    const div = document.createElement('div');
+    div.textContent = String(str);
+    return div.innerHTML;
+}
+
 function renderWorkerList() {
     const wList = document.getElementById('wList');
-    let sumAdv = 0, sumPaid = 0, sumDue = 0;
+    const selectedCat = document.getElementById('wCatFilter').value;
+    let sumAdv = 0, sumPaid = 0, sumDue = 0, count = 0;
 
-    if (workerData.length === 0) {
-        wList.innerHTML = "<p style='text-align:center; color:#777; margin-top:15px;'>अभी कोई रिकॉर्ड नहीं है। ऊपर फॉर्म भरकर Add करें।</p>";
+    let rows = "";
+    workerData.forEach((w, index) => {
+        if (selectedCat !== "ALL" && w.cat !== selectedCat) return;
+        count++;
+        const amt = Number(w.rupya) || 0;
+        let badgeClass = "";
+        if (w.type === "Advance") { sumAdv += amt; badgeClass = "badge-adv"; }
+        else if (w.type === "Kam ka Payment") { sumPaid += amt; badgeClass = "badge-paid"; }
+        else { sumDue += amt; badgeClass = "badge-due"; }
+
+        rows += `
+            <tr>
+                <td><strong>${escapeHTML(w.name)}</strong><br><small style="color:#555;">${w.mobile ? '📞 ' + escapeHTML(w.mobile) : ''}</small></td>
+                <td>${escapeHTML(w.cat)}</td>
+                <td class="${badgeClass}">${escapeHTML(w.type)}</td>
+                <td><strong>₹ ${amt.toLocaleString('en-IN')}</strong></td>
+                <td><small>${escapeHTML(w.date || '')}</small></td>
+                <td>
+                    <button class="btn-sm btn-purple" onclick="editWorker(${index})">Edit</button>
+                    <button class="btn-sm btn-wa" onclick="sendWorkerWA(${index})">WhatsApp</button>
+                    <button class="btn-sm btn-red" onclick="deleteWorker(${index})">हटाएं</button>
+                </td>
+            </tr>
+        `;
+    });
+
+    if (count === 0) {
+        wList.innerHTML = "<p style='text-align:center; color:#777; margin-top:15px;'>कोई रिकॉर्ड नहीं मिला। ऊपर फॉर्म भरकर Add करें।</p>";
     } else {
-        let rows = "";
-        workerData.forEach((w, index) => {
-            const amt = Number(w.rupya) || 0;
-            let badgeClass = "";
-            if (w.type === "Advance") { sumAdv += amt; badgeClass = "badge-adv"; }
-            else if (w.type === "Kam ka Payment") { sumPaid += amt; badgeClass = "badge-paid"; }
-            else { sumDue += amt; badgeClass = "badge-due"; }
-
-            rows += `
-                <tr>
-                    <td><strong>${w.name}</strong><br><small style="color:#555;">${w.mobile ? '📞 ' + w.mobile : ''}</small></td>
-                    <td>${w.cat}</td>
-                    <td class="${badgeClass}">${w.type}</td>
-                    <td><strong>₹ ${amt.toLocaleString('en-IN')}</strong></td>
-                    <td><small>${w.date || ''}</small></td>
-                    <td>
-                        <button class="btn-sm btn-purple" onclick="editWorker(${index})">Edit</button>
-                        <button class="btn-sm btn-wa" onclick="sendWorkerWA(${index})">WhatsApp</button>
-                        <button class="btn-sm btn-red" onclick="deleteWorker(${index})">हटाएं</button>
-                    </td>
-                </tr>
-            `;
-        });
-
         wList.innerHTML = `
             <table>
                 <thead>
@@ -140,7 +166,7 @@ function addWorker() {
     const cat = document.getElementById('wCat').value;
     const name = document.getElementById('wName').value.trim();
     const type = document.getElementById('wType').value;
-    const rupya = parseFloat(document.getElementById('wRupya').value) || 0;
+    const rupya = Math.max(0, parseFloat(document.getElementById('wRupya').value) || 0);
     const mobile = document.getElementById('wMobile').value.trim();
 
     if (!name || rupya <= 0) {
@@ -151,7 +177,7 @@ function addWorker() {
     if (editingWorkerIndex > -1) {
         workerData[editingWorkerIndex] = { ...workerData[editingWorkerIndex], cat, name, type, rupya, mobile };
         editingWorkerIndex = -1;
-        document.getElementById('wSubmitBtn').innerText = "Add";
+        document.getElementById('wSubmitBtn').innerText = "+ Add Record";
         document.getElementById('wSubmitBtn').className = "btn btn-orange";
         document.getElementById('wCancelEditBtn').style.display = "none";
     } else {
@@ -189,7 +215,7 @@ function cancelWorkerEdit() {
     document.getElementById('wRupya').value = "";
     document.getElementById('wMobile').value = "";
     const submitBtn = document.getElementById('wSubmitBtn');
-    submitBtn.innerText = "Add";
+    submitBtn.innerText = "+ Add Record";
     submitBtn.className = "btn btn-orange";
     document.getElementById('wCancelEditBtn').style.display = "none";
 }
@@ -199,8 +225,34 @@ function sendWorkerWA(index) {
     const mobile = (w.mobile || "").replace(/\D/g, '');
     const msg = `*Yasin Infra Developers*\n\nनमस्ते *${w.name}*,\nआपके काम का पेमेंट विवरण:\n\n• *काम (Category):* ${w.cat}\n• *विवरण:* ${w.type}\n• *रकम (Amount):* ₹${Number(w.rupya).toLocaleString('en-IN')}\n• *तारीख:* ${w.date || ''}\n\nधन्यवाद!`;
     const phoneParam = mobile.length === 10 ? "91" + mobile : mobile;
-    const url = phoneParam ? `https://wa.me{phoneParam}?text=${encodeURIComponent(msg)}` : `https://wa.me{encodeURIComponent(msg)}`;
+    const url = phoneParam 
+        ? "https://wa.me" + phoneParam + "?text=" + encodeURIComponent(msg) 
+        : "https://wa.me" + encodeURIComponent(msg);
     window.open(url, '_blank');
+}
+
+function downloadWorkerCSV() {
+    const selectedCat = document.getElementById('wCatFilter').value;
+    const list = workerData.filter(w => selectedCat === "ALL" || w.cat === selectedCat);
+
+    if (list.length === 0) {
+        alert("डाउनलोड करने के लिए कोई रिकॉर्ड मौजूद नहीं है!");
+        return;
+    }
+
+    let csv = "\uFEFFDate,Worker Name,Mobile,Category,Payment Type,Amount (Rs)\n";
+    list.forEach(w => {
+        csv += `"${w.date || ''}","${String(w.name).replace(/"/g, '""')}","${w.mobile || ''}","${String(w.cat).replace(/"/g, '""')}","${String(w.type).replace(/"/g, '""')}",${w.rupya}\n`;
+    });
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Yasin_Infra_Worker_Hisab_${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
 }
 
 function deleteWorker(index) {
