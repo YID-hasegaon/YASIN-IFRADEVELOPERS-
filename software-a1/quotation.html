@@ -16,6 +16,7 @@
         .form-group { display: flex; flex-direction: column; }
         label { font-weight: bold; margin-bottom: 5px; font-size: 13px; color: #2c3e50; }
         input, select { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+        .live-total-bar { margin-top: 15px; background: #fff8f1; border: 1px solid #ffd8b1; padding: 10px 15px; border-radius: 6px; font-size: 15px; color: #d35400; font-weight: bold; text-align: right; }
         .btn-group { margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
         .btn { padding: 11px 22px; font-size: 15px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; color: white; }
         .btn-orange { background-color: #e67e22; }
@@ -46,46 +47,78 @@
     </div>
     <h3 style="color:#1a5276; margin-top:0;">📋 निर्माण कार्य कोटेशन / एस्टीमेट (Quotation Maker)</h3>
     <div class="form-grid">
-        <div class="form-group"><label>क्लाइंट का नाम:</label><input type="text" id="qClient" placeholder="उदा. अमित कुलकर्णी"></div>
-        <div class="form-group"><label>मोबाइल नंबर (WhatsApp के लिए):</label><input type="text" id="qMobile" placeholder="उदा. 98XXXXXXXX"></div>
+        <div class="form-group"><label>क्लाइंट का नाम *:</label><input type="text" id="qClient" placeholder="उदा. अमित कुलकर्णी"></div>
+        <div class="form-group"><label>मोबाइल नंबर (WhatsApp के लिए):</label><input type="tel" id="qMobile" placeholder="उदा. 98XXXXXXXX"></div>
         <div class="form-group"><label>पता (Address):</label><input type="text" id="qAddress" placeholder="उदा. लातूर"></div>
+        <div class="form-group"><label>तारीख (Date):</label><input type="date" id="qDate"></div>
         <div class="form-group">
             <label>काम का प्रकार:</label>
             <select id="qType"><option value="With Material (मटेरियल सहित)">With Material (मटेरियल सहित)</option><option value="Only Labour (केवल लेबर)">Only Labour (केवल लेबर)</option></select>
         </div>
-        <div class="form-group"><label>अनुमानित एरिया (Sq. Ft.):</label><input type="number" id="qArea" placeholder="उदा. 1200"></div>
-        <div class="form-group"><label>रेट (प्रति Sq. Ft. ₹):</label><input type="number" id="qRate" placeholder="उदा. 1700"></div>
+        <div class="form-group"><label>अनुमानित एरिया (Sq. Ft.) *:</label><input type="number" id="qArea" min="1" placeholder="उदा. 1200" oninput="updateLiveQuotation()"></div>
+        <div class="form-group"><label>रेट (प्रति Sq. Ft. ₹) *:</label><input type="number" id="qRate" min="1" placeholder="उदा. 1700" oninput="updateLiveQuotation()"></div>
         <div class="form-group"><label>मटेरियल / काम की खासियत:</label><input type="text" id="qSpecs" value="सीमेंट: UltraTech/ACC, सरिया: Tata/JSW, ईंट: फर्स्ट क्लास लाल ईंट"></div>
     </div>
+
+    <div class="live-total-bar" id="liveQuoteBar">कुल अनुमानित कोटेशन राशि: ₹ 0/-</div>
+
     <div class="btn-group">
         <button class="btn btn-orange" onclick="generateQuotation()">कोटेशन तैयार करें</button>
-        <button class="btn btn-blue" onclick="window.print()">प्रिंट / PDF सेव करें</button>
+        <button class="btn btn-blue" onclick="printQuotation()">प्रिंट / PDF सेव करें</button>
         <button class="btn btn-wa" onclick="sendQuotationWA()">📱 WhatsApp पर भेजें</button>
     </div>
     <div id="quotationOutput" class="print-box"></div>
 </div>
 <script>
+document.getElementById('qDate').valueAsDate = new Date();
+
+function escapeHTML(str) {
+    const div = document.createElement('div');
+    div.textContent = String(str);
+    return div.innerHTML;
+}
+
+function formatDateDDMMYYYY(isoDate) {
+    if (!isoDate) return "";
+    const parts = isoDate.split("-");
+    return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : isoDate;
+}
+
+function updateLiveQuotation() {
+    const area = Math.max(0, parseFloat(document.getElementById('qArea').value) || 0);
+    const rate = Math.max(0, parseFloat(document.getElementById('qRate').value) || 0);
+    document.getElementById('liveQuoteBar').innerText = `कुल अनुमानित कोटेशन राशि: ₹ ${(area * rate).toLocaleString('en-IN')}/-`;
+}
+
 function generateQuotation() {
-    const client = document.getElementById('qClient').value || "[Client Name]";
-    const mobile = document.getElementById('qMobile').value || "";
-    const address = document.getElementById('qAddress').value || "[Address]";
-    const type = document.getElementById('qType').value;
+    const rawClient = document.getElementById('qClient').value.trim();
     const area = parseFloat(document.getElementById('qArea').value) || 0;
     const rate = parseFloat(document.getElementById('qRate').value) || 0;
-    const specs = document.getElementById('qSpecs').value;
+
+    if (!rawClient || area <= 0 || rate <= 0) {
+        alert("कृपया क्लाइंट का नाम, सही एरिया और रेट भरें!");
+        return;
+    }
+
+    const client = escapeHTML(rawClient);
+    const mobile = escapeHTML(document.getElementById('qMobile').value.trim());
+    const address = escapeHTML(document.getElementById('qAddress').value.trim() || "लातूर");
+    const dateStr = formatDateDDMMYYYY(document.getElementById('qDate').value);
+    const type = escapeHTML(document.getElementById('qType').value);
+    const specs = escapeHTML(document.getElementById('qSpecs').value);
     const total = (area * rate).toLocaleString('en-IN');
 
     const content = `
         <div class="doc-letterhead"><h2>Yasin Infra Developers</h2><p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p></div>
         <div class="doc-title">निर्माण कार्य कोटेशन / एस्टीमेट (QUOTATION)</div>
-        <p><strong>प्रति (To):</strong> श्री/श्रीमती <strong>${client}</strong> (${address} ${mobile ? '| मो. ' + mobile : ''})<br>
-        <strong>दिनांक (Date):</strong> 09/12/2026</p>
+        <p><strong>प्रति (To):</strong> श्री/श्रीमती <strong>${client}</strong> (${address}${mobile ? ' | मो. ' + mobile : ''})<br>
+        <strong>दिनांक (Date):</strong> ${dateStr}</p>
         <table>
             <tr><th>कार्य का विवरण (Description)</th><th>एरिया (Sq. Ft.)</th><th>रेट (₹/Sq. Ft.)</th><th>कुल अनुमानित राशि (₹)</th></tr>
             <tr>
                 <td><strong>${type}</strong><br><small>${specs}</small></td>
-                <td>${area} Sq. Ft.</td>
-                <td>₹ ${rate}</td>
+                <td>${area.toLocaleString('en-IN')} Sq. Ft.</td>
+                <td>₹ ${rate.toLocaleString('en-IN')}</td>
                 <td><strong>₹ ${total}/-</strong></td>
             </tr>
         </table>
@@ -97,10 +130,20 @@ function generateQuotation() {
     const out = document.getElementById('quotationOutput');
     out.innerHTML = content;
     out.style.display = "block";
+    out.scrollIntoView({ behavior: "smooth" });
+}
+
+function printQuotation() {
+    const out = document.getElementById('quotationOutput');
+    if (out.style.display === "none" || out.innerHTML.trim() === "") {
+        alert("कृपया पहले 'कोटेशन तैयार करें' बटन दबाएं!");
+        return;
+    }
+    window.print();
 }
 
 function sendQuotationWA() {
-    const client = document.getElementById('qClient').value || "Sir/Madam";
+    const client = document.getElementById('qClient').value.trim() || "Sir/Madam";
     const mobile = document.getElementById('qMobile').value.replace(/\D/g, '');
     const type = document.getElementById('qType').value;
     const area = parseFloat(document.getElementById('qArea').value) || 0;
@@ -112,7 +155,9 @@ function sendQuotationWA() {
 
     const msg = `*Yasin Infra Developers*\n(Bhusni Road, Hasegaon, Latur)\n\nनमस्ते *${client}* जी,\nआपके निर्माण कार्य का कोटेशन नीचे दिया गया है:\n\n• *काम:* ${type}\n• *एरिया:* ${area} Sq. Ft.\n• *रेट:* ₹${rate} / Sq. Ft.\n• *कुल अनुमानित खर्च:* ₹${total}/-\n• *मटेरियल:* ${specs}\n\nधन्यवाद!`;
     const phoneParam = mobile.length === 10 ? "91" + mobile : mobile;
-    const url = phoneParam ? `https://wa.me{phoneParam}?text=${encodeURIComponent(msg)}` : `https://wa.me{encodeURIComponent(msg)}`;
+    const url = phoneParam 
+        ? "https://wa.me" + phoneParam + "?text=" + encodeURIComponent(msg) 
+        : "https://wa.me" + encodeURIComponent(msg);
     window.open(url, '_blank');
 }
 </script>
