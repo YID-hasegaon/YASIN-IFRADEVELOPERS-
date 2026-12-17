@@ -50,10 +50,15 @@
         <div class="form-group"><label>मिस्त्री / मजदूर का नाम:</label><input type="text" id="lName" placeholder="उदा. रमेश मिस्त्री"></div>
         <div class="form-group">
             <label>काम (Role):</label>
-            <select id="lRole"><option value="मिस्त्री (Mason)">मिस्त्री (Mason)</option><option value="मजदूर / हेल्पर (Helper)">मजदूर / हेल्पर (Helper)</option><option value="सेंटरिंग कारीगर">सेंटरिंग कारीगर</option><option value="प्लंबर / इलेक्ट्रिशियन">प्लंबर / इलेक्ट्रिशियन</option></select>
+            <select id="lRole">
+                <option value="मिस्त्री (Mason)">मिस्त्री (Mason)</option>
+                <option value="मजदूर / हेल्पर (Helper)">मजदूर / हेल्पर (Helper)</option>
+                <option value="सेंटरिंग कारीगर">सेंटरिंग कारीगर</option>
+                <option value="प्लंबर / इलेक्ट्रिशियन">प्लंबर / इलेक्ट्रिशियन</option>
+            </select>
         </div>
-        <div class="form-group"><label>रोज की मजदूरी (Daily Rate ₹):</label><input type="number" id="lRate" placeholder="उदा. 800 या 500"></div>
-        <div class="form-group"><label>मोबाइल नंबर (WhatsApp):</label><input type="text" id="lMobile" placeholder="उदा. 98XXXXXXXX"></div>
+        <div class="form-group"><label>रोज की मजदूरी (Daily Rate ₹):</label><input type="number" id="lRate" min="0" placeholder="उदा. 800 या 500"></div>
+        <div class="form-group"><label>मोबाइल नंबर (WhatsApp):</label><input type="tel" id="lMobile" placeholder="उदा. 98XXXXXXXX"></div>
         <div class="form-group"><label>साइट का नाम (Optional):</label><input type="text" id="lSite" placeholder="उदा. हसेगाव साइट"></div>
     </div>
     <div class="btn-group">
@@ -77,10 +82,18 @@
 <script>
 let labourData = JSON.parse(localStorage.getItem('yasinLabourData')) || [];
 
+function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
 function renderLabour() {
     const tbody = document.getElementById('labourTableBody');
     tbody.innerHTML = "";
     let totalEarnedAll = 0, totalKharchiAll = 0;
+
+    if (labourData.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#777;">अभी तक कोई मिस्त्री या मजदूर नहीं जोड़ा गया है।</td></tr>`;
+    }
 
     labourData.forEach((emp, index) => {
         const earned = emp.days * emp.rate;
@@ -90,8 +103,8 @@ function renderLabour() {
 
         tbody.innerHTML += `
             <tr>
-                <td><strong>${emp.name}</strong><br><small style="color:#555;">${emp.role} ${emp.site ? '('+emp.site+')' : ''} ${emp.mobile ? '<br>📞 '+emp.mobile : ''}</small></td>
-                <td>₹ ${emp.rate}</td>
+                <td><strong>${escapeHTML(emp.name)}</strong><br><small style="color:#555;">${escapeHTML(emp.role)} ${emp.site ? '('+escapeHTML(emp.site)+')' : ''} ${emp.mobile ? '<br>📞 '+escapeHTML(emp.mobile) : ''}</small></td>
+                <td>₹ ${Number(emp.rate).toLocaleString('en-IN')}</td>
                 <td>
                     <button class="btn-sm btn-green" onclick="markAttendance(${index}, 1)">P (पूरा)</button>
                     <button class="btn-sm btn-orange" onclick="markAttendance(${index}, 0.5)">H (आधा)</button>
@@ -100,7 +113,7 @@ function renderLabour() {
                 <td><strong>${emp.days} दिन</strong></td>
                 <td>₹ ${earned.toLocaleString('en-IN')}</td>
                 <td style="color:#e67e22; font-weight:bold;">
-                    ₹ ${emp.kharchi.toLocaleString('en-IN')} 
+                    ₹ ${Number(emp.kharchi).toLocaleString('en-IN')} 
                     <button class="btn-sm btn-blue" onclick="addKharchi(${index})">+ खर्ची</button>
                 </td>
                 <td class="${net >= 0 ? 'badge-paid' : 'badge-due'}">₹ ${net.toLocaleString('en-IN')}</td>
@@ -119,11 +132,11 @@ function renderLabour() {
 }
 
 function addLabour() {
-    const name = document.getElementById('lName').value;
+    const name = document.getElementById('lName').value.trim();
     const role = document.getElementById('lRole').value;
     const rate = parseFloat(document.getElementById('lRate').value) || 0;
     const mobile = document.getElementById('lMobile').value.trim();
-    const site = document.getElementById('lSite').value;
+    const site = document.getElementById('lSite').value.trim();
     if (!name || rate <= 0) { alert("कृपया मिस्त्री/मजदूर का नाम और सही रेट लिखें!"); return; }
     labourData.push({ name, role, rate, mobile, site, days: 0, kharchi: 0 });
     localStorage.setItem('yasinLabourData', JSON.stringify(labourData));
@@ -143,8 +156,8 @@ function markAttendance(index, val) {
 
 function addKharchi(index) {
     const amt = prompt(labourData[index].name + " को आज कितनी खर्ची / एडवांस (₹) दी?");
-    if (amt && !isNaN(amt)) {
-        labourData[index].kharchi += parseFloat(amt);
+    if (amt !== null && amt.trim() !== "" && !isNaN(amt)) {
+        labourData[index].kharchi = Math.max(0, labourData[index].kharchi + parseFloat(amt));
         localStorage.setItem('yasinLabourData', JSON.stringify(labourData));
         renderLabour();
     }
@@ -165,9 +178,9 @@ function editLabour(index) {
 
     labourData[index].name = newName.trim() || emp.name;
     labourData[index].mobile = newMobile.trim();
-    labourData[index].rate = isNaN(parseFloat(newRate)) ? emp.rate : parseFloat(newRate);
-    labourData[index].days = isNaN(parseFloat(newDays)) ? emp.days : parseFloat(newDays);
-    labourData[index].kharchi = isNaN(parseFloat(newKharchi)) ? emp.kharchi : parseFloat(newKharchi);
+    labourData[index].rate = isNaN(parseFloat(newRate)) ? emp.rate : Math.max(0, parseFloat(newRate));
+    labourData[index].days = isNaN(parseFloat(newDays)) ? emp.days : Math.max(0, parseFloat(newDays));
+    labourData[index].kharchi = isNaN(parseFloat(newKharchi)) ? emp.kharchi : Math.max(0, parseFloat(newKharchi));
     localStorage.setItem('yasinLabourData', JSON.stringify(labourData));
     renderLabour();
 }
@@ -179,7 +192,9 @@ function sendLabourWA(index) {
     const mobile = (emp.mobile || "").replace(/\D/g, '');
     const msg = `*Yasin Infra Developers*\n\nनमस्ते *${emp.name}* (${emp.role}),\nआपकी हाजिरी और मजदूरी का हिसाब:\n\n• *कुल हाजिरी:* ${emp.days} दिन (₹${emp.rate}/दिन)\n• *कुल बनी मजदूरी:* ₹${earned.toLocaleString('en-IN')}\n• *ली गई खर्ची:* ₹${emp.kharchi.toLocaleString('en-IN')}\n• *बाकी पेमेंट (Net):* ₹${net.toLocaleString('en-IN')}\n\nधन्यवाद!`;
     const phoneParam = mobile.length === 10 ? "91" + mobile : mobile;
-    const url = phoneParam ? `https://wa.me{phoneParam}?text=${encodeURIComponent(msg)}` : `https://wa.me{encodeURIComponent(msg)}`;
+    const url = phoneParam 
+        ? `https://wa.me{phoneParam}?text=${encodeURIComponent(msg)}` 
+        : `https://wa.me{encodeURIComponent(msg)}`;
     window.open(url, '_blank');
 }
 
@@ -202,3 +217,4 @@ renderLabour();
 </script>
 </body>
 </html>
+
