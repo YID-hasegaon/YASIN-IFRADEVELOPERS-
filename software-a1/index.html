@@ -16,42 +16,13 @@
     .header-brand h1 { margin: 0; color: #58a6ff; font-size: 28px; }
     .header-brand p { margin: 6px 0 0; color: #8b949e; font-size: 14px; }
 
-    .section-title { font-size: 16px; color: #c9d1d9; margin: 22px 0 12px; border-left: 4px solid #58a6ff; padding-left: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .section-title { font-size: 16px; color: #c9d1d9; margin: 22px 0 12px; border-left: 4px solid #58a6ff; padding-left: 10px; }
 
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px; margin-bottom: 24px; }
     .stat-card { background: #0d1117; border: 1px solid #30363d; border-left: 4px solid #58a6ff; padding: 16px; border-radius: 10px; }
     .stat-card span { font-size: 13px; color: #8b949e; display: block; margin-bottom: 6px; }
     .stat-card strong { font-size: 22px; display: block; }
     .stat-card small { font-size: 11px; color: #6e7681; margin-top: 5px; display: block; }
-
-    /* सालाना कारोबार लक्ष्य चार्ट बॉक्स (Screenshot Style) */
-    .target-card-box { background: #0a0c10; border: 1px solid #2b3548; border-radius: 14px; padding: 20px; margin-bottom: 26px; }
-    .target-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-    .target-header h3 { margin: 0; font-size: 19px; color: #ffffff; }
-    .target-header p { margin: 4px 0 0; font-size: 13px; color: #8b949e; }
-    .target-edit-btn { background: #1f2937; color: #7aa2f7; border: 1px solid #374151; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; }
-    .target-edit-btn:hover { background: #374151; }
-
-    .progress-strip { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 12px 15px; margin-bottom: 18px; }
-    .progress-labels { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; font-weight: bold; }
-    .progress-track { width: 100%; height: 10px; background: #21262d; border-radius: 99px; overflow: hidden; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, #58a6ff, #3fb950); width: 0%; transition: width 0.4s ease; }
-
-    .chart-grid-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: end; }
-    @media (max-width: 768px) { .chart-grid-layout { grid-template-columns: 1fr; } }
-
-    .bar-chart-area { position: relative; padding: 20px 10px 10px 58px; border-bottom: 1px solid #30363d; min-height: 210px; display: flex; align-items: flex-end; justify-content: space-around; gap: 12px; }
-    .y-axis-lines { position: absolute; left: 0; right: 0; top: 10px; bottom: 28px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
-    .y-line { border-bottom: 1px dashed #262c36; font-size: 11px; color: #8b949e; padding-bottom: 2px; }
-    .bar-col { display: flex; flex-direction: column; align-items: center; z-index: 2; width: 22%; }
-    .bar-val-top { font-size: 13px; font-weight: bold; color: #f0f6fc; margin-bottom: 6px; white-space: nowrap; }
-    .bar-pill { width: 100%; max-width: 54px; background: #7aa2f7; border-radius: 8px 8px 2px 2px; transition: height 0.4s ease; }
-    .bar-x-lbl { font-size: 12px; color: #c9d1d9; margin-top: 8px; text-align: center; }
-
-    .work-target-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .work-target-table th { text-align: left; color: #8b949e; font-size: 12px; padding: 8px 6px; border-bottom: 1px solid #30363d; }
-    .work-target-table td { padding: 12px 6px; border-bottom: 1px solid #21262d; color: #f0f6fc; }
-    .work-target-table td:last-child, .work-target-table th:last-child { text-align: right; font-weight: bold; color: #7aa2f7; }
 
     /* साइट-वाइज मास्टर रिपोर्ट बॉक्स */
     .master-site-box { background: #0d1117; border: 1px solid #2b3548; padding: 18px; border-radius: 12px; margin-bottom: 26px; }
@@ -93,43 +64,6 @@
     <p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p>
   </div>
 
-  <!-- सालाना कारोबार लक्ष्य चार्ट (Screenshot जैसा डिज़ाइन) -->
-  <div class="target-card-box">
-    <div class="target-header">
-      <div>
-        <h3 id="tgtMainTitle">सालाना कारोबार का प्रस्तावित लक्ष्य (₹25 लाख)</h3>
-        <p id="tgtSubTitle">प्रस्तावित तिमाही कारोबार लक्ष्य, रुपये में (औसत ₹2.08 लाख / माह)</p>
-      </div>
-      <button class="target-edit-btn" onclick="editBusinessTargets()" id="btnEditTarget">🎯 लक्ष्य बदलें (Edit Target)</button>
-    </div>
-
-    <div class="progress-strip">
-      <div class="progress-labels">
-        <span id="progLeftLbl">अब तक पूरा हुआ कारोबार (Live Billing): ₹ 0</span>
-        <span id="progRightLbl" style="color:#3fb950;">0% पूरा</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progBarFill"></div>
-      </div>
-    </div>
-
-    <div class="chart-grid-layout">
-      <div class="bar-chart-area" id="quarterlyBarChart"></div>
-
-      <div>
-        <table class="work-target-table">
-          <thead>
-            <tr>
-              <th id="thWorkType">काम का प्रकार</th>
-              <th id="thAnnualTgt">सालाना लक्ष्य</th>
-            </tr>
-          </thead>
-          <tbody id="workTargetBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
   <div class="section-title" id="secOverview">📊 कुल बिज़नेस सारांश (Overall Summary)</div>
   <div class="stats-grid">
     <div class="stat-card" style="border-left-color: #3fb950;">
@@ -154,6 +88,7 @@
     </div>
   </div>
 
+  <!-- साइट-वाइज मास्टर रिपोर्ट -->
   <div class="section-title" id="secSiteReport">🔍 साइट-वाइज मास्टर रिपोर्ट (Site-Wise Full Report)</div>
   <div class="master-site-box">
     <div class="site-select-row">
@@ -163,11 +98,26 @@
       </select>
     </div>
     <div class="site-breakdown">
-      <div class="sb-item"><span id="sbBillLbl">तय बिल / पार्टी बिल (Bill)</span><strong id="sbBillVal" style="color:#58a6ff;">₹ 0</strong></div>
-      <div class="sb-item"><span id="sbPaidLbl">पार्टी से जमा (Received)</span><strong id="sbPaidVal" style="color:#3fb950;">₹ 0</strong></div>
-      <div class="sb-item"><span id="sbMatLbl">मटेरियल खर्च (Material)</span><strong id="sbMatVal" style="color:#f85149;">₹ 0</strong></div>
-      <div class="sb-item"><span id="sbLabLbl">लेबर खर्च (Labour)</span><strong id="sbLabVal" style="color:#f85149;">₹ 0</strong></div>
-      <div class="sb-item"><span id="sbProfitLbl">अनुमानित मुनाफा (Est. Profit)</span><strong id="sbProfitVal" style="color:#d29922;">₹ 0</strong></div>
+      <div class="sb-item">
+        <span id="sbBillLbl">तय बिल / पार्टी बिल (Bill)</span>
+        <strong id="sbBillVal" style="color:#58a6ff;">₹ 0</strong>
+      </div>
+      <div class="sb-item">
+        <span id="sbPaidLbl">पार्टी से जमा (Received)</span>
+        <strong id="sbPaidVal" style="color:#3fb950;">₹ 0</strong>
+      </div>
+      <div class="sb-item">
+        <span id="sbMatLbl">मटेरियल खर्च (Material)</span>
+        <strong id="sbMatVal" style="color:#f85149;">₹ 0</strong>
+      </div>
+      <div class="sb-item">
+        <span id="sbLabLbl">लेबर खर्च (Labour)</span>
+        <strong id="sbLabVal" style="color:#f85149;">₹ 0</strong>
+      </div>
+      <div class="sb-item">
+        <span id="sbProfitLbl">अनुमानित मुनाफा (Est. Profit)</span>
+        <strong id="sbProfitVal" style="color:#d29922;">₹ 0</strong>
+      </div>
     </div>
   </div>
 
@@ -210,30 +160,9 @@
 <script>
   let currentLang = localStorage.getItem('yasinLang') || 'hi';
 
-  const defaultTargets = {
-    quartersLakh: [4, 5, 7, 9], // कुल 25 लाख
-    categories: [
-      { hi: "मकान निर्माण और छोटे प्रोजेक्ट", en: "House Construction & Small Projects", lakh: 12 },
-      { hi: "दुकान और कमर्शियल काम", en: "Shops & Commercial Work", lakh: 6 },
-      { hi: "रिपेयर, प्लास्टर और रिनोवेशन", en: "Repair, Plaster & Renovation", lakh: 4 },
-      { hi: "बाउंड्री वॉल, फ्लोरिंग व अन्य", en: "Boundary Wall, Flooring & Others", lakh: 3 }
-    ]
-  };
-
-  let businessTargets = JSON.parse(localStorage.getItem('yasinBusinessTargets')) || defaultTargets;
-
   const translations = {
     hi: {
       langBtn: "🌐 English",
-      tgtTitle: (tot) => `सालाना कारोबार का प्रस्तावित लक्ष्य (₹${tot} लाख)`,
-      tgtSub: (avg) => `प्रस्तावित तिमाही कारोबार लक्ष्य, रुपये में (औसत ₹${avg} लाख / माह)`,
-      btnEditTgt: "🎯 लक्ष्य बदलें",
-      qLabels: ["पहली तिमाही", "दूसरी तिमाही", "तीसरी तिमाही", "चौथी तिमाही"],
-      thWork: "काम का प्रकार",
-      thTgt: "सालाना लक्ष्य",
-      lakhWord: "लाख",
-      progDone: (amt) => `अब तक पूरा हुआ कारोबार: ₹ ${amt.toLocaleString('en-IN')}`,
-      progPct: (pct) => `${pct}% लक्ष्य पूरा`,
       secOverview: "📊 कुल बिज़नेस सारांश (Overall Summary)",
       lblNetProfit: "कुल असली बचत (Take-Home)",
       subProjects: (n) => `${n} सेव किए गए प्रोजेक्ट्स`,
@@ -276,15 +205,6 @@
     },
     en: {
       langBtn: "🌐 हिंदी",
-      tgtTitle: (tot) => `Proposed Annual Business Target (₹${tot} Lakh)`,
-      tgtSub: (avg) => `Quarterly business targets in Rupees (Avg ₹${avg} Lakh / month)`,
-      btnEditTgt: "🎯 Edit Target",
-      qLabels: ["1st Quarter", "2nd Quarter", "3rd Quarter", "4th Quarter"],
-      thWork: "Type of Work",
-      thTgt: "Annual Target",
-      lakhWord: "Lakh",
-      progDone: (amt) => `Completed Business Billing: ₹ ${amt.toLocaleString('en-IN')}`,
-      progPct: (pct) => `${pct}% Achieved`,
       secOverview: "📊 Overall Business Summary",
       lblNetProfit: "Total Take-Home Profit",
       subProjects: (n) => `${n} saved projects`,
@@ -326,93 +246,6 @@
       restoreError: "❌ Invalid or corrupted backup file!"
     }
   };
-
-  function renderBusinessTargetChart() {
-    const t = translations[currentLang];
-    const qArr = businessTargets.quartersLakh;
-    const totalLakh = qArr.reduce((a, b) => a + Number(b), 0);
-    const avgMonthly = (totalLakh / 12).toFixed(2);
-
-    document.getElementById('tgtMainTitle').innerText = t.tgtTitle(totalLakh);
-    document.getElementById('tgtSubTitle').innerText = t.tgtSub(avgMonthly);
-    document.getElementById('btnEditTarget').innerText = t.btnEditTgt;
-    document.getElementById('thWorkType').innerText = t.thWork;
-    document.getElementById('thAnnualTgt').innerText = t.thTgt;
-
-    // लाइव बिज़नेस प्रगति गणना
-    const parties = JSON.parse(localStorage.getItem('yasinHisabData')) || [];
-    const agreements = JSON.parse(localStorage.getItem('yasinAgreements')) || [];
-    const achievedAmt = parties.length > 0
-      ? parties.reduce((s, p) => s + (Number(p.total) || 0), 0)
-      : agreements.reduce((s, a) => s + (Number(a.totalBill) || 0), 0);
-
-    const targetRupees = totalLakh * 100000;
-    const pct = targetRupees > 0 ? Math.min(100, ((achievedAmt / targetRupees) * 100)).toFixed(1) : 0;
-
-    document.getElementById('progLeftLbl').innerText = t.progDone(achievedAmt);
-    document.getElementById('progRightLbl').innerText = t.progPct(pct);
-    document.getElementById('progBarFill').style.width = `${pct}%`;
-
-    // बार चार्ट रेंडर करें
-    const maxVal = Math.max(...qArr, 12);
-    const step = Math.ceil(maxVal / 4);
-    const topTick = step * 4;
-
-    let barsHTML = `
-      <div class="y-axis-lines">
-        <div class="y-line">₹${topTick} ${t.lakhWord}</div>
-        <div class="y-line">₹${step * 3} ${t.lakhWord}</div>
-        <div class="y-line">₹${step * 2} ${t.lakhWord}</div>
-        <div class="y-line">₹${step} ${t.lakhWord}</div>
-        <div class="y-line">₹0 ${t.lakhWord}</div>
-      </div>
-    `;
-
-    qArr.forEach((val, i) => {
-      const heightPx = Math.max(18, Math.round((Number(val) / topTick) * 155));
-      barsHTML += `
-        <div class="bar-col">
-          <div class="bar-val-top">₹${val} ${t.lakhWord}</div>
-          <div class="bar-pill" style="height:${heightPx}px;"></div>
-          <div class="bar-x-lbl">${t.qLabels[i]}</div>
-        </div>
-      `;
-    });
-    document.getElementById('quarterlyBarChart').innerHTML = barsHTML;
-
-    // काम का प्रकार टेबल रेंडर करें
-    const tbody = document.getElementById('workTargetBody');
-    tbody.innerHTML = "";
-    businessTargets.categories.forEach(cat => {
-      tbody.innerHTML += `
-        <tr>
-          <td>${currentLang === 'hi' ? cat.hi : cat.en}</td>
-          <td>₹${cat.lakh} ${t.lakhWord}</td>
-        </tr>
-      `;
-    });
-  }
-
-  function editBusinessTargets() {
-    const q = businessTargets.quartersLakh;
-    const q1 = prompt("पहली तिमाही (Q1) लक्ष्य (लाख ₹ में):", q[0]);
-    if (q1 === null) return;
-    const q2 = prompt("दूसरी तिमाही (Q2) लक्ष्य (लाख ₹ में):", q[1]);
-    if (q2 === null) return;
-    const q3 = prompt("तीसरी तिमाही (Q3) लक्ष्य (लाख ₹ में):", q[2]);
-    if (q3 === null) return;
-    const q4 = prompt("चौथी तिमाही (Q4) लक्ष्य (लाख ₹ में):", q[3]);
-    if (q4 === null) return;
-
-    businessTargets.quartersLakh = [
-      Math.max(0, parseFloat(q1) || 0),
-      Math.max(0, parseFloat(q2) || 0),
-      Math.max(0, parseFloat(q3) || 0),
-      Math.max(0, parseFloat(q4) || 0)
-    ];
-    localStorage.setItem('yasinBusinessTargets', JSON.stringify(businessTargets));
-    renderBusinessTargetChart();
-  }
 
   function populateMasterSites() {
     const t = translations[currentLang];
@@ -506,7 +339,6 @@
     document.getElementById('valTotalBill').innerText = "₹ " + totalAgValue.toLocaleString('en-IN');
     document.getElementById('subAgreements').innerText = t.subAgreements(agreementsData.length);
 
-    renderBusinessTargetChart();
     populateMasterSites();
     renderSiteMasterReport();
   }
