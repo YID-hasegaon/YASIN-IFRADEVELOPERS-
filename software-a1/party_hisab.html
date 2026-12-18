@@ -37,284 +37,79 @@
         th { background-color: #1a5276; color: white; white-space: nowrap; }
         .badge-paid { color: #28a745; font-weight: bold; }
         .badge-due { color: #dc3545; font-weight: bold; }
-
         #receiptPrintArea { display: none; margin-top: 25px; padding: 30px; border: 2px solid #000; background: #fff; }
-        @media print {
-            body * { visibility: hidden; }
-            #receiptPrintArea, #receiptPrintArea * { visibility: visible; }
-            #receiptPrintArea { display: block !important; position: absolute; left: 0; top: 0; width: 100%; border: 2px solid #000; padding: 20px; box-sizing: border-box; }
-        }
+        @media print { body * { visibility: hidden; } #receiptPrintArea, #receiptPrintArea * { visibility: visible; } #receiptPrintArea { display: block !important; position: absolute; left: 0; top: 0; width: 100%; border: 2px solid #000; padding: 20px; box-sizing: border-box; } }
     </style>
 </head>
 <body>
 <div class="container">
     <div class="top-nav"><a href="index.html" class="home-btn">🏠 Home / Dashboard</a></div>
-    <div class="header-brand">
-        <h1>Yasin Infra Developers</h1>
-        <p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p>
-    </div>
+    <div class="header-brand"><h1>Yasin Infra Developers</h1><p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p></div>
     <h3 style="color:#1a5276; margin-top:0;">🏢 पार्टी हिसाब-किताब (Party Ledger)</h3>
     <div class="form-grid">
         <div class="form-group"><label>पार्टी / साइट का नाम *:</label><input type="text" id="hName" placeholder="उदा. सुरेश देशमुख"></div>
         <div class="form-group"><label>मोबाइल नंबर (WhatsApp):</label><input type="tel" id="hMobile" placeholder="उदा. 98XXXXXXXX"></div>
-        <div class="form-group">
-            <label>काम का प्रकार:</label>
-            <select id="hType"><option value="With Material">With Material</option><option value="Only Labour">Only Labour</option></select>
-        </div>
+        <div class="form-group"><label>काम का प्रकार:</label><select id="hType"><option value="With Material">With Material</option><option value="Only Labour">Only Labour</option></select></div>
         <div class="form-group"><label>कुल तय रकम (Total Bill ₹) *:</label><input type="number" id="hTotal" min="0" step="any" placeholder="उदा. 1500000" oninput="previewPartyCalc()"></div>
         <div class="form-group"><label>जमा हुई रकम (Paid Amount ₹):</label><input type="number" id="hPaid" min="0" step="any" placeholder="उदा. 500000" oninput="previewPartyCalc()"></div>
     </div>
-
     <div class="live-preview" id="livePartyPreview">नया बाकी हिसाब: ₹ 0</div>
-
-    <div class="btn-group">
-        <button class="btn btn-green" onclick="saveHisab()">रिकॉर्ड सेव करें (Save)</button>
-        <button class="btn btn-blue-main" onclick="downloadPartyCSV()">📥 Excel (CSV) डाउनलोड करें</button>
-    </div>
-
-    <div class="summary-bar">
-        <div class="sum-card"><span>कुल पार्टी बिल (Total Billing)</span><strong id="pSumTotal">₹ 0</strong></div>
-        <div class="sum-card" style="border-left-color: #28a745;"><span>कुल जमा हुआ (Total Received)</span><strong id="pSumPaid" style="color: #28a745;">₹ 0</strong></div>
-        <div class="sum-card" style="border-left-color: #dc3545;"><span>मार्केट में बाकी (Balance Due)</span><strong id="pSumDue" style="color: #dc3545;">₹ 0</strong></div>
-    </div>
-
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr><th>पार्टी का नाम</th><th>काम</th><th>कुल बिल (₹)</th><th>जमा (Paid ₹)</th><th>बाकी (Due ₹)</th><th>एक्शन</th></tr>
-            </thead>
-            <tbody id="hisabTableBody"></tbody>
-        </table>
-    </div>
-
+    <div class="btn-group"><button class="btn btn-green" onclick="saveHisab()">रिकॉर्ड सेव करें (Save)</button><button class="btn btn-blue-main" onclick="downloadPartyCSV()">📥 Excel (CSV) डाउनलोड करें</button></div>
+    <div class="summary-bar"><div class="sum-card"><span>कुल पार्टी बिल (Total Billing)</span><strong id="pSumTotal">₹ 0</strong></div><div class="sum-card" style="border-left-color: #28a745;"><span>कुल जमा हुआ (Total Received)</span><strong id="pSumPaid" style="color: #28a745;">₹ 0</strong></div><div class="sum-card" style="border-left-color: #dc3545;"><span>मार्केट में बाकी (Balance Due)</span><strong id="pSumDue" style="color: #dc3545;">₹ 0</strong></div></div>
+    <div class="table-wrap"><table><thead><tr><th>पार्टी का नाम</th><th>काम</th><th>कुल बिल (₹)</th><th>जमा (Paid ₹)</th><th>बाकी (Due ₹)</th><th>एक्शन</th></tr></thead><tbody id="hisabTableBody"></tbody></table></div>
     <div id="receiptPrintArea"></div>
 </div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script src="firebase.js"></script>
+
 <script>
 let hisabData = JSON.parse(localStorage.getItem('yasinHisabData')) || [];
-
-function cleanNum(val) {
-    if (typeof val === 'number') return isNaN(val) ? 0 : val;
-    if (!val) return 0;
-    const cleaned = String(val).replace(/,/g, '').replace(/[^\d.-]/g, '');
-    const num = parseFloat(cleaned);
-    return isNaN(num) ? 0 : num;
-}
-
-function escapeHTML(str) {
-    const div = document.createElement('div');
-    div.textContent = String(str);
-    return div.innerHTML;
-}
-
-function previewPartyCalc() {
-    const total = Math.max(0, cleanNum(document.getElementById('hTotal').value));
-    const paid = Math.max(0, cleanNum(document.getElementById('hPaid').value));
-    const due = total - paid;
-    const el = document.getElementById('livePartyPreview');
-    if (due >= 0) {
-        el.innerText = `नया बाकी हिसाब (Balance Due): ₹ ${due.toLocaleString('en-IN')}`;
-        el.style.color = "#1a5276";
-    } else {
-        el.innerText = `⚠️ चेतावनी: जमा रकम कुल बिल से ₹ ${Math.abs(due).toLocaleString('en-IN')} ज़्यादा है!`;
-        el.style.color = "#dc3545";
-    }
-}
-
+function cleanNum(val) { if (typeof val === 'number') return isNaN(val) ? 0 : val; if (!val) return 0; const cleaned = String(val).replace(/,/g, '').replace(/[^\d.-]/g, ''); const num = parseFloat(cleaned); return isNaN(num) ? 0 : num; }
+function escapeHTML(str) { const div = document.createElement('div'); div.textContent = String(str); return div.innerHTML; }
+function previewPartyCalc() { const total = Math.max(0, cleanNum(document.getElementById('hTotal').value)); const paid = Math.max(0, cleanNum(document.getElementById('hPaid').value)); const due = total - paid; const el = document.getElementById('livePartyPreview'); if (due >= 0) { el.innerText = `नया बाकी हिसाब (Balance Due): ₹ ${due.toLocaleString('en-IN')}`; el.style.color = "#1a5276"; } else { el.innerText = `⚠️ चेतावनी: जमा रकम कुल बिल से ₹ ${Math.abs(due).toLocaleString('en-IN')} ज़्यादा है!`; el.style.color = "#dc3545"; } }
 function renderHisab() {
-    const tbody = document.getElementById('hisabTableBody');
-    tbody.innerHTML = "";
-    let sumTotal = 0, sumPaid = 0, sumDue = 0;
-
-    if (hisabData.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#777;">अभी तक कोई पार्टी रिकॉर्ड सेव नहीं है।</td></tr>`;
-    }
-
-    hisabData.forEach((item, index) => {
-        const total = cleanNum(item.total);
-        const paid = cleanNum(item.paid);
-        const due = total - paid;
-
-        sumTotal += total;
-        sumPaid += paid;
-        sumDue += due;
-
-        const dueLabel = due > 0
-            ? `₹ ${due.toLocaleString('en-IN')}`
-            : (due === 0 ? `₹ 0 (Clear)` : `₹ ${Math.abs(due).toLocaleString('en-IN')} (Extra Paid)`);
-
-        tbody.innerHTML += `
-            <tr>
-                <td><strong>${escapeHTML(item.name)}</strong><br><small style="color:#555;">${item.mobile ? '📞 ' + escapeHTML(item.mobile) : ''}</small></td>
-                <td>${escapeHTML(item.type)}</td>
-                <td>₹ ${total.toLocaleString('en-IN')}</td>
-                <td class="badge-paid">₹ ${paid.toLocaleString('en-IN')}</td>
-                <td class="${due > 0 ? 'badge-due' : 'badge-paid'}">${dueLabel}</td>
-                <td>
-                    <button class="btn-sm btn-blue" onclick="addPayment(${index})">+ जमा</button>
-                    <button class="btn-sm btn-purple" onclick="editHisab(${index})">Edit</button>
-                    <button class="btn-sm btn-print" onclick="printPartyReceipt(${index})">🖨️ रसीद</button>
-                    <button class="btn-sm btn-wa" onclick="sendPartyWA(${index})">WhatsApp</button>
-                    <button class="btn-sm btn-red" onclick="deleteHisab(${index})">हटाएं</button>
-                </td>
-            </tr>
-        `;
-    });
-
-    document.getElementById('pSumTotal').innerText = "₹ " + sumTotal.toLocaleString('en-IN');
-    document.getElementById('pSumPaid').innerText = "₹ " + sumPaid.toLocaleString('en-IN');
-    document.getElementById('pSumDue').innerText = "₹ " + sumDue.toLocaleString('en-IN');
+    const tbody = document.getElementById('hisabTableBody'); tbody.innerHTML = ""; let sumTotal = 0, sumPaid = 0, sumDue = 0;
+    if (hisabData.length === 0) { tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#777;">अभी तक कोई पार्टी रिकॉर्ड सेव नहीं है।</td></tr>`; }
+    hisabData.forEach((item, index) => { const total = cleanNum(item.total); const paid = cleanNum(item.paid); const due = total - paid; sumTotal += total; sumPaid += paid; sumDue += due; const dueLabel = due > 0 ? `₹ ${due.toLocaleString('en-IN')}` : (due === 0 ? `₹ 0 (Clear)` : `₹ ${Math.abs(due).toLocaleString('en-IN')} (Extra Paid)`); tbody.innerHTML += `<tr><td><strong>${escapeHTML(item.name)}</strong><br><small style="color:#555;">${item.mobile ? '📞 ' + escapeHTML(item.mobile) : ''}</small></td><td>${escapeHTML(item.type)}</td><td>₹ ${total.toLocaleString('en-IN')}</td><td class="badge-paid">₹ ${paid.toLocaleString('en-IN')}</td><td class="${due > 0 ? 'badge-due' : 'badge-paid'}">${dueLabel}</td><td><button class="btn-sm btn-blue" onclick="addPayment(${index})">+ जमा</button><button class="btn-sm btn-purple" onclick="editHisab(${index})">Edit</button><button class="btn-sm btn-print" onclick="printPartyReceipt(${index})">🖨️ रसीद</button><button class="btn-sm btn-wa" onclick="sendPartyWA(${index})">WhatsApp</button><button class="btn-sm btn-red" onclick="deleteHisab(${index})">हटाएं</button></td></tr>`; });
+    document.getElementById('pSumTotal').innerText = "₹ " + sumTotal.toLocaleString('en-IN'); document.getElementById('pSumPaid').innerText = "₹ " + sumPaid.toLocaleString('en-IN'); document.getElementById('pSumDue').innerText = "₹ " + sumDue.toLocaleString('en-IN');
 }
-
 function saveHisab() {
-    const name = document.getElementById('hName').value.trim();
-    const mobile = document.getElementById('hMobile').value.trim();
-    const type = document.getElementById('hType').value;
-    const total = Math.max(0, cleanNum(document.getElementById('hTotal').value));
-    const paid = Math.max(0, cleanNum(document.getElementById('hPaid').value));
-
-    if (!name || total <= 0) {
-        alert("कृपया पार्टी का नाम और सही कुल बिल रकम लिखें!");
-        return;
-    }
-
-    if (paid > total) {
-        if (!confirm(`जमा रकम (₹${paid.toLocaleString('en-IN')}) कुल बिल (₹${total.toLocaleString('en-IN')}) से ज़्यादा है। क्या आप इसे सेव करना चाहते हैं?`)) {
-            return;
-        }
-    }
-
+    const name = document.getElementById('hName').value.trim(); const mobile = document.getElementById('hMobile').value.trim(); const type = document.getElementById('hType').value; const total = Math.max(0, cleanNum(document.getElementById('hTotal').value)); const paid = Math.max(0, cleanNum(document.getElementById('hPaid').value));
+    if (!name || total <= 0) { alert("कृपया पार्टी का नाम और सही कुल बिल रकम लिखें!"); return; }
+    if (paid > total) { if (!confirm(`जमा रकम (₹${paid.toLocaleString('en-IN')}) कुल बिल (₹${total.toLocaleString('en-IN')}) से ज़्यादा है। क्या आप इसे सेव करना चाहते हैं?`)) { return; } }
     const existingIdx = hisabData.findIndex(h => h.name.trim().toLowerCase() === name.toLowerCase());
-    if (existingIdx >= 0) {
-        if (confirm(`"${name}" का खाता पहले से मौजूद है। क्या आप यह रकम उसी पुराने खाते में जोड़ना चाहते हैं?`)) {
-            hisabData[existingIdx].total += total;
-            hisabData[existingIdx].paid += paid;
-            if (mobile) hisabData[existingIdx].mobile = mobile;
-        } else {
-            hisabData.unshift({ name, mobile, type, total, paid });
-        }
-    } else {
-        hisabData.unshift({ name, mobile, type, total, paid });
-    }
-
-    localStorage.setItem('yasinHisabData', JSON.stringify(hisabData));
-    renderHisab();
-
-    document.getElementById('hName').value = "";
-    document.getElementById('hMobile').value = "";
-    document.getElementById('hTotal').value = "";
-    document.getElementById('hPaid').value = "";
-    previewPartyCalc();
+    if (existingIdx >= 0) { if (confirm(`"${name}" का खाता पहले से मौजूद है। क्या आप यह रकम उसी पुराने खाते में जोड़ना चाहते हैं?`)) { hisabData[existingIdx].total += total; hisabData[existingIdx].paid += paid; if (mobile) hisabData[existingIdx].mobile = mobile; } else { hisabData.unshift({ name, mobile, type, total, paid }); } } else { hisabData.unshift({ name, mobile, type, total, paid }); }
+    localStorage.setItem('yasinHisabData', JSON.stringify(hisabData)); renderHisab();
+    document.getElementById('hName').value = ""; document.getElementById('hMobile').value = ""; document.getElementById('hTotal').value = ""; document.getElementById('hPaid').value = ""; previewPartyCalc();
 }
-
-function addPayment(index) {
-    const extra = prompt("पार्टी ने अभी कितने रुपये (₹) जमा किए हैं?");
-    if (extra !== null && extra.trim() !== "") {
-        const addAmt = cleanNum(extra);
-        if (addAmt <= 0) {
-            alert("कृपया सही रकम लिखें!");
-            return;
-        }
-        hisabData[index].paid = cleanNum(hisabData[index].paid) + addAmt;
-        localStorage.setItem('yasinHisabData', JSON.stringify(hisabData));
-        renderHisab();
-    }
-}
-
+function addPayment(index) { const extra = prompt("पार्टी ने अभी कितने रुपये (₹) जमा किए हैं?"); if (extra !== null && extra.trim() !== "") { const addAmt = cleanNum(extra); if (addAmt <= 0) { alert("कृपया सही रकम लिखें!"); return; } hisabData[index].paid = cleanNum(hisabData[index].paid) + addAmt; localStorage.setItem('yasinHisabData', JSON.stringify(hisabData)); renderHisab(); } }
 function editHisab(index) {
-    const item = hisabData[index];
-    const newName = prompt("पार्टी का नाम सुधारें:", item.name);
-    if (newName === null) return;
-    const newMobile = prompt("मोबाइल नंबर सुधारें:", item.mobile || "");
-    if (newMobile === null) return;
-    const newTotal = prompt("कुल बिल (Total Bill ₹) सुधारें:", cleanNum(item.total));
-    if (newTotal === null) return;
-    const newPaid = prompt("जमा हुई कुल रकम (Paid Amount ₹) सुधारें:", cleanNum(item.paid));
-    if (newPaid === null) return;
-
-    hisabData[index].name = newName.trim() || item.name;
-    hisabData[index].mobile = newMobile.trim();
-    hisabData[index].total = Math.max(0, cleanNum(newTotal));
-    hisabData[index].paid = Math.max(0, cleanNum(newPaid));
-    localStorage.setItem('yasinHisabData', JSON.stringify(hisabData));
-    renderHisab();
+    const item = hisabData[index]; const newName = prompt("पार्टी का नाम सुधारें:", item.name); if (newName === null) return; const newMobile = prompt("मोबाइल नंबर सुधारें:", item.mobile || ""); if (newMobile === null) return; const newTotal = prompt("कुल बिल (Total Bill ₹) सुधारें:", cleanNum(item.total)); if (newTotal === null) return; const newPaid = prompt("जमा हुई कुल रकम (Paid Amount ₹) सुधारें:", cleanNum(item.paid)); if (newPaid === null) return;
+    hisabData[index].name = newName.trim() || item.name; hisabData[index].mobile = newMobile.trim(); hisabData[index].total = Math.max(0, cleanNum(newTotal)); hisabData[index].paid = Math.max(0, cleanNum(newPaid)); localStorage.setItem('yasinHisabData', JSON.stringify(hisabData)); renderHisab();
 }
-
 function printPartyReceipt(index) {
-    const item = hisabData[index];
-    const total = cleanNum(item.total);
-    const paid = cleanNum(item.paid);
-    const due = total - paid;
-    const today = new Date().toLocaleDateString('en-IN');
-
-    const area = document.getElementById('receiptPrintArea');
-    area.innerHTML = `
-        <div style="text-align:center; border-bottom:2px solid #000; padding-bottom:10px; margin-bottom:20px;">
-            <h2 style="margin:0; font-size:24px; text-transform:uppercase;">Yasin Infra Developers</h2>
-            <p style="margin:4px 0 0; font-size:13px;">Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p>
-        </div>
-        <h3 style="text-align:center; text-decoration:underline; margin-bottom:20px;">पेमेंट रसीद / खाता विवरण (PAYMENT RECEIPT)</h3>
-        <p><strong>दिनांक (Date):</strong> ${today}<br>
-        <strong>पार्टी / साइट का नाम:</strong> ${escapeHTML(item.name)} ${item.mobile ? '(' + escapeHTML(item.mobile) + ')' : ''}<br>
-        <strong>कार्य का प्रकार:</strong> ${escapeHTML(item.type)}</p>
-        <table style="width:100%; border-collapse:collapse; margin-top:15px;">
-            <tr><th style="border:1px solid #000; padding:10px; background:#f0f0f0;">विवरण (Particulars)</th><th style="border:1px solid #000; padding:10px; background:#f0f0f0; text-align:right;">राशि (Amount ₹)</th></tr>
-            <tr><td style="border:1px solid #000; padding:10px;">कुल तय बिल (Total Contract Bill)</td><td style="border:1px solid #000; padding:10px; text-align:right;">₹ ${total.toLocaleString('en-IN')}/-</td></tr>
-            <tr><td style="border:1px solid #000; padding:10px;">कुल जमा प्राप्त (Total Amount Received)</td><td style="border:1px solid #000; padding:10px; text-align:right; font-weight:bold;">₹ ${paid.toLocaleString('en-IN')}/-</td></tr>
-            <tr><td style="border:1px solid #000; padding:10px;"><strong>शेष बकाया राशि (Balance Due)</strong></td><td style="border:1px solid #000; padding:10px; text-align:right; font-weight:bold;">₹ ${due.toLocaleString('en-IN')}/-</td></tr>
-        </table>
-        <div style="display:flex; justify-content:space-between; margin-top:60px; font-weight:bold;">
-            <div>पार्टी हस्ताक्षर (Client Sign)</div>
-            <div>Yasin Infra Developers (Authorized Sign)</div>
-        </div>
-    `;
+    const item = hisabData[index]; const total = cleanNum(item.total); const paid = cleanNum(item.paid); const due = total - paid; const today = new Date().toLocaleDateString('en-IN'); const area = document.getElementById('receiptPrintArea');
+    area.innerHTML = `<div style="text-align:center; border-bottom:2px solid #000; padding-bottom:10px; margin-bottom:20px;"><h2 style="margin:0; font-size:24px; text-transform:uppercase;">Yasin Infra Developers</h2><p style="margin:4px 0 0; font-size:13px;">Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p></div><h3 style="text-align:center; text-decoration:underline; margin-bottom:20px;">पेमेंट रसीद / खाता विवरण (PAYMENT RECEIPT)</h3><p><strong>दिनांक (Date):</strong> ${today}<br><strong>पार्टी / साइट का नाम:</strong> ${escapeHTML(item.name)} ${item.mobile ? '(' + escapeHTML(item.mobile) + ')' : ''}<br><strong>कार्य का प्रकार:</strong> ${escapeHTML(item.type)}</p><table style="width:100%; border-collapse:collapse; margin-top:15px;"><tr><th style="border:1px solid #000; padding:10px; background:#f0f0f0;">विवरण (Particulars)</th><th style="border:1px solid #000; padding:10px; background:#f0f0f0; text-align:right;">राशि (Amount ₹)</th></tr><tr><td style="border:1px solid #000; padding:10px;">कुल तय बिल (Total Contract Bill)</td><td style="border:1px solid #000; padding:10px; text-align:right;">₹ ${total.toLocaleString('en-IN')}/-</td></tr><tr><td style="border:1px solid #000; padding:10px;">कुल जमा प्राप्त (Total Amount Received)</td><td style="border:1px solid #000; padding:10px; text-align:right; font-weight:bold;">₹ ${paid.toLocaleString('en-IN')}/-</td></tr><tr><td style="border:1px solid #000; padding:10px;"><strong>शेष बकाया राशि (Balance Due)</strong></td><td style="border:1px solid #000; padding:10px; text-align:right; font-weight:bold;">₹ ${due.toLocaleString('en-IN')}/-</td></tr></table><div style="display:flex; justify-content:space-between; margin-top:60px; font-weight:bold;"><div>पार्टी हस्ताक्षर (Client Sign)</div><div>Yasin Infra Developers (Authorized Sign)</div></div>`;
     window.print();
 }
-
 function sendPartyWA(index) {
-    const item = hisabData[index];
-    const total = cleanNum(item.total);
-    const paid = cleanNum(item.paid);
-    const due = total - paid;
-    const mobile = (item.mobile || "").replace(/\D/g, '');
+    const item = hisabData[index]; const total = cleanNum(item.total); const paid = cleanNum(item.paid); const due = total - paid; const mobile = (item.mobile || "").replace(/\D/g, '');
     const msg = `*Yasin Infra Developers*\n(Bhusni Road, Hasegaon, Latur)\n\nनमस्ते *${item.name}* जी,\nआपके कंस्ट्रक्शन काम (${item.type}) का हिसाब विवरण:\n\n• *कुल बिल (Total):* ₹${total.toLocaleString('en-IN')}\n• *कुल जमा (Paid):* ₹${paid.toLocaleString('en-IN')}\n• *बाकी राशि (Balance Due):* ₹${due.toLocaleString('en-IN')}\n\nधन्यवाद!`;
     const phoneParam = mobile.length === 10 ? "91" + mobile : mobile;
-    const url = phoneParam 
-        ? "https://wa.me" + phoneParam + "?text=" + encodeURIComponent(msg) 
-        : "https://wa.me" + encodeURIComponent(msg);
+    const url = phoneParam ? `https://wa.me/${phoneParam}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
     window.open(url, '_blank');
 }
-
 function downloadPartyCSV() {
-    if (hisabData.length === 0) {
-        alert("डाउनलोड करने के लिए कोई रिकॉर्ड मौजूद नहीं है!");
-        return;
-    }
+    if (hisabData.length === 0) { alert("डाउनलोड करने के लिए कोई रिकॉर्ड मौजूद नहीं है!"); return; }
     let csv = "\uFEFFParty Name,Mobile,Work Type,Total Bill (Rs),Paid (Rs),Balance Due (Rs)\n";
-    hisabData.forEach(item => {
-        const total = cleanNum(item.total);
-        const paid = cleanNum(item.paid);
-        const due = total - paid;
-        csv += `"${String(item.name).replace(/"/g, '""')}","${item.mobile || ''}","${String(item.type).replace(/"/g, '""')}",${total},${paid},${due}\n`;
-    });
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `Yasin_Infra_Party_Ledger_${new Date().toISOString().slice(0, 10)}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    hisabData.forEach(item => { const total = cleanNum(item.total); const paid = cleanNum(item.paid); const due = total - paid; csv += `"${String(item.name).replace(/"/g, '""')}","${item.mobile || ''}","${String(item.type).replace(/"/g, '""')}",${total},${paid},${due}\n`; });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `Yasin_Infra_Party_Ledger_${new Date().toISOString().slice(0, 10)}.csv`; document.body.appendChild(a); a.click(); document.body.removeChild(a);
 }
-
-function deleteHisab(index) {
-    if (confirm("क्या आप वाकई इस पार्टी का रिकॉर्ड हटाना चाहते हैं?")) {
-        hisabData.splice(index, 1);
-        localStorage.setItem('yasinHisabData', JSON.stringify(hisabData));
-        renderHisab();
-    }
-}
-renderHisab();
+function deleteHisab(index) { if (confirm("क्या आप वाकई इस पार्टी का रिकॉर्ड हटाना चाहते हैं?")) { hisabData.splice(index, 1); localStorage.setItem('yasinHisabData', JSON.stringify(hisabData)); renderHisab(); } }
+pullFromCloud(()=>{ hisabData = JSON.parse(localStorage.getItem('yasinHisabData')) || []; renderHisab(); });
+setInterval(pushToCloud, 10000);
 </script>
 </body>
 </html>
-
