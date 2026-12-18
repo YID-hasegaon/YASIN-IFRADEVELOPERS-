@@ -44,273 +44,78 @@
 <body>
 <div class="container">
     <div class="top-nav"><a href="index.html" class="home-btn">🏠 Home / Dashboard</a></div>
-    <div class="header-brand">
-        <h1>Yasin Infra Developers</h1>
-        <p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p>
-    </div>
-
+    <div class="header-brand"><h1>Yasin Infra Developers</h1><p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p></div>
     <h3 style="margin-top:0; color:#1a5276;">🧱 मटेरियल खर्च और सप्लायर हिसाब (Material Expense)</h3>
     <div class="form-grid">
-        <div class="form-group">
-            <label>साइट / पार्टी का नाम:</label>
-            <input type="text" id="mSite" placeholder="उदा. हसेगाव साइट">
-        </div>
-        <div class="form-group">
-            <label>मटेरियल (Material Item):</label>
-            <select id="mItem">
-                <option value="सीमेंट (Cement)">सीमेंट (Cement)</option>
-                <option value="सरिया (Steel)">सरिया (Steel)</option>
-                <option value="रेत (Sand / Crush Sand)">रेत (Sand / Crush Sand)</option>
-                <option value="गिट्टी (Aggregate)">गिट्टी (Aggregate)</option>
-                <option value="ईंट / ब्लॉक (Bricks)">ईंट / ब्लॉक (Bricks)</option>
-                <option value="टाइल्स / प्लंबिंग / इलेक्ट्रिक">टाइल्स / प्लंबिंग / इलेक्ट्रिक</option>
-                <option value="अन्य (Other)">अन्य (Other)</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label>मात्रा / विवरण (Quantity):</label>
-            <input type="text" id="mQty" placeholder="उदा. 50 बैग / 2 ब्रास / 1 टन">
-        </div>
-        <div class="form-group">
-            <label>दुकान / सप्लायर का नाम:</label>
-            <input type="text" id="mSupplier" placeholder="उदा. बालाजी ट्रेडर्स">
-        </div>
-        <div class="form-group">
-            <label>मोबाइल नंबर (WhatsApp):</label>
-            <input type="tel" id="mMobile" placeholder="उदा. 98XXXXXXXX">
-        </div>
-        <div class="form-group">
-            <label>कुल बिल रकम (Total ₹):</label>
-            <input type="number" id="mTotal" min="0" placeholder="उदा. 20000">
-        </div>
-        <div class="form-group">
-            <label>जमा किया (Paid ₹):</label>
-            <input type="number" id="mPaid" min="0" placeholder="उदा. 15000">
-        </div>
+        <div class="form-group"><label>साइट / पार्टी का नाम:</label><input type="text" id="mSite" placeholder="उदा. हसेगाव साइट"></div>
+        <div class="form-group"><label>मटेरियल (Material Item):</label><select id="mItem"><option value="सीमेंट (Cement)">सीमेंट (Cement)</option><option value="सरिया (Steel)">सरिया (Steel)</option><option value="रेत (Sand / Crush Sand)">रेत (Sand / Crush Sand)</option><option value="गिट्टी (Aggregate)">गिट्टी (Aggregate)</option><option value="ईंट / ब्लॉक (Bricks)">ईंट / ब्लॉक (Bricks)</option><option value="टाइल्स / प्लंबिंग / इलेक्ट्रिक">टाइल्स / प्लंबिंग / इलेक्ट्रिक</option><option value="अन्य (Other)">अन्य (Other)</option></select></div>
+        <div class="form-group"><label>मात्रा / विवरण (Quantity):</label><input type="text" id="mQty" placeholder="उदा. 50 बैग / 2 ब्रास / 1 टन"></div>
+        <div class="form-group"><label>दुकान / सप्लायर का नाम:</label><input type="text" id="mSupplier" placeholder="उदा. बालाजी ट्रेडर्स"></div>
+        <div class="form-group"><label>मोबाइल नंबर (WhatsApp):</label><input type="tel" id="mMobile" placeholder="उदा. 98XXXXXXXX"></div>
+        <div class="form-group"><label>कुल बिल रकम (Total ₹):</label><input type="number" id="mTotal" min="0" placeholder="उदा. 20000"></div>
+        <div class="form-group"><label>जमा किया (Paid ₹):</label><input type="number" id="mPaid" min="0" placeholder="उदा. 15000"></div>
     </div>
-
-    <div class="btn-group">
-        <button id="mSubmitBtn" class="btn btn-green" onclick="addMaterial()">+ मटेरियल खर्च जोड़ें</button>
-        <button id="mCancelBtn" class="btn btn-dark" style="display:none;" onclick="cancelMaterialEdit()">Cancel Edit</button>
-        <button class="btn btn-blue-main" onclick="downloadMaterialCSV()">📥 Excel (CSV) डाउनलोड करें</button>
-    </div>
-
-    <div class="filter-bar">
-        <label for="matSiteFilter">🔍 साइट के अनुसार छांटें (Site Filter):</label>
-        <select id="matSiteFilter" onchange="renderMaterial()">
-            <option value="ALL">सभी साइट्स (All Sites)</option>
-        </select>
-    </div>
-
-    <div class="summary-bar">
-        <div class="sum-card"><span>कुल मटेरियल खर्च (Total Bill)</span><strong id="mSumTotal">₹ 0</strong></div>
-        <div class="sum-card" style="border-left-color: #28a745;"><span>कुल पेमेंट दिया (Total Paid)</span><strong id="mSumPaid" style="color: #28a745;">₹ 0</strong></div>
-        <div class="sum-card" style="border-left-color: #dc3545;"><span>सप्लायर का बाकी (Supplier Due)</span><strong id="mSumDue" style="color: #dc3545;">₹ 0</strong></div>
-    </div>
-
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>साइट व तारीख</th>
-                    <th>मटेरियल व मात्रा</th>
-                    <th>सप्लायर</th>
-                    <th>कुल बिल (₹)</th>
-                    <th>जमा (Paid ₹)</th>
-                    <th>बाकी (Due ₹)</th>
-                    <th>एक्शन</th>
-                </tr>
-            </thead>
-            <tbody id="materialTableBody"></tbody>
-        </table>
-    </div>
+    <div class="btn-group"><button id="mSubmitBtn" class="btn btn-green" onclick="addMaterial()">+ मटेरियल खर्च जोड़ें</button><button id="mCancelBtn" class="btn btn-dark" style="display:none;" onclick="cancelMaterialEdit()">Cancel Edit</button><button class="btn btn-blue-main" onclick="downloadMaterialCSV()">📥 Excel (CSV) डाउनलोड करें</button></div>
+    <div class="filter-bar"><label for="matSiteFilter">🔍 साइट के अनुसार छांटें (Site Filter):</label><select id="matSiteFilter" onchange="renderMaterial()"><option value="ALL">सभी साइट्स (All Sites)</option></select></div>
+    <div class="summary-bar"><div class="sum-card"><span>कुल मटेरियल खर्च (Total Bill)</span><strong id="mSumTotal">₹ 0</strong></div><div class="sum-card" style="border-left-color: #28a745;"><span>कुल पेमेंट दिया (Total Paid)</span><strong id="mSumPaid" style="color: #28a745;">₹ 0</strong></div><div class="sum-card" style="border-left-color: #dc3545;"><span>सप्लायर का बाकी (Supplier Due)</span><strong id="mSumDue" style="color: #dc3545;">₹ 0</strong></div></div>
+    <div class="table-wrap"><table><thead><tr><th>साइट व तारीख</th><th>मटेरियल व मात्रा</th><th>सप्लायर</th><th>कुल बिल (₹)</th><th>जमा (Paid ₹)</th><th>बाकी (Due ₹)</th><th>एक्शन</th></tr></thead><tbody id="materialTableBody"></tbody></table></div>
 </div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script src="firebase.js"></script>
 
 <script>
 let materialData = JSON.parse(localStorage.getItem('yasinMaterialData')) || [];
 let editMatIndex = -1;
-
-function escapeHTML(str) {
-    const div = document.createElement('div');
-    div.textContent = String(str);
-    return div.innerHTML;
-}
-
+function escapeHTML(str) { const div = document.createElement('div'); div.textContent = String(str); return div.innerHTML; }
 function updateSiteFilter() {
-    const filterEl = document.getElementById('matSiteFilter');
-    const currentFilter = filterEl.value;
-    const matSites = new Set();
+    const filterEl = document.getElementById('matSiteFilter'); const currentFilter = filterEl.value; const matSites = new Set();
     materialData.forEach(m => { if (m.site && m.site.trim()) matSites.add(m.site.trim()); });
-
     filterEl.innerHTML = `<option value="ALL">सभी साइट्स (All Sites)</option>`;
-    matSites.forEach(s => {
-        const opt = document.createElement('option');
-        opt.value = s;
-        opt.textContent = s;
-        filterEl.appendChild(opt);
-    });
+    matSites.forEach(s => { const opt = document.createElement('option'); opt.value = s; opt.textContent = s; filterEl.appendChild(opt); });
     filterEl.value = matSites.has(currentFilter) ? currentFilter : "ALL";
 }
-
 function renderMaterial() {
-    updateSiteFilter();
-    const selectedSite = document.getElementById('matSiteFilter').value;
-    const tbody = document.getElementById('materialTableBody');
-    tbody.innerHTML = "";
-    let sumTotal = 0, sumPaid = 0, sumDue = 0, count = 0;
-
+    updateSiteFilter(); const selectedSite = document.getElementById('matSiteFilter').value; const tbody = document.getElementById('materialTableBody'); tbody.innerHTML = ""; let sumTotal = 0, sumPaid = 0, sumDue = 0, count = 0;
     materialData.forEach((m, index) => {
-        const mSite = (m.site || "").trim();
-        if (selectedSite !== "ALL" && mSite !== selectedSite) return;
-        count++;
-        const total = Number(m.total) || 0;
-        const paid = Number(m.paid) || 0;
-        const due = total - paid;
-        sumTotal += total;
-        sumPaid += paid;
-        sumDue += due;
-
-        tbody.innerHTML += `
-            <tr>
-                <td><strong>${escapeHTML(mSite)}</strong><br><small style="color:#666;">${escapeHTML(m.date || '')}</small></td>
-                <td><strong>${escapeHTML(m.item)}</strong><br><small>${escapeHTML(m.qty || '-')}</small></td>
-                <td>${escapeHTML(m.supplier || '-')}<br><small style="color:#555;">${m.mobile ? '📞 ' + escapeHTML(m.mobile) : ''}</small></td>
-                <td>₹ ${total.toLocaleString('en-IN')}</td>
-                <td class="badge-paid">₹ ${paid.toLocaleString('en-IN')}</td>
-                <td class="${due > 0 ? 'badge-due' : 'badge-paid'}">₹ ${due.toLocaleString('en-IN')}</td>
-                <td>
-                    <button class="btn-sm btn-blue" onclick="paySupplier(${index})">+ जमा</button>
-                    <button class="btn-sm btn-purple" onclick="editMaterial(${index})">Edit</button>
-                    <button class="btn-sm btn-wa" onclick="sendMaterialWA(${index})">WhatsApp</button>
-                    <button class="btn-sm btn-red" onclick="deleteMaterial(${index})">हटाएं</button>
-                </td>
-            </tr>
-        `;
+        const mSite = (m.site || "").trim(); if (selectedSite !== "ALL" && mSite !== selectedSite) return; count++; const total = Number(m.total) || 0; const paid = Number(m.paid) || 0; const due = total - paid; sumTotal += total; sumPaid += paid; sumDue += due;
+        tbody.innerHTML += `<tr><td><strong>${escapeHTML(mSite)}</strong><br><small style="color:#666;">${escapeHTML(m.date || '')}</small></td><td><strong>${escapeHTML(m.item)}</strong><br><small>${escapeHTML(m.qty || '-')}</small></td><td>${escapeHTML(m.supplier || '-')}<br><small style="color:#555;">${m.mobile ? '📞 ' + escapeHTML(m.mobile) : ''}</small></td><td>₹ ${total.toLocaleString('en-IN')}</td><td class="badge-paid">₹ ${paid.toLocaleString('en-IN')}</td><td class="${due > 0 ? 'badge-due' : 'badge-paid'}">₹ ${due.toLocaleString('en-IN')}</td><td><button class="btn-sm btn-blue" onclick="paySupplier(${index})">+ जमा</button><button class="btn-sm btn-purple" onclick="editMaterial(${index})">Edit</button><button class="btn-sm btn-wa" onclick="sendMaterialWA(${index})">WhatsApp</button><button class="btn-sm btn-red" onclick="deleteMaterial(${index})">हटाएं</button></td></tr>`;
     });
-
-    if (count === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#777;">कोई मटेरियल बिल रिकॉर्ड नहीं मिला।</td></tr>`;
-    }
-
+    if (count === 0) { tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#777;">कोई मटेरियल बिल रिकॉर्ड नहीं मिला।</td></tr>`; }
     document.getElementById('mSumTotal').innerText = "₹ " + sumTotal.toLocaleString('en-IN');
     document.getElementById('mSumPaid').innerText = "₹ " + sumPaid.toLocaleString('en-IN');
     document.getElementById('mSumDue').innerText = "₹ " + sumDue.toLocaleString('en-IN');
 }
-
 function addMaterial() {
-    const site = document.getElementById('mSite').value.trim();
-    const item = document.getElementById('mItem').value;
-    const qty = document.getElementById('mQty').value.trim();
-    const supplier = document.getElementById('mSupplier').value.trim();
-    const mobile = document.getElementById('mMobile').value.trim();
-    const total = Math.max(0, parseFloat(document.getElementById('mTotal').value) || 0);
-    const paid = Math.max(0, parseFloat(document.getElementById('mPaid').value) || 0);
-
-    if (!site || total <= 0) {
-        alert("कृपया साइट का नाम और कुल बिल रकम लिखें!");
-        return;
-    }
-
-    if (editMatIndex > -1) {
-        materialData[editMatIndex] = { ...materialData[editMatIndex], site, item, qty, supplier, mobile, total, paid };
-        editMatIndex = -1;
-        document.getElementById('mSubmitBtn').innerText = "+ मटेरियल खर्च जोड़ें";
-        document.getElementById('mCancelBtn').style.display = "none";
-    } else {
-        const today = new Date().toLocaleDateString('en-IN');
-        materialData.unshift({ site, item, qty, supplier, mobile, total, paid, date: today });
-    }
-
-    localStorage.setItem('yasinMaterialData', JSON.stringify(materialData));
-    renderMaterial();
-    cancelMaterialEdit();
+    const site = document.getElementById('mSite').value.trim(); const item = document.getElementById('mItem').value; const qty = document.getElementById('mQty').value.trim(); const supplier = document.getElementById('mSupplier').value.trim(); const mobile = document.getElementById('mMobile').value.trim(); const total = Math.max(0, parseFloat(document.getElementById('mTotal').value) || 0); const paid = Math.max(0, parseFloat(document.getElementById('mPaid').value) || 0);
+    if (!site || total <= 0) { alert("कृपया साइट का नाम और कुल बिल रकम लिखें!"); return; }
+    if (editMatIndex > -1) { materialData[editMatIndex] = { ...materialData[editMatIndex], site, item, qty, supplier, mobile, total, paid }; editMatIndex = -1; document.getElementById('mSubmitBtn').innerText = "+ मटेरियल खर्च जोड़ें"; document.getElementById('mCancelBtn').style.display = "none"; } else { const today = new Date().toLocaleDateString('en-IN'); materialData.unshift({ site, item, qty, supplier, mobile, total, paid, date: today }); }
+    localStorage.setItem('yasinMaterialData', JSON.stringify(materialData)); renderMaterial(); cancelMaterialEdit();
 }
-
-function paySupplier(index) {
-    const amt = prompt("सप्लायर को अभी कितने रुपये (₹) दिए?");
-    if (amt !== null && amt.trim() !== "" && !isNaN(amt)) {
-        materialData[index].paid = Math.max(0, Number(materialData[index].paid) + parseFloat(amt));
-        localStorage.setItem('yasinMaterialData', JSON.stringify(materialData));
-        renderMaterial();
-    }
-}
-
+function paySupplier(index) { const amt = prompt("सप्लायर को अभी कितने रुपये (₹) दिए?"); if (amt !== null && amt.trim() !== "" && !isNaN(amt)) { materialData[index].paid = Math.max(0, Number(materialData[index].paid) + parseFloat(amt)); localStorage.setItem('yasinMaterialData', JSON.stringify(materialData)); renderMaterial(); } }
 function editMaterial(index) {
-    const m = materialData[index];
-    document.getElementById('mSite').value = m.site;
-    document.getElementById('mItem').value = m.item;
-    document.getElementById('mQty').value = m.qty;
-    document.getElementById('mSupplier').value = m.supplier;
-    document.getElementById('mMobile').value = m.mobile || "";
-    document.getElementById('mTotal').value = m.total;
-    document.getElementById('mPaid').value = m.paid;
-
-    editMatIndex = index;
-    document.getElementById('mSubmitBtn').innerText = "✓ Update Karein";
-    document.getElementById('mCancelBtn').style.display = "inline-block";
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const m = materialData[index]; document.getElementById('mSite').value = m.site; document.getElementById('mItem').value = m.item; document.getElementById('mQty').value = m.qty; document.getElementById('mSupplier').value = m.supplier; document.getElementById('mMobile').value = m.mobile || ""; document.getElementById('mTotal').value = m.total; document.getElementById('mPaid').value = m.paid;
+    editMatIndex = index; document.getElementById('mSubmitBtn').innerText = "✓ Update Karein"; document.getElementById('mCancelBtn').style.display = "inline-block"; window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-
-function cancelMaterialEdit() {
-    editMatIndex = -1;
-    document.getElementById('mSite').value = "";
-    document.getElementById('mQty').value = "";
-    document.getElementById('mSupplier').value = "";
-    document.getElementById('mMobile').value = "";
-    document.getElementById('mTotal').value = "";
-    document.getElementById('mPaid').value = "";
-    document.getElementById('mSubmitBtn').innerText = "+ मटेरियल खर्च जोड़ें";
-    document.getElementById('mCancelBtn').style.display = "none";
-}
-
+function cancelMaterialEdit() { editMatIndex = -1; document.getElementById('mSite').value = ""; document.getElementById('mQty').value = ""; document.getElementById('mSupplier').value = ""; document.getElementById('mMobile').value = ""; document.getElementById('mTotal').value = ""; document.getElementById('mPaid').value = ""; document.getElementById('mSubmitBtn').innerText = "+ मटेरियल खर्च जोड़ें"; document.getElementById('mCancelBtn').style.display = "none"; }
 function sendMaterialWA(index) {
-    const m = materialData[index];
-    const due = m.total - m.paid;
-    const mobile = (m.mobile || "").replace(/\D/g, '');
+    const m = materialData[index]; const due = m.total - m.paid; const mobile = (m.mobile || "").replace(/\D/g, '');
     const msg = `*Yasin Infra Developers*\n\nनमस्ते *${m.supplier || 'जी'}*,\nमटेरियल बिल का विवरण (${m.site}):\n\n• *सामान:* ${m.item} (${m.qty})\n• *कुल बिल:* ₹${Number(m.total).toLocaleString('en-IN')}\n• *जमा (Paid):* ₹${Number(m.paid).toLocaleString('en-IN')}\n• *बाकी (Due):* ₹${due.toLocaleString('en-IN')}\n\nधन्यवाद!`;
     const phoneParam = mobile.length === 10 ? "91" + mobile : mobile;
-    const url = phoneParam 
-        ? "https://wa.me" + phoneParam + "?text=" + encodeURIComponent(msg) 
-        : "https://wa.me" + encodeURIComponent(msg);
+    const url = phoneParam ? `https://wa.me/${phoneParam}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
     window.open(url, '_blank');
 }
-
 function downloadMaterialCSV() {
-    const selectedSite = document.getElementById('matSiteFilter').value;
-    const list = materialData.filter(m => selectedSite === "ALL" || (m.site || "").trim() === selectedSite);
-
-    if (list.length === 0) {
-        alert("डाउनलोड करने के लिए कोई रिकॉर्ड मौजूद नहीं है!");
-        return;
-    }
-
+    const selectedSite = document.getElementById('matSiteFilter').value; const list = materialData.filter(m => selectedSite === "ALL" || (m.site || "").trim() === selectedSite);
+    if (list.length === 0) { alert("डाउनलोड करने के लिए कोई रिकॉर्ड मौजूद नहीं है!"); return; }
     let csv = "\uFEFFDate,Site,Material,Quantity,Supplier,Mobile,Total Bill (Rs),Paid (Rs),Due (Rs)\n";
-    list.forEach(m => {
-        const due = (Number(m.total) || 0) - (Number(m.paid) || 0);
-        csv += `"${m.date || ''}","${String(m.site).replace(/"/g, '""')}","${String(m.item).replace(/"/g, '""')}","${String(m.qty || '').replace(/"/g, '""')}","${String(m.supplier || '').replace(/"/g, '""')}","${m.mobile || ''}",${m.total},${m.paid},${due}\n`;
-    });
-
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `Yasin_Infra_Material_${selectedSite === 'ALL' ? 'All_Sites' : selectedSite.replace(/\s+/g, '_')}_${new Date().toISOString().slice(0, 10)}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    list.forEach(m => { const due = (Number(m.total) || 0) - (Number(m.paid) || 0); csv += `"${m.date || ''}","${String(m.site).replace(/"/g, '""')}","${String(m.item).replace(/"/g, '""')}","${String(m.qty || '').replace(/"/g, '""')}","${String(m.supplier || '').replace(/"/g, '""')}","${m.mobile || ''}",${m.total},${m.paid},${due}\n`; });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `Yasin_Infra_Material_${selectedSite === 'ALL' ? 'All_Sites' : selectedSite.replace(/\s+/g, '_')}_${new Date().toISOString().slice(0, 10)}.csv`; document.body.appendChild(a); a.click(); document.body.removeChild(a);
 }
-
-function deleteMaterial(index) {
-    if (confirm("क्या आप इस मटेरियल बिल की एंट्री को हटाना चाहते हैं?")) {
-        if (editMatIndex === index) cancelMaterialEdit();
-        materialData.splice(index, 1);
-        localStorage.setItem('yasinMaterialData', JSON.stringify(materialData));
-        renderMaterial();
-    }
-}
-
-renderMaterial();
+function deleteMaterial(index) { if (confirm("क्या आप इस मटेरियल बिल की एंट्री को हटाना चाहते हैं?")) { if (editMatIndex === index) cancelMaterialEdit(); materialData.splice(index, 1); localStorage.setItem('yasinMaterialData', JSON.stringify(materialData)); renderMaterial(); } }
+pullFromCloud(()=>{ materialData = JSON.parse(localStorage.getItem('yasinMaterialData')) || []; renderMaterial(); });
+setInterval(pushToCloud, 10000);
 </script>
 </body>
 </html>
-
