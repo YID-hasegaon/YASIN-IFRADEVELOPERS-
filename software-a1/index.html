@@ -11,20 +11,15 @@
     .date-badge { background: #21262d; color: #8b949e; padding: 6px 12px; border-radius: 6px; font-size: 13px; border: 1px solid #30363d; }
     .lang-btn { background: #21262d; color: #58a6ff; border: 1px solid #30363d; padding: 7px 14px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; }
     .lang-btn:hover { background: #30363d; }
-    
     .header-brand { text-align: center; border-bottom: 2px solid #30363d; padding-bottom: 16px; margin-bottom: 24px; }
     .header-brand h1 { margin: 0; color: #58a6ff; font-size: 28px; }
     .header-brand p { margin: 6px 0 0; color: #8b949e; font-size: 14px; }
-
     .section-title { font-size: 16px; color: #c9d1d9; margin: 22px 0 12px; border-left: 4px solid #58a6ff; padding-left: 10px; }
-
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px; margin-bottom: 24px; }
     .stat-card { background: #0d1117; border: 1px solid #30363d; border-left: 4px solid #58a6ff; padding: 16px; border-radius: 10px; }
     .stat-card span { font-size: 13px; color: #8b949e; display: block; margin-bottom: 6px; }
     .stat-card strong { font-size: 22px; display: block; }
     .stat-card small { font-size: 11px; color: #6e7681; margin-top: 5px; display: block; }
-
-    /* साइट-वाइज मास्टर रिपोर्ट बॉक्स */
     .master-site-box { background: #0d1117; border: 1px solid #2b3548; padding: 18px; border-radius: 12px; margin-bottom: 26px; }
     .site-select-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 15px; }
     .site-select-row label { font-weight: bold; color: #7aa2f7; font-size: 14px; }
@@ -33,14 +28,12 @@
     .sb-item { background: #161b22; padding: 12px; border-radius: 8px; border: 1px solid #262c36; }
     .sb-item span { font-size: 12px; color: #8b949e; display: block; margin-bottom: 4px; }
     .sb-item strong { font-size: 17px; }
-
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 28px; }
     .menu-card { display: flex; flex-direction: column; justify-content: space-between; background: #21262d; border: 1px solid #30363d; padding: 18px; border-radius: 10px; text-decoration: none; color: #f0f6fc; transition: transform 0.15s, border-color 0.15s; }
     .menu-card:hover { transform: translateY(-3px); border-color: #58a6ff; background: #262c36; }
     .menu-icon { font-size: 28px; margin-bottom: 10px; }
     .menu-card h3 { margin: 0 0 6px; font-size: 16px; color: #58a6ff; }
     .menu-card p { margin: 0; font-size: 13px; color: #8b949e; line-height: 1.4; }
-
     .backup-box { background: #0d1117; border: 1px dashed #30363d; padding: 16px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .backup-box p { margin: 0; font-size: 13px; color: #8b949e; }
     .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -52,100 +45,43 @@
   </style>
 </head>
 <body>
-
 <div class="container">
   <div class="top-bar">
     <span class="date-badge" id="todayDateBadge">📅 ...</span>
     <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">🌐 English</button>
   </div>
-
   <div class="header-brand">
     <h1>Yasin Infra Developers</h1>
     <p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p>
   </div>
-
   <div class="section-title" id="secOverview">📊 कुल बिज़नेस सारांश (Overall Summary)</div>
   <div class="stats-grid">
-    <div class="stat-card" style="border-left-color: #3fb950;">
-      <span id="lblNetProfit">कुल असली बचत (Take-Home)</span>
-      <strong id="valNetProfit" style="color: #3fb950;">₹ 0</strong>
-      <small id="subProjects">0 सेव किए गए प्रोजेक्ट्स</small>
-    </div>
-    <div class="stat-card" style="border-left-color: #d29922;">
-      <span id="lblEmerFund">🛡️ कुल इमरजेंसी फंड (Reserve)</span>
-      <strong id="valEmerFund" style="color: #d29922;">₹ 0</strong>
-      <small id="subEmer">सुरक्षित रिज़र्व बैलेंस</small>
-    </div>
-    <div class="stat-card" style="border-left-color: #f85149;">
-      <span id="lblLabourDue">👷 बाकी लेबर पेमेंट (Net Payable)</span>
-      <strong id="valLabourDue" style="color: #f85149;">₹ 0</strong>
-      <small id="subWorkers">0 सक्रिय कारीगर / मजदूर</small>
-    </div>
-    <div class="stat-card" style="border-left-color: #58a6ff;">
-      <span id="lblTotalBill">कुल अनुबंध मूल्य (Agreement Value)</span>
-      <strong id="valTotalBill" style="color: #58a6ff;">₹ 0</strong>
-      <small id="subAgreements">0 तैयार एग्रीमेंट्स</small>
-    </div>
+    <div class="stat-card" style="border-left-color: #3fb950;"><span id="lblNetProfit">कुल असली बचत (Take-Home)</span><strong id="valNetProfit" style="color: #3fb950;">₹ 0</strong><small id="subProjects">0 सेव किए गए प्रोजेक्ट्स</small></div>
+    <div class="stat-card" style="border-left-color: #d29922;"><span id="lblEmerFund">🛡️ कुल इमरजेंसी फंड (Reserve)</span><strong id="valEmerFund" style="color: #d29922;">₹ 0</strong><small id="subEmer">सुरक्षित रिज़र्व बैलेंस</small></div>
+    <div class="stat-card" style="border-left-color: #f85149;"><span id="lblLabourDue">👷 बाकी लेबर पेमेंट (Net Payable)</span><strong id="valLabourDue" style="color: #f85149;">₹ 0</strong><small id="subWorkers">0 सक्रिय कारीगर / मजदूर</small></div>
+    <div class="stat-card" style="border-left-color: #58a6ff;"><span id="lblTotalBill">कुल अनुबंध मूल्य (Agreement Value)</span><strong id="valTotalBill" style="color: #58a6ff;">₹ 0</strong><small id="subAgreements">0 तैयार एग्रीमेंट्स</small></div>
   </div>
-
-  <!-- साइट-वाइज मास्टर रिपोर्ट -->
   <div class="section-title" id="secSiteReport">🔍 साइट-वाइज मास्टर रिपोर्ट (Site-Wise Full Report)</div>
   <div class="master-site-box">
-    <div class="site-select-row">
-      <label for="masterSiteSelect" id="lblPickSite">साइट चुनें:</label>
-      <select id="masterSiteSelect" onchange="renderSiteMasterReport()">
-        <option value="ALL">सभी साइट्स का कुल जोड़ (All Sites Combined)</option>
-      </select>
-    </div>
+    <div class="site-select-row"><label for="masterSiteSelect" id="lblPickSite">साइट चुनें:</label><select id="masterSiteSelect" onchange="renderSiteMasterReport()"><option value="ALL">सभी साइट्स का कुल जोड़ (All Sites Combined)</option></select></div>
     <div class="site-breakdown">
-      <div class="sb-item">
-        <span id="sbBillLbl">तय बिल / पार्टी बिल (Bill)</span>
-        <strong id="sbBillVal" style="color:#58a6ff;">₹ 0</strong>
-      </div>
-      <div class="sb-item">
-        <span id="sbPaidLbl">पार्टी से जमा (Received)</span>
-        <strong id="sbPaidVal" style="color:#3fb950;">₹ 0</strong>
-      </div>
-      <div class="sb-item">
-        <span id="sbMatLbl">मटेरियल खर्च (Material)</span>
-        <strong id="sbMatVal" style="color:#f85149;">₹ 0</strong>
-      </div>
-      <div class="sb-item">
-        <span id="sbLabLbl">लेबर खर्च (Labour)</span>
-        <strong id="sbLabVal" style="color:#f85149;">₹ 0</strong>
-      </div>
-      <div class="sb-item">
-        <span id="sbProfitLbl">अनुमानित मुनाफा (Est. Profit)</span>
-        <strong id="sbProfitVal" style="color:#d29922;">₹ 0</strong>
-      </div>
+      <div class="sb-item"><span id="sbBillLbl">तय बिल / पार्टी बिल (Bill)</span><strong id="sbBillVal" style="color:#58a6ff;">₹ 0</strong></div>
+      <div class="sb-item"><span id="sbPaidLbl">पार्टी से जमा (Received)</span><strong id="sbPaidVal" style="color:#3fb950;">₹ 0</strong></div>
+      <div class="sb-item"><span id="sbMatLbl">मटेरियल खर्च (Material)</span><strong id="sbMatVal" style="color:#f85149;">₹ 0</strong></div>
+      <div class="sb-item"><span id="sbLabLbl">लेबर खर्च (Labour)</span><strong id="sbLabVal" style="color:#f85149;">₹ 0</strong></div>
+      <div class="sb-item"><span id="sbProfitLbl">अनुमानित मुनाफा (Est. Profit)</span><strong id="sbProfitVal" style="color:#d29922;">₹ 0</strong></div>
     </div>
   </div>
-
   <div class="section-title" id="secModules">🗂️ कंपनी मैनेजमेंट सिस्टम (सभी 7 मॉड्यूल्स)</div>
   <div class="menu-grid">
-    <a href="agreement.html" class="menu-card">
-      <div><div class="menu-icon">📄</div><h3 id="m1Title">1. निर्माण अनुबंध (Agreement)</h3><p id="m1Desc">हिंदी/अंग्रेजी में पार्टी के साथ With Material या Only Labour एग्रीमेंट बनाएं व प्रिंट करें।</p></div>
-    </a>
-    <a href="quotation.html" class="menu-card">
-      <div><div class="menu-icon">📋</div><h3 id="m2Title">2. कोटेशन और रेट (Quotation)</h3><p id="m2Desc">नए काम के लिए पार्टी को रेट कोटेशन और एस्टीमेट बनाकर भेजें।</p></div>
-    </a>
-    <a href="party_hisab.html" class="menu-card">
-      <div><div class="menu-icon">🏦</div><h3 id="m3Title">3. पार्टी हिसाब (Party Hisab)</h3><p id="m3Desc">मकान मालिक से आई हुई रकम, किस्तें और प्रिंट रसीद (Receipt) निकालें।</p></div>
-    </a>
-    <a href="labour_hajiri.html" class="menu-card">
-      <div><div class="menu-icon">📅</div><h3 id="m4Title">4. लेबर हाजिरी (Labour Hajiri)</h3><p id="m4Desc">रोज की हाजिरी (P/H), एडवांस खर्ची, साइट फ़िल्टर और WhatsApp पर पर्ची भेजें।</p></div>
-    </a>
-    <a href="worker_hisab.html" class="menu-card">
-      <div><div class="menu-icon">👷</div><h3 id="m5Title">5. कारीगर / पेटी कॉन्ट्रैक्टर हिसाब</h3><p id="m5Desc">मिस्त्री, प्लंबर, इलेक्ट्रिशियन और पेटी ठेकेदारों के काम व पेमेंट का हिसाब।</p></div>
-    </a>
-    <a href="material_expense.html" class="menu-card">
-      <div><div class="menu-icon">🧱</div><h3 id="m6Title">6. मटेरियल खर्च (Material Expense)</h3><p id="m6Desc">सीमेंट, सरिया, रेत, ईंट और गिट्टी की खरीदी और सप्लायर बिल का रिकॉर्ड।</p></div>
-    </a>
-    <a href="profit_calculator.html" class="menu-card">
-      <div><div class="menu-icon">💰</div><h3 id="m7Title">7. प्रॉफिट व इमरजेंसी फंड</h3><p id="m7Desc">साइट का शुद्ध मुनाफा, कुल खर्च और 20% इमरजेंसी रिज़र्व का हिसाब रखें।</p></div>
-    </a>
+    <a href="agreement.html" class="menu-card"><div><div class="menu-icon">📄</div><h3 id="m1Title">1. निर्माण अनुबंध (Agreement)</h3><p id="m1Desc">हिंदी/अंग्रेजी में पार्टी के साथ With Material या Only Labour एग्रीमेंट बनाएं व प्रिंट करें।</p></div></a>
+    <a href="quotation.html" class="menu-card"><div><div class="menu-icon">📋</div><h3 id="m2Title">2. कोटेशन और रेट (Quotation)</h3><p id="m2Desc">नए काम के लिए पार्टी को रेट कोटेशन और एस्टीमेट बनाकर भेजें।</p></div></a>
+    <a href="party_hisab.html" class="menu-card"><div><div class="menu-icon">🏦</div><h3 id="m3Title">3. पार्टी हिसाब (Party Hisab)</h3><p id="m3Desc">मकान मालिक से आई हुई रकम, किस्तें और प्रिंट रसीद (Receipt) निकालें।</p></div></a>
+    <a href="labour_hajiri.html" class="menu-card"><div><div class="menu-icon">📅</div><h3 id="m4Title">4. लेबर हाजिरी (Labour Hajiri)</h3><p id="m4Desc">रोज की हाजिरी (P/H), एडवांस खर्ची, साइट फ़िल्टर और WhatsApp पर पर्ची भेजें।</p></div></a>
+    <a href="worker_hisab.html" class="menu-card"><div><div class="menu-icon">👷</div><h3 id="m5Title">5. कारीगर / पेटी कॉन्ट्रैक्टर हिसाब</h3><p id="m5Desc">मिस्त्री, प्लंबर, इलेक्ट्रिशियन और पेटी ठेकेदारों के काम व पेमेंट का हिसाब।</p></div></a>
+    <a href="material_expense.html" class="menu-card"><div><div class="menu-icon">🧱</div><h3 id="m6Title">6. मटेरियल खर्च (Material Expense)</h3><p id="m6Desc">सीमेंट, सरिया, रेत, ईंट और गिट्टी की खरीदी और सप्लायर बिल का रिकॉर्ड।</p></div></a>
+    <a href="profit_calculator.html" class="menu-card"><div><div class="menu-icon">💰</div><h3 id="m7Title">7. प्रॉफिट व इमरजेंसी फंड</h3><p id="m7Desc">साइट का शुद्ध मुनाफा, कुल खर्च और 20% इमरजेंसी रिज़र्व का हिसाब रखें।</p></div></a>
   </div>
-
   <div class="section-title" id="secBackup">💾 डेटा बैकअप और सुरक्षा (Data Backup)</div>
   <div class="backup-box">
     <p id="backupNote">सभी फाइलों का पूरा डेटा एक बैकअप फाइल में सुरक्षित रखें या वापस लोड करें:</p>
@@ -157,180 +93,44 @@
   </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script src="firebase.js"></script>
+
 <script>
   let currentLang = localStorage.getItem('yasinLang') || 'hi';
-
   const translations = {
-    hi: {
-      langBtn: "🌐 English",
-      secOverview: "📊 कुल बिज़नेस सारांश (Overall Summary)",
-      lblNetProfit: "कुल असली बचत (Take-Home)",
-      subProjects: (n) => `${n} सेव किए गए प्रोजेक्ट्स`,
-      lblEmerFund: "🛡️ कुल इमरजेंसी फंड (Reserve)",
-      subEmer: "सुरक्षित रिज़र्व बैलेंस",
-      lblLabourDue: "👷 बाकी लेबर पेमेंट (Net Payable)",
-      subWorkers: (n) => `${n} सक्रिय कारीगर / मजदूर`,
-      lblTotalBill: "कुल अनुबंध मूल्य (Agreement Value)",
-      subAgreements: (n) => `${n} तैयार एग्रीमेंट्स`,
-      secSiteReport: "🔍 साइट-वाइज मास्टर रिपोर्ट (Site-Wise Full Report)",
-      lblPickSite: "साइट चुनें:",
-      allSitesOpt: "सभी साइट्स का कुल जोड़ (All Sites Combined)",
-      sbBillLbl: "तय बिल / पार्टी बिल (Bill)",
-      sbPaidLbl: "पार्टी से जमा (Received)",
-      sbMatLbl: "मटेरियल खर्च (Material)",
-      sbLabLbl: "लेबर खर्च (Labour)",
-      sbProfitLbl: "अनुमानित मुनाफा (Est. Profit)",
-      secModules: "🗂️ कंपनी मैनेजमेंट सिस्टम (सभी 7 मॉड्यूल्स)",
-      m1Title: "1. निर्माण अनुबंध (Agreement)",
-      m1Desc: "हिंदी/अंग्रेजी में पार्टी के साथ With Material या Only Labour एग्रीमेंट बनाएं व प्रिंट करें।",
-      m2Title: "2. कोटेशन और रेट (Quotation)",
-      m2Desc: "नए काम के लिए पार्टी को रेट कोटेशन और एस्टीमेट बनाकर भेजें।",
-      m3Title: "3. पार्टी हिसाब (Party Hisab)",
-      m3Desc: "मकान मालिक से आई हुई रकम, किस्तें और प्रिंट रसीद (Receipt) निकालें।",
-      m4Title: "4. लेबर हाजिरी (Labour Hajiri)",
-      m4Desc: "रोज की हाजिरी (P/H), एडवांस खर्ची, साइट फ़िल्टर और WhatsApp पर पर्ची भेजें।",
-      m5Title: "5. कारीगर / पेटी कॉन्ट्रैक्टर हिसाब",
-      m5Desc: "मिस्त्री, प्लंबर, इलेक्ट्रिशियन और पेटी ठेकेदारों के काम व पेमेंट का हिसाब।",
-      m6Title: "6. मटेरियल खर्च (Material Expense)",
-      m6Desc: "सीमेंट, सरिया, रेत, ईंट और गिट्टी की खरीदी और सप्लायर बिल का रिकॉर्ड।",
-      m7Title: "7. प्रॉफिट व इमरजेंसी फंड",
-      m7Desc: "साइट का शुद्ध मुनाफा, कुल खर्च और 20% इमरजेंसी रिज़र्व का हिसाब रखें।",
-      secBackup: "💾 डेटा बैकअप और सुरक्षा (Data Backup)",
-      backupNote: "सभी फाइलों का पूरा डेटा एक बैकअप फाइल में सुरक्षित रखें या वापस लोड करें:",
-      btnBackup: "⬇️ पूरा बैकअप डाउनलोड करें",
-      btnRestore: "⬆️ बैकअप रिस्टोर करें",
-      confirmRestore: "क्या आप इस बैकअप फाइल से पुराना डेटा रिस्टोर करना चाहते हैं?",
-      restoreSuccess: "✅ पूरा डेटा सफलतापूर्वक रिस्टोर हो गया है!",
-      restoreError: "❌ गलत या खराब बैकअप फाइल!"
-    },
-    en: {
-      langBtn: "🌐 हिंदी",
-      secOverview: "📊 Overall Business Summary",
-      lblNetProfit: "Total Take-Home Profit",
-      subProjects: (n) => `${n} saved projects`,
-      lblEmerFund: "🛡️ Total Emergency Fund (Reserve)",
-      subEmer: "Protected reserve balance",
-      lblLabourDue: "👷 Net Labour Payable",
-      subWorkers: (n) => `${n} active masons / workers`,
-      lblTotalBill: "Total Agreement Value",
-      subAgreements: (n) => `${n} generated agreements`,
-      secSiteReport: "🔍 Site-Wise Master Report",
-      lblPickSite: "Select Site:",
-      allSitesOpt: "All Sites Combined Total",
-      sbBillLbl: "Contract / Party Bill",
-      sbPaidLbl: "Received from Party",
-      sbMatLbl: "Material Expense",
-      sbLabLbl: "Labour Cost",
-      sbProfitLbl: "Estimated Profit",
-      secModules: "🗂️ Company Management System (All 7 Modules)",
-      m1Title: "1. Construction Agreement",
-      m1Desc: "Generate and print With Material or Only Labour agreements in Hindi/English.",
-      m2Title: "2. Quotation & Rates",
-      m2Desc: "Create and send work rate quotations and estimates to clients.",
-      m3Title: "3. Party Hisab (Client Billing)",
-      m3Desc: "Track received payments, installments, and print payment receipts.",
-      m4Title: "4. Labour Hajiri (Attendance)",
-      m4Desc: "Track daily attendance (P/H), advance kharchi, site filters, and send WhatsApp slips.",
-      m5Title: "5. Worker / Sub-Contractor Hisab",
-      m5Desc: "Manage accounts for masons, plumbers, electricians, and petty contractors.",
-      m6Title: "6. Material Expense",
-      m6Desc: "Record cement, steel, sand, bricks purchases and supplier bills.",
-      m7Title: "7. Profit & Emergency Fund",
-      m7Desc: "Calculate net site profit, total expenses, and 20% emergency reserve.",
-      secBackup: "💾 Data Backup & Security",
-      backupNote: "Save all data across modules into one backup file or restore anytime:",
-      btnBackup: "⬇️ Download Full Backup",
-      btnRestore: "⬆️ Restore Backup",
-      confirmRestore: "Do you want to restore data from this backup file?",
-      restoreSuccess: "✅ All data restored successfully!",
-      restoreError: "❌ Invalid or corrupted backup file!"
-    }
+    hi: { langBtn: "🌐 English", secOverview: "📊 कुल बिज़नेस सारांश (Overall Summary)", lblNetProfit: "कुल असली बचत (Take-Home)", subProjects: (n) => `${n} सेव किए गए प्रोजेक्ट्स`, lblEmerFund: "🛡️ कुल इमरजेंसी फंड (Reserve)", subEmer: "सुरक्षित रिज़र्व बैलेंस", lblLabourDue: "👷 बाकी लेबर पेमेंट (Net Payable)", subWorkers: (n) => `${n} सक्रिय कारीगर / मजदूर`, lblTotalBill: "कुल अनुबंध मूल्य (Agreement Value)", subAgreements: (n) => `${n} तैयार एग्रीमेंट्स`, secSiteReport: "🔍 साइट-वाइज मास्टर रिपोर्ट (Site-Wise Full Report)", lblPickSite: "साइट चुनें:", allSitesOpt: "सभी साइट्स का कुल जोड़ (All Sites Combined)", sbBillLbl: "तय बिल / पार्टी बिल (Bill)", sbPaidLbl: "पार्टी से जमा (Received)", sbMatLbl: "मटेरियल खर्च (Material)", sbLabLbl: "लेबर खर्च (Labour)", sbProfitLbl: "अनुमानित मुनाफा (Est. Profit)", secModules: "🗂️ कंपनी मैनेजमेंट सिस्टम (सभी 7 मॉड्यूल्स)", m1Title: "1. निर्माण अनुबंध (Agreement)", m1Desc: "हिंदी/अंग्रेजी में पार्टी के साथ With Material या Only Labour एग्रीमेंट बनाएं व प्रिंट करें।", m2Title: "2. कोटेशन और रेट (Quotation)", m2Desc: "नए काम के लिए पार्टी को रेट कोटेशन और एस्टीमेट बनाकर भेजें।", m3Title: "3. पार्टी हिसाब (Party Hisab)", m3Desc: "मकान मालिक से आई हुई रकम, किस्तें और प्रिंट रसीद (Receipt) निकालें।", m4Title: "4. लेबर हाजिरी (Labour Hajiri)", m4Desc: "रोज की हाजिरी (P/H), एडवांस खर्ची, साइट फ़िल्टर और WhatsApp पर पर्ची भेजें।", m5Title: "5. कारीगर / पेटी कॉन्ट्रैक्टर हिसाब", m5Desc: "मिस्त्री, प्लंबर, इलेक्ट्रिशियन और पेटी ठेकेदारों के काम व पेमेंट का हिसाब।", m6Title: "6. मटेरियल खर्च (Material Expense)", m6Desc: "सीमेंट, सरिया, रेत, ईंट और गिट्टी की खरीदी और सप्लायर बिल का रिकॉर्ड।", m7Title: "7. प्रॉफिट व इमरजेंसी फंड", m7Desc: "साइट का शुद्ध मुनाफा, कुल खर्च और 20% इमरजेंसी रिज़र्व का हिसाब रखें।", secBackup: "💾 डेटा बैकअप और सुरक्षा (Data Backup)", backupNote: "सभी फाइलों का पूरा डेटा एक बैकअप फाइल में सुरक्षित रखें या वापस लोड करें:", btnBackup: "⬇️ पूरा बैकअप डाउनलोड करें", btnRestore: "⬆️ बैकअप रिस्टोर करें", confirmRestore: "क्या आप इस बैकअप फाइल से पुराना डेटा रिस्टोर करना चाहते हैं?", restoreSuccess: "✅ पूरा डेटा सफलतापूर्वक रिस्टोर हो गया है!", restoreError: "❌ गलत या खराब बैकअप फाइल!" },
+    en: { langBtn: "🌐 हिंदी", secOverview: "📊 Overall Business Summary", lblNetProfit: "Total Take-Home Profit", subProjects: (n) => `${n} saved projects`, lblEmerFund: "🛡️ Total Emergency Fund (Reserve)", subEmer: "Protected reserve balance", lblLabourDue: "👷 Net Labour Payable", subWorkers: (n) => `${n} active masons / workers`, lblTotalBill: "Total Agreement Value", subAgreements: (n) => `${n} generated agreements`, secSiteReport: "🔍 Site-Wise Master Report", lblPickSite: "Select Site:", allSitesOpt: "All Sites Combined Total", sbBillLbl: "Contract / Party Bill", sbPaidLbl: "Received from Party", sbMatLbl: "Material Expense", sbLabLbl: "Labour Cost", sbProfitLbl: "Estimated Profit", secModules: "🗂️ Company Management System (All 7 Modules)", m1Title: "1. Construction Agreement", m1Desc: "Generate and print With Material or Only Labour agreements in Hindi/English.", m2Title: "2. Quotation & Rates", m2Desc: "Create and send work rate quotations and estimates to clients.", m3Title: "3. Party Hisab (Client Billing)", m3Desc: "Track received payments, installments, and print payment receipts.", m4Title: "4. Labour Hajiri (Attendance)", m4Desc: "Track daily attendance (P/H), advance kharchi, site filters, and send WhatsApp slips.", m5Title: "5. Worker / Sub-Contractor Hisab", m5Desc: "Manage accounts for masons, plumbers, electricians, and petty contractors.", m6Title: "6. Material Expense", m6Desc: "Record cement, steel, sand, bricks purchases and supplier bills.", m7Title: "7. Profit & Emergency Fund", m7Desc: "Calculate net site profit, total expenses, and 20% emergency reserve.", secBackup: "💾 Data Backup & Security", backupNote: "Save all data across modules into one backup file or restore anytime:", btnBackup: "⬇️ Download Full Backup", btnRestore: "⬆️ Restore Backup", confirmRestore: "Do you want to restore data from this backup file?", restoreSuccess: "✅ All data restored successfully!", restoreError: "❌ Invalid or corrupted backup file!" }
   };
-
   function populateMasterSites() {
-    const t = translations[currentLang];
-    const sel = document.getElementById('masterSiteSelect');
-    const prev = sel.value;
-    const sites = new Set();
-
+    const t = translations[currentLang]; const sel = document.getElementById('masterSiteSelect'); const prev = sel.value; const sites = new Set();
     (JSON.parse(localStorage.getItem('yasinAgreements')) || []).forEach(a => { if (a.site && a.site.trim()) sites.add(a.site.trim()); });
     (JSON.parse(localStorage.getItem('yasinHisabData')) || []).forEach(p => { if (p.name && p.name.trim()) sites.add(p.name.trim()); });
     (JSON.parse(localStorage.getItem('yasinMaterialData')) || []).forEach(m => { if (m.site && m.site.trim()) sites.add(m.site.trim()); });
     (JSON.parse(localStorage.getItem('yasinLabourData')) || []).forEach(l => { if (l.site && l.site.trim()) sites.add(l.site.trim()); });
-
     sel.innerHTML = `<option value="ALL">${t.allSitesOpt}</option>`;
-    sites.forEach(s => {
-      const opt = document.createElement('option');
-      opt.value = s;
-      opt.textContent = s;
-      sel.appendChild(opt);
-    });
+    sites.forEach(s => { const opt = document.createElement('option'); opt.value = s; opt.textContent = s; sel.appendChild(opt); });
     sel.value = sites.has(prev) ? prev : "ALL";
   }
-
   function renderSiteMasterReport() {
-    const selected = document.getElementById('masterSiteSelect').value;
-    const target = selected.toLowerCase();
-
-    const agreements = JSON.parse(localStorage.getItem('yasinAgreements')) || [];
-    const parties = JSON.parse(localStorage.getItem('yasinHisabData')) || [];
-    const materials = JSON.parse(localStorage.getItem('yasinMaterialData')) || [];
-    const labours = JSON.parse(localStorage.getItem('yasinLabourData')) || [];
-
+    const selected = document.getElementById('masterSiteSelect').value; const target = selected.toLowerCase();
+    const agreements = JSON.parse(localStorage.getItem('yasinAgreements')) || []; const parties = JSON.parse(localStorage.getItem('yasinHisabData')) || []; const materials = JSON.parse(localStorage.getItem('yasinMaterialData')) || []; const labours = JSON.parse(localStorage.getItem('yasinLabourData')) || [];
     let totalBill = 0, totalPaid = 0, totalMat = 0, totalLab = 0;
-
-    if (selected === "ALL") {
-      totalBill = parties.reduce((s, p) => s + (Number(p.total) || 0), 0) || agreements.reduce((s, a) => s + (Number(a.totalBill) || 0), 0);
-      totalPaid = parties.reduce((s, p) => s + (Number(p.paid) || 0), 0);
-      totalMat = materials.reduce((s, m) => s + (Number(m.total) || 0), 0);
-      totalLab = labours.reduce((s, l) => s + ((Number(l.days) || 0) * (Number(l.rate) || 0)), 0);
-    } else {
-      const matchedParties = parties.filter(p => (p.name || "").trim().toLowerCase() === target);
-      const matchedAg = agreements.filter(a => (a.site || "").trim().toLowerCase() === target);
-      totalBill = matchedParties.length > 0
-        ? matchedParties.reduce((s, p) => s + (Number(p.total) || 0), 0)
-        : matchedAg.reduce((s, a) => s + (Number(a.totalBill) || 0), 0);
-      totalPaid = matchedParties.reduce((s, p) => s + (Number(p.paid) || 0), 0);
-      totalMat = materials.filter(m => (m.site || "").trim().toLowerCase() === target).reduce((s, m) => s + (Number(m.total) || 0), 0);
-      totalLab = labours.filter(l => (l.site || "").trim().toLowerCase() === target).reduce((s, l) => s + ((Number(l.days) || 0) * (Number(l.rate) || 0)), 0);
-    }
-
+    if (selected === "ALL") { totalBill = parties.reduce((s, p) => s + (Number(p.total) || 0), 0) || agreements.reduce((s, a) => s + (Number(a.totalBill) || 0), 0); totalPaid = parties.reduce((s, p) => s + (Number(p.paid) || 0), 0); totalMat = materials.reduce((s, m) => s + (Number(m.total) || 0), 0); totalLab = labours.reduce((s, l) => s + ((Number(l.days) || 0) * (Number(l.rate) || 0)), 0); }
+    else { const matchedParties = parties.filter(p => (p.name || "").trim().toLowerCase() === target); const matchedAg = agreements.filter(a => (a.site || "").trim().toLowerCase() === target); totalBill = matchedParties.length > 0 ? matchedParties.reduce((s, p) => s + (Number(p.total) || 0), 0) : matchedAg.reduce((s, a) => s + (Number(a.totalBill) || 0), 0); totalPaid = matchedParties.reduce((s, p) => s + (Number(p.paid) || 0), 0); totalMat = materials.filter(m => (m.site || "").trim().toLowerCase() === target).reduce((s, m) => s + (Number(m.total) || 0), 0); totalLab = labours.filter(l => (l.site || "").trim().toLowerCase() === target).reduce((s, l) => s + ((Number(l.days) || 0) * (Number(l.rate) || 0)), 0); }
     const estProfit = totalBill - (totalMat + totalLab);
-
     document.getElementById('sbBillVal').innerText = "₹ " + totalBill.toLocaleString('en-IN');
     document.getElementById('sbPaidVal').innerText = "₹ " + totalPaid.toLocaleString('en-IN');
     document.getElementById('sbMatVal').innerText = "₹ " + totalMat.toLocaleString('en-IN');
     document.getElementById('sbLabVal').innerText = "₹ " + totalLab.toLocaleString('en-IN');
-
-    const profEl = document.getElementById('sbProfitVal');
-    profEl.innerText = "₹ " + estProfit.toLocaleString('en-IN');
-    profEl.style.color = estProfit >= 0 ? "#3fb950" : "#f85149";
+    const profEl = document.getElementById('sbProfitVal'); profEl.innerText = "₹ " + estProfit.toLocaleString('en-IN'); profEl.style.color = estProfit >= 0 ? "#3fb950" : "#f85149";
   }
-
   function loadDashboardStats() {
-    const t = translations[currentLang];
-    const profitData = JSON.parse(localStorage.getItem('yasinProfitData')) || [];
-    const labourData = JSON.parse(localStorage.getItem('yasinLabourData')) || [];
-    const agreementsData = JSON.parse(localStorage.getItem('yasinAgreements')) || [];
-
-    let totalEmer = 0, totalTakeHome = 0;
-    profitData.forEach(p => {
-      totalEmer += Number(p.emerFund) || 0;
-      totalTakeHome += Number(p.finalProfit) || 0;
-    });
-
-    let totalLabourNet = 0;
-    labourData.forEach(emp => {
-      const earned = (Number(emp.days) || 0) * (Number(emp.rate) || 0);
-      const kharchi = Number(emp.kharchi) || 0;
-      totalLabourNet += (earned - kharchi);
-    });
-
-    let totalAgValue = 0;
-    agreementsData.forEach(ag => {
-      totalAgValue += Number(ag.totalBill) || 0;
-    });
-
+    const t = translations[currentLang]; const profitData = JSON.parse(localStorage.getItem('yasinProfitData')) || []; const labourData = JSON.parse(localStorage.getItem('yasinLabourData')) || []; const agreementsData = JSON.parse(localStorage.getItem('yasinAgreements')) || [];
+    let totalEmer = 0, totalTakeHome = 0; profitData.forEach(p => { totalEmer += Number(p.emerFund) || 0; totalTakeHome += Number(p.finalProfit) || 0; });
+    let totalLabourNet = 0; labourData.forEach(emp => { const earned = (Number(emp.days) || 0) * (Number(emp.rate) || 0); const kharchi = Number(emp.kharchi) || 0; totalLabourNet += (earned - kharchi); });
+    let totalAgValue = 0; agreementsData.forEach(ag => { totalAgValue += Number(ag.totalBill) || 0; });
     document.getElementById('valNetProfit').innerText = "₹ " + totalTakeHome.toLocaleString('en-IN');
     document.getElementById('subProjects').innerText = t.subProjects(profitData.length);
     document.getElementById('valEmerFund').innerText = "₹ " + totalEmer.toLocaleString('en-IN');
@@ -338,108 +138,29 @@
     document.getElementById('subWorkers').innerText = t.subWorkers(labourData.length);
     document.getElementById('valTotalBill').innerText = "₹ " + totalAgValue.toLocaleString('en-IN');
     document.getElementById('subAgreements').innerText = t.subAgreements(agreementsData.length);
-
-    populateMasterSites();
-    renderSiteMasterReport();
+    populateMasterSites(); renderSiteMasterReport();
   }
-
   function applyLanguage() {
     const t = translations[currentLang];
-    document.getElementById('langBtn').innerText = t.langBtn;
-    document.getElementById('secOverview').innerText = t.secOverview;
-    document.getElementById('lblNetProfit').innerText = t.lblNetProfit;
-    document.getElementById('lblEmerFund').innerText = t.lblEmerFund;
-    document.getElementById('subEmer').innerText = t.subEmer;
-    document.getElementById('lblLabourDue').innerText = t.lblLabourDue;
-    document.getElementById('lblTotalBill').innerText = t.lblTotalBill;
-    document.getElementById('secSiteReport').innerText = t.secSiteReport;
-    document.getElementById('lblPickSite').innerText = t.lblPickSite;
-    document.getElementById('sbBillLbl').innerText = t.sbBillLbl;
-    document.getElementById('sbPaidLbl').innerText = t.sbPaidLbl;
-    document.getElementById('sbMatLbl').innerText = t.sbMatLbl;
-    document.getElementById('sbLabLbl').innerText = t.sbLabLbl;
-    document.getElementById('sbProfitLbl').innerText = t.sbProfitLbl;
-    document.getElementById('secModules').innerText = t.secModules;
-    document.getElementById('m1Title').innerText = t.m1Title;
-    document.getElementById('m1Desc').innerText = t.m1Desc;
-    document.getElementById('m2Title').innerText = t.m2Title;
-    document.getElementById('m2Desc').innerText = t.m2Desc;
-    document.getElementById('m3Title').innerText = t.m3Title;
-    document.getElementById('m3Desc').innerText = t.m3Desc;
-    document.getElementById('m4Title').innerText = t.m4Title;
-    document.getElementById('m4Desc').innerText = t.m4Desc;
-    document.getElementById('m5Title').innerText = t.m5Title;
-    document.getElementById('m5Desc').innerText = t.m5Desc;
-    document.getElementById('m6Title').innerText = t.m6Title;
-    document.getElementById('m6Desc').innerText = t.m6Desc;
-    document.getElementById('m7Title').innerText = t.m7Title;
-    document.getElementById('m7Desc').innerText = t.m7Desc;
-    document.getElementById('secBackup').innerText = t.secBackup;
-    document.getElementById('backupNote').innerText = t.backupNote;
-    document.getElementById('btnBackup').innerText = t.btnBackup;
-    document.getElementById('btnRestore').innerText = t.btnRestore;
-
-    const now = new Date();
-    document.getElementById('todayDateBadge').innerText = "📅 " + now.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+    document.getElementById('langBtn').innerText = t.langBtn; document.getElementById('secOverview').innerText = t.secOverview; document.getElementById('lblNetProfit').innerText = t.lblNetProfit; document.getElementById('lblEmerFund').innerText = t.lblEmerFund; document.getElementById('subEmer').innerText = t.subEmer; document.getElementById('lblLabourDue').innerText = t.lblLabourDue; document.getElementById('lblTotalBill').innerText = t.lblTotalBill; document.getElementById('secSiteReport').innerText = t.secSiteReport; document.getElementById('lblPickSite').innerText = t.lblPickSite; document.getElementById('sbBillLbl').innerText = t.sbBillLbl; document.getElementById('sbPaidLbl').innerText = t.sbPaidLbl; document.getElementById('sbMatLbl').innerText = t.sbMatLbl; document.getElementById('sbLabLbl').innerText = t.sbLabLbl; document.getElementById('sbProfitLbl').innerText = t.sbProfitLbl; document.getElementById('secModules').innerText = t.secModules;
+    document.getElementById('m1Title').innerText = t.m1Title; document.getElementById('m1Desc').innerText = t.m1Desc; document.getElementById('m2Title').innerText = t.m2Title; document.getElementById('m2Desc').innerText = t.m2Desc; document.getElementById('m3Title').innerText = t.m3Title; document.getElementById('m3Desc').innerText = t.m3Desc; document.getElementById('m4Title').innerText = t.m4Title; document.getElementById('m4Desc').innerText = t.m4Desc; document.getElementById('m5Title').innerText = t.m5Title; document.getElementById('m5Desc').innerText = t.m5Desc; document.getElementById('m6Title').innerText = t.m6Title; document.getElementById('m6Desc').innerText = t.m6Desc; document.getElementById('m7Title').innerText = t.m7Title; document.getElementById('m7Desc').innerText = t.m7Desc;
+    document.getElementById('secBackup').innerText = t.secBackup; document.getElementById('backupNote').innerText = t.backupNote; document.getElementById('btnBackup').innerText = t.btnBackup; document.getElementById('btnRestore').innerText = t.btnRestore;
+    const now = new Date(); document.getElementById('todayDateBadge').innerText = "📅 " + now.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
     loadDashboardStats();
   }
-
-  function toggleLanguage() {
-    currentLang = currentLang === 'hi' ? 'en' : 'hi';
-    localStorage.setItem('yasinLang', currentLang);
-    applyLanguage();
-  }
-
+  function toggleLanguage() { currentLang = currentLang === 'hi' ? 'en' : 'hi'; localStorage.setItem('yasinLang', currentLang); applyLanguage(); }
   function exportFullBackup() {
-    const allData = {};
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (key.startsWith('yasin')) {
-        try { allData[key] = JSON.parse(localStorage.getItem(key)); }
-        catch (e) { allData[key] = localStorage.getItem(key); }
-      }
-    }
-    const backupObj = { company: "Yasin Infra Developers", exportedAt: new Date().toISOString(), data: allData };
-    const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `Yasin_Infra_Full_Backup_${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    const allData = {}; for (let i = 0; i < localStorage.length; i++) { const key = localStorage.key(i); if (key.startsWith('yasin')) { try { allData[key] = JSON.parse(localStorage.getItem(key)); } catch (e) { allData[key] = localStorage.getItem(key); } } }
+    const backupObj = { company: "Yasin Infra Developers", exportedAt: new Date().toISOString(), data: allData }; const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `Yasin_Infra_Full_Backup_${new Date().toISOString().slice(0, 10)}.json`; document.body.appendChild(a); a.click(); document.body.removeChild(a);
   }
-
   function importFullBackup(event) {
-    const t = translations[currentLang];
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      try {
-        const parsed = JSON.parse(e.target.result);
-        const storeObj = parsed.data || parsed;
-        if (typeof storeObj === 'object' && storeObj !== null) {
-          if (confirm(t.confirmRestore)) {
-            Object.keys(storeObj).forEach(key => {
-              if (key.startsWith('yasin')) {
-                const val = typeof storeObj[key] === 'string' ? storeObj[key] : JSON.stringify(storeObj[key]);
-                localStorage.setItem(key, val);
-              }
-            });
-            loadDashboardStats();
-            alert(t.restoreSuccess);
-          }
-        } else { alert(t.restoreError); }
-      } catch (err) { alert(t.restoreError); }
-      event.target.value = "";
-    };
+    const t = translations[currentLang]; const file = event.target.files[0]; if (!file) return; const reader = new FileReader();
+    reader.onload = function(e) { try { const parsed = JSON.parse(e.target.result); const storeObj = parsed.data || parsed; if (typeof storeObj === 'object' && storeObj !== null) { if (confirm(t.confirmRestore)) { Object.keys(storeObj).forEach(key => { if (key.startsWith('yasin')) { const val = typeof storeObj[key] === 'string' ? storeObj[key] : JSON.stringify(storeObj[key]); localStorage.setItem(key, val); } }); loadDashboardStats(); alert(t.restoreSuccess); } } else { alert(t.restoreError); } } catch (err) { alert(t.restoreError); } event.target.value = ""; };
     reader.readAsText(file);
   }
-
   window.addEventListener('focus', loadDashboardStats);
-  applyLanguage();
+  pullFromCloud(()=>{ applyLanguage(); });
+  setInterval(pushToCloud, 10000);
 </script>
-
 </body>
 </html>
