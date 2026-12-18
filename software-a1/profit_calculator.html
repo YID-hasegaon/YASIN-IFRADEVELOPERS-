@@ -22,20 +22,15 @@
     .sync-btn { background: #238636; color: white; border: none; border-radius: 6px; padding: 0 12px; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; }
     .sync-btn:hover { background: #2ea043; }
     .sync-note { font-size: 11px; color: #3fb950; margin-top: 4px; min-height: 15px; }
-
     .live-calc-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 22px 0; background: #11141a; border: 1px solid #2b3548; padding: 18px; border-radius: 12px; }
     .calc-item { background: #171717; padding: 14px; border-radius: 8px; border-left: 4px solid #7aa2f7; }
     .calc-item span { font-size: 12px; color: #9e9e9e; display: block; margin-bottom: 5px; }
     .calc-item strong { font-size: 20px; }
-
     .btn-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 25px; }
     .btn { padding: 11px 22px; font-size: 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; color: white; }
     .btn-green { background-color: #2ea043; }
-    .btn-green:hover { background-color: #268838; }
     .btn-blue { background-color: #1f6feb; }
-    .btn-blue:hover { background-color: #1858b8; }
     .btn-red { background-color: #da3633; padding: 6px 10px; font-size: 12px; }
-
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
     th, td { border: 1px solid #2b2b2b; padding: 10px; text-align: left; }
@@ -47,468 +42,98 @@
   </style>
 </head>
 <body>
-
 <div class="container">
-  <div class="top-nav">
-    <a href="index.html" class="home-btn" id="txtHome">🏠 Home / Dashboard</a>
-    <button class="lang-btn" onclick="toggleLanguage()" id="langToggleBtn">🌐 English</button>
-  </div>
-  
-  <div class="header-brand">
-    <h1>Yasin Infra Developers</h1>
-    <p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p>
-  </div>
-
+  <div class="top-nav"><a href="index.html" class="home-btn" id="txtHome">🏠 Home / Dashboard</a><button class="lang-btn" onclick="toggleLanguage()" id="langToggleBtn">🌐 English</button></div>
+  <div class="header-brand"><h1>Yasin Infra Developers</h1><p>Bhusni Road, Hasegaon – 413531, Dist. Latur, Maharashtra</p></div>
   <h3 style="margin-top:0; color:#7aa2f7;" id="txtHeading">💰 साइट प्रॉफिट और इमरजेंसी फंड कैलकुलेटर</h3>
   <p style="font-size:13px; color:#9e9e9e; margin-top:-8px;" id="txtSubHeading">साइट चुनें—पार्टी बिल, मटेरियल खर्च और लेबर हाजिरी तीनों अपने आप जुड़ जाएंगे:</p>
-
   <div class="form-grid">
-    <div class="form-group">
-      <label id="lblSite">साइट / काम का नाम:</label>
-      <div class="sync-row">
-        <input type="text" id="pSite" list="savedSitesList" placeholder="साइट चुनें या लिखें..." oninput="autoSyncAllSiteData()">
-        <button type="button" class="sync-btn" onclick="autoSyncAllSiteData(true)" title="सभी पेजों से ताज़ा डेटा लाएं">🔄 Sync</button>
-      </div>
-      <datalist id="savedSitesList"></datalist>
-    </div>
-    <div class="form-group">
-      <label id="lblBill">पार्टी से कुल तय रकम (Bill ₹):</label>
-      <input type="number" id="pBill" min="0" placeholder="उदा. 10000 या 50000" oninput="calculateLive()">
-      <div class="sync-note" id="billSyncMsg"></div>
-    </div>
-    <div class="form-group">
-      <label id="lblMat">मटेरियल खर्च (Material ₹):</label>
-      <input type="number" id="pMat" min="0" placeholder="0 (यदि Only Labour है)" oninput="calculateLive()">
-      <div class="sync-note" id="matSyncMsg"></div>
-    </div>
-    <div class="form-group">
-      <label id="lblLab">लेबर व मिस्त्री खर्च (Labour ₹):</label>
-      <input type="number" id="pLab" min="0" placeholder="उदा. 6000" oninput="calculateLive()">
-      <div class="sync-note" id="syncStatusMsg"></div>
-    </div>
-    <div class="form-group">
-      <label id="lblOther">अन्य ऊपरी खर्च (गाड़ी/चाय/औजार ₹):</label>
-      <input type="number" id="pOther" min="0" placeholder="उदा. 500" oninput="calculateLive()">
-    </div>
-    <div class="form-group">
-      <label id="lblEmer">इमरजेंसी फंड हिस्सा (% में):</label>
-      <input type="number" id="pEmerPct" value="20" min="0" max="100" oninput="calculateLive()">
-    </div>
+    <div class="form-group"><label id="lblSite">साइट / काम का नाम:</label><div class="sync-row"><input type="text" id="pSite" list="savedSitesList" placeholder="साइट चुनें या लिखें..." oninput="autoSyncAllSiteData()"><button type="button" class="sync-btn" onclick="autoSyncAllSiteData(true)" title="सभी पेजों से ताज़ा डेटा लाएं">🔄 Sync</button></div><datalist id="savedSitesList"></datalist></div>
+    <div class="form-group"><label id="lblBill">पार्टी से कुल तय रकम (Bill ₹):</label><input type="number" id="pBill" min="0" placeholder="उदा. 10000 या 50000" oninput="calculateLive()"><div class="sync-note" id="billSyncMsg"></div></div>
+    <div class="form-group"><label id="lblMat">मटेरियल खर्च (Material ₹):</label><input type="number" id="pMat" min="0" placeholder="0 (यदि Only Labour है)" oninput="calculateLive()"><div class="sync-note" id="matSyncMsg"></div></div>
+    <div class="form-group"><label id="lblLab">लेबर व मिस्त्री खर्च (Labour ₹):</label><input type="number" id="pLab" min="0" placeholder="उदा. 6000" oninput="calculateLive()"><div class="sync-note" id="syncStatusMsg"></div></div>
+    <div class="form-group"><label id="lblOther">अन्य ऊपरी खर्च (गाड़ी/चाय/औजार ₹):</label><input type="number" id="pOther" min="0" placeholder="उदा. 500" oninput="calculateLive()"></div>
+    <div class="form-group"><label id="lblEmer">इमरजेंसी फंड हिस्सा (% में):</label><input type="number" id="pEmerPct" value="20" min="0" max="100" oninput="calculateLive()"></div>
   </div>
-
   <div class="live-calc-box">
-    <div class="calc-item" style="border-left-color: #f85149;">
-      <span id="cardExp">कुल खर्च (Total Expense)</span>
-      <strong id="liveTotalExp" style="color: #f85149;">₹ 0</strong>
-    </div>
-    <div class="calc-item" style="border-left-color: #58a6ff;">
-      <span id="cardProfit">कुल शुद्ध मुनाफा (Total Profit)</span>
-      <strong id="liveNetProfit" style="color: #58a6ff;">₹ 0 (0%)</strong>
-    </div>
-    <div class="calc-item" style="border-left-color: #d29922;">
-      <span id="cardEmer">🛡️ इमरजेंसी फंड में जमा (Reserve)</span>
-      <strong id="liveEmerFund" style="color: #d29922;">₹ 0</strong>
-    </div>
-    <div class="calc-item" style="border-left-color: #3fb950;">
-      <span id="cardFinal">✅ आपका असली मुनाफा (Take-Home)</span>
-      <strong id="liveFinalProfit" style="color: #3fb950;">₹ 0</strong>
-    </div>
+    <div class="calc-item" style="border-left-color: #f85149;"><span id="cardExp">कुल खर्च (Total Expense)</span><strong id="liveTotalExp" style="color: #f85149;">₹ 0</strong></div>
+    <div class="calc-item" style="border-left-color: #58a6ff;"><span id="cardProfit">कुल शुद्ध मुनाफा (Total Profit)</span><strong id="liveNetProfit" style="color: #58a6ff;">₹ 0 (0%)</strong></div>
+    <div class="calc-item" style="border-left-color: #d29922;"><span id="cardEmer">🛡️ इमरजेंसी फंड में जमा (Reserve)</span><strong id="liveEmerFund" style="color: #d29922;">₹ 0</strong></div>
+    <div class="calc-item" style="border-left-color: #3fb950;"><span id="cardFinal">✅ आपका असली मुनाफा (Take-Home)</span><strong id="liveFinalProfit" style="color: #3fb950;">₹ 0</strong></div>
   </div>
-
-  <div class="btn-group">
-    <button class="btn btn-green" onclick="saveProfitRecord()" id="btnSave">💾 इस साइट का हिसाब सेव करें</button>
-    <button class="btn btn-blue" onclick="downloadCSV()" id="btnExport">📥 Excel (CSV) डाउनलोड करें</button>
-  </div>
-
+  <div class="btn-group"><button class="btn btn-green" onclick="saveProfitRecord()" id="btnSave">💾 इस साइट का हिसाब सेव करें</button><button class="btn btn-blue" onclick="downloadCSV()" id="btnExport">📥 Excel (CSV) डाउनलोड करें</button></div>
   <h4 style="color:#cccccc; margin-bottom:8px;" id="txtTableTitle">📋 सेव किए गए प्रोजेक्ट्स और इमरजेंसी फंड रिकॉर्ड</h4>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th id="thSite">साइट व तारीख</th>
-          <th id="thBill">कुल बिल</th>
-          <th id="thExp">कुल खर्च</th>
-          <th id="thProfit">शुद्ध मुनाफा</th>
-          <th id="thEmer">🛡️ इमरजेंसी फंड</th>
-          <th id="thFinal">✅ असली बचत</th>
-          <th id="thAction">एक्शन</th>
-        </tr>
-      </thead>
-      <tbody id="profitTableBody"></tbody>
-      <tfoot id="profitTableFoot"></tfoot>
-    </table>
-  </div>
+  <div class="table-wrap"><table><thead><tr><th id="thSite">साइट व तारीख</th><th id="thBill">कुल बिल</th><th id="thExp">कुल खर्च</th><th id="thProfit">शुद्ध मुनाफा</th><th id="thEmer">🛡️ इमरजेंसी फंड</th><th id="thFinal">✅ असली बचत</th><th id="thAction">एक्शन</th></tr></thead><tbody id="profitTableBody"></tbody><tfoot id="profitTableFoot"></tfoot></table></div>
 </div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script src="firebase.js"></script>
 
 <script>
   let profitData = JSON.parse(localStorage.getItem('yasinProfitData')) || [];
   let currentLang = localStorage.getItem('yasinLang') || 'hi';
-
   const translations = {
-    hi: {
-      toggleBtn: "🌐 English",
-      heading: "💰 साइट प्रॉफिट और इमरजेंसी फंड कैलकुलेटर",
-      subHeading: "साइट चुनें—पार्टी बिल, मटेरियल खर्च और लेबर हाजिरी तीनों अपने आप जुड़ जाएंगे:",
-      lblSite: "साइट / काम का नाम:",
-      phSite: "साइट चुनें या लिखें...",
-      lblBill: "पार्टी से कुल तय रकम (Bill ₹):",
-      phBill: "उदा. 10000 या 50000",
-      lblMat: "मटेरियल खर्च (Material ₹):",
-      phMat: "0 (यदि Only Labour है)",
-      lblLab: "लेबर व मिस्त्री खर्च (Labour ₹):",
-      phLab: "उदा. 6000",
-      lblOther: "अन्य ऊपरी खर्च (गाड़ी/चाय/औजार ₹):",
-      phOther: "उदा. 500",
-      lblEmer: "इमरजेंसी फंड हिस्सा (% में):",
-      cardExp: "कुल खर्च (Total Expense)",
-      cardProfit: "कुल शुद्ध मुनाफा (Total Profit)",
-      cardEmer: "🛡️ इमरजेंसी फंड में जमा (Reserve)",
-      cardFinal: "✅ आपका असली मुनाफा (Take-Home)",
-      btnSave: "💾 इस साइट का हिसाब सेव करें",
-      btnExport: "📥 Excel (CSV) डाउनलोड करें",
-      tableTitle: "📋 सेव किए गए प्रोजेक्ट्स और इमरजेंसी फंड रिकॉर्ड",
-      thSite: "साइट व तारीख",
-      thBill: "कुल बिल",
-      thExp: "कुल खर्च",
-      thProfit: "शुद्ध मुनाफा",
-      thEmer: "🛡️ इमरजेंसी फंड",
-      thFinal: "✅ असली बचत",
-      thAction: "एक्शन",
-      btnDel: "हटाएं",
-      emptyMsg: "अभी तक कोई रिकॉर्ड सेव नहीं है।",
-      totalRow: "कुल योग",
-      siteWord: "साइट",
-      alertReq: "कृपया साइट का नाम और कुल बिल रकम लिखें!",
-      alertNoData: "डाउनलोड करने के लिए कोई रिकॉर्ड मौजूद नहीं है!",
-      confirmDel: "क्या आप इस प्रॉफिट रिकॉर्ड को हटाना चाहते हैं?",
-      billSynced: (src, amt) => `✅ ${src} से ₹${amt.toLocaleString('en-IN')} जुड़ा`,
-      matSynced: (count, total) => `✅ मटेरियल (${count} बिल) से ₹${total.toLocaleString('en-IN')} जुड़ा`,
-      syncMatched: (count, total) => `✅ हाजिरी (${count} मजदूर) से ₹${total.toLocaleString('en-IN')} जुड़ा`,
-      syncEmpty: "⚠️ इस साइट का कोई नया रिकॉर्ड नहीं मिला"
-    },
-    en: {
-      toggleBtn: "🌐 हिंदी",
-      heading: "💰 Site Profit & Emergency Fund Calculator",
-      subHeading: "Select a site—Party Bill, Material Expense, and Labour Cost will auto-sync:",
-      lblSite: "Site / Work Name:",
-      phSite: "Select or type site...",
-      lblBill: "Total Party Bill Amount (Bill ₹):",
-      phBill: "e.g. 10000 or 50000",
-      lblMat: "Material Expense (Material ₹):",
-      phMat: "0 (if Labour Only)",
-      lblLab: "Labour & Mason Expense (Labour ₹):",
-      phLab: "e.g. 6000",
-      lblOther: "Other Overhead (Transport/Tea/Tools ₹):",
-      phOther: "e.g. 500",
-      lblEmer: "Emergency Fund Share (%):",
-      cardExp: "Total Expense",
-      cardProfit: "Total Net Profit",
-      cardEmer: "🛡️ Emergency Fund (Reserve)",
-      cardFinal: "✅ Your Take-Home Profit",
-      btnSave: "💾 Save Site Record",
-      btnExport: "📥 Download Excel (CSV)",
-      tableTitle: "📋 Saved Projects & Emergency Fund Records",
-      thSite: "Site & Date",
-      thBill: "Total Bill",
-      thExp: "Total Expense",
-      thProfit: "Net Profit",
-      thEmer: "🛡️ Emergency Fund",
-      thFinal: "✅ Net Savings",
-      thAction: "Action",
-      btnDel: "Delete",
-      emptyMsg: "No records saved yet.",
-      totalRow: "Grand Total",
-      siteWord: "Sites",
-      alertReq: "Please enter the Site Name and Total Bill amount!",
-      alertNoData: "No records available to download!",
-      confirmDel: "Are you sure you want to delete this profit record?",
-      billSynced: (src, amt) => `✅ Synced ₹${amt.toLocaleString('en-IN')} from ${src}`,
-      matSynced: (count, total) => `✅ Synced ₹${total.toLocaleString('en-IN')} (${count} material bills)`,
-      syncMatched: (count, total) => `✅ Synced ₹${total.toLocaleString('en-IN')} (${count} workers)`,
-      syncEmpty: "⚠️ No matching records found for this site"
-    }
+    hi: { toggleBtn: "🌐 English", heading: "💰 साइट प्रॉफिट और इमरजेंसी फंड कैलकुलेटर", subHeading: "साइट चुनें—पार्टी बिल, मटेरियल खर्च और लेबर हाजिरी तीनों अपने आप जुड़ जाएंगे:", lblSite: "साइट / काम का नाम:", phSite: "साइट चुनें या लिखें...", lblBill: "पार्टी से कुल तय रकम (Bill ₹):", phBill: "उदा. 10000 या 50000", lblMat: "मटेरियल खर्च (Material ₹):", phMat: "0 (यदि Only Labour है)", lblLab: "लेबर व मिस्त्री खर्च (Labour ₹):", phLab: "उदा. 6000", lblOther: "अन्य ऊपरी खर्च (गाड़ी/चाय/औजार ₹):", phOther: "उदा. 500", lblEmer: "इमरजेंसी फंड हिस्सा (% में):", cardExp: "कुल खर्च (Total Expense)", cardProfit: "कुल शुद्ध मुनाफा (Total Profit)", cardEmer: "🛡️ इमरजेंसी फंड में जमा (Reserve)", cardFinal: "✅ आपका असली मुनाफा (Take-Home)", btnSave: "💾 इस साइट का हिसाब सेव करें", btnExport: "📥 Excel (CSV) डाउनलोड करें", tableTitle: "📋 सेव किए गए प्रोजेक्ट्स और इमरजेंसी फंड रिकॉर्ड", thSite: "साइट व तारीख", thBill: "कुल बिल", thExp: "कुल खर्च", thProfit: "शुद्ध मुनाफा", thEmer: "🛡️ इमरजेंसी फंड", thFinal: "✅ असली बचत", thAction: "एक्शन", btnDel: "हटाएं", emptyMsg: "अभी तक कोई रिकॉर्ड सेव नहीं है।", totalRow: "कुल योग", siteWord: "साइट", alertReq: "कृपया साइट का नाम और कुल बिल रकम लिखें!", alertNoData: "डाउनलोड करने के लिए कोई रिकॉर्ड मौजूद नहीं है!", confirmDel: "क्या आप इस प्रॉफिट रिकॉर्ड को हटाना चाहते हैं?", billSynced: (src, amt) => `✅ ${src} से ₹${amt.toLocaleString('en-IN')} जुड़ा`, matSynced: (count, total) => `✅ मटेरियल (${count} बिल) से ₹${total.toLocaleString('en-IN')} जुड़ा`, syncMatched: (count, total) => `✅ हाजिरी (${count} मजदूर) से ₹${total.toLocaleString('en-IN')} जुड़ा`, syncEmpty: "⚠️ इस साइट का कोई नया रिकॉर्ड नहीं मिला" },
+    en: { toggleBtn: "🌐 हिंदी", heading: "💰 Site Profit & Emergency Fund Calculator", subHeading: "Select a site—Party Bill, Material Expense, and Labour Cost will auto-sync:", lblSite: "Site / Work Name:", phSite: "Select or type site...", lblBill: "Total Party Bill Amount (Bill ₹):", phBill: "e.g. 10000 or 50000", lblMat: "Material Expense (Material ₹):", phMat: "0 (if Labour Only)", lblLab: "Labour & Mason Expense (Labour ₹):", phLab: "e.g. 6000", lblOther: "Other Overhead (Transport/Tea/Tools ₹):", phOther: "e.g. 500", lblEmer: "Emergency Fund Share (%):", cardExp: "Total Expense", cardProfit: "Total Net Profit", cardEmer: "🛡️ Emergency Fund (Reserve)", cardFinal: "✅ Your Take-Home Profit", btnSave: "💾 Save Site Record", btnExport: "📥 Download Excel (CSV)", tableTitle: "📋 Saved Projects & Emergency Fund Records", thSite: "Site & Date", thBill: "Total Bill", thExp: "Total Expense", thProfit: "Net Profit", thEmer: "🛡️ Emergency Fund", thFinal: "✅ Net Savings", thAction: "Action", btnDel: "Delete", emptyMsg: "No records saved yet.", totalRow: "Grand Total", siteWord: "Sites", alertReq: "Please enter the Site Name and Total Bill amount!", alertNoData: "No records available to download!", confirmDel: "Are you sure you want to delete this profit record?", billSynced: (src, amt) => `✅ Synced ₹${amt.toLocaleString('en-IN')} from ${src}`, matSynced: (count, total) => `✅ Synced ₹${total.toLocaleString('en-IN')} (${count} material bills)`, syncMatched: (count, total) => `✅ Synced ₹${total.toLocaleString('en-IN')} (${count} workers)`, syncEmpty: "⚠️ No matching records found for this site" }
   };
-
   function populateSiteSuggestions() {
-    const labourList = JSON.parse(localStorage.getItem('yasinLabourData')) || [];
-    const agreementsList = JSON.parse(localStorage.getItem('yasinAgreements')) || [];
-    const materialList = JSON.parse(localStorage.getItem('yasinMaterialData')) || [];
-    const partyList = JSON.parse(localStorage.getItem('yasinHisabData')) || [];
-
-    const datalist = document.getElementById('savedSitesList');
-    const uniqueSites = new Set();
-
-    agreementsList.forEach(a => { if (a.site && a.site.trim()) uniqueSites.add(a.site.trim()); });
-    partyList.forEach(p => { if (p.name && p.name.trim()) uniqueSites.add(p.name.trim()); });
-    materialList.forEach(m => { if (m.site && m.site.trim()) uniqueSites.add(m.site.trim()); });
-    labourList.forEach(l => { if (l.site && l.site.trim()) uniqueSites.add(l.site.trim()); });
-
-    datalist.innerHTML = "";
-    uniqueSites.forEach(site => {
-      const opt = document.createElement('option');
-      opt.value = site;
-      datalist.appendChild(opt);
-    });
+    const labourList = JSON.parse(localStorage.getItem('yasinLabourData')) || []; const agreementsList = JSON.parse(localStorage.getItem('yasinAgreements')) || []; const materialList = JSON.parse(localStorage.getItem('yasinMaterialData')) || []; const partyList = JSON.parse(localStorage.getItem('yasinHisabData')) || [];
+    const datalist = document.getElementById('savedSitesList'); const uniqueSites = new Set();
+    agreementsList.forEach(a => { if (a.site && a.site.trim()) uniqueSites.add(a.site.trim()); }); partyList.forEach(p => { if (p.name && p.name.trim()) uniqueSites.add(p.name.trim()); }); materialList.forEach(m => { if (m.site && m.site.trim()) uniqueSites.add(m.site.trim()); }); labourList.forEach(l => { if (l.site && l.site.trim()) uniqueSites.add(l.site.trim()); });
+    datalist.innerHTML = ""; uniqueSites.forEach(site => { const opt = document.createElement('option'); opt.value = site; datalist.appendChild(opt); });
   }
-
   function autoSyncAllSiteData(manualClick = false) {
-    const t = translations[currentLang];
-    const siteInput = document.getElementById('pSite').value.trim().toLowerCase();
-
-    const agreementsList = JSON.parse(localStorage.getItem('yasinAgreements')) || [];
-    const partyList = JSON.parse(localStorage.getItem('yasinHisabData')) || [];
-    const materialList = JSON.parse(localStorage.getItem('yasinMaterialData')) || [];
-    const labourList = JSON.parse(localStorage.getItem('yasinLabourData')) || [];
-
-    const billStatusEl = document.getElementById('billSyncMsg');
-    const matStatusEl = document.getElementById('matSyncMsg');
-    const labStatusEl = document.getElementById('syncStatusMsg');
-
-    if (siteInput === "") {
-      billStatusEl.innerText = "";
-      matStatusEl.innerText = "";
-      labStatusEl.innerText = manualClick ? t.syncEmpty : "";
-      return;
-    }
-
-    // 1. Party Hisab या Agreement से कुल बिल (Total Bill) लाएं
-    const matchedParty = partyList.find(p => (p.name || "").trim().toLowerCase() === siteInput);
-    const matchedAg = agreementsList.find(ag => (ag.site || "").trim().toLowerCase() === siteInput);
-
-    if (matchedParty && Number(matchedParty.total) > 0) {
-      document.getElementById('pBill').value = Number(matchedParty.total);
-      billStatusEl.innerText = t.billSynced("Party Hisab", Number(matchedParty.total));
-    } else if (matchedAg && Number(matchedAg.totalBill) > 0) {
-      document.getElementById('pBill').value = Number(matchedAg.totalBill);
-      billStatusEl.innerText = t.billSynced("Agreement", Number(matchedAg.totalBill));
-    } else {
-      billStatusEl.innerText = "";
-    }
-
-    // 2. Material Expense से उस साइट का कुल मटेरियल बिल जोड़ें
+    const t = translations[currentLang]; const siteInput = document.getElementById('pSite').value.trim().toLowerCase();
+    const agreementsList = JSON.parse(localStorage.getItem('yasinAgreements')) || []; const partyList = JSON.parse(localStorage.getItem('yasinHisabData')) || []; const materialList = JSON.parse(localStorage.getItem('yasinMaterialData')) || []; const labourList = JSON.parse(localStorage.getItem('yasinLabourData')) || [];
+    const billStatusEl = document.getElementById('billSyncMsg'); const matStatusEl = document.getElementById('matSyncMsg'); const labStatusEl = document.getElementById('syncStatusMsg');
+    if (siteInput === "") { billStatusEl.innerText = ""; matStatusEl.innerText = ""; labStatusEl.innerText = manualClick ? t.syncEmpty : ""; return; }
+    const matchedParty = partyList.find(p => (p.name || "").trim().toLowerCase() === siteInput); const matchedAg = agreementsList.find(ag => (ag.site || "").trim().toLowerCase() === siteInput);
+    if (matchedParty && Number(matchedParty.total) > 0) { document.getElementById('pBill').value = Number(matchedParty.total); billStatusEl.innerText = t.billSynced("Party Hisab", Number(matchedParty.total)); } else if (matchedAg && Number(matchedAg.totalBill) > 0) { document.getElementById('pBill').value = Number(matchedAg.totalBill); billStatusEl.innerText = t.billSynced("Agreement", Number(matchedAg.totalBill)); } else { billStatusEl.innerText = ""; }
     const matchedMat = materialList.filter(m => (m.site || "").trim().toLowerCase() === siteInput);
-    if (matchedMat.length > 0) {
-      const totalMatCost = matchedMat.reduce((sum, m) => sum + (parseFloat(m.total) || 0), 0);
-      document.getElementById('pMat').value = totalMatCost;
-      matStatusEl.innerText = t.matSynced(matchedMat.length, totalMatCost);
-    } else {
-      matStatusEl.innerText = "";
-    }
-
-    // 3. Labour Hajiri से उस साइट की कुल मजदूरी जोड़ें
+    if (matchedMat.length > 0) { const totalMatCost = matchedMat.reduce((sum, m) => sum + (parseFloat(m.total) || 0), 0); document.getElementById('pMat').value = totalMatCost; matStatusEl.innerText = t.matSynced(matchedMat.length, totalMatCost); } else { matStatusEl.innerText = ""; }
     const matchedLab = labourList.filter(emp => (emp.site || "").trim().toLowerCase() === siteInput);
-    if (matchedLab.length > 0) {
-      const totalLabourCost = matchedLab.reduce((sum, emp) => sum + ((parseFloat(emp.days) || 0) * (parseFloat(emp.rate) || 0)), 0);
-      document.getElementById('pLab').value = totalLabourCost;
-      labStatusEl.innerText = t.syncMatched(matchedLab.length, totalLabourCost);
-    } else {
-      labStatusEl.innerText = (manualClick && !matchedParty && !matchedAg && matchedMat.length === 0) ? t.syncEmpty : "";
-    }
-
+    if (matchedLab.length > 0) { const totalLabourCost = matchedLab.reduce((sum, emp) => sum + ((parseFloat(emp.days) || 0) * (parseFloat(emp.rate) || 0)), 0); document.getElementById('pLab').value = totalLabourCost; labStatusEl.innerText = t.syncMatched(matchedLab.length, totalLabourCost); } else { labStatusEl.innerText = (manualClick && !matchedParty && !matchedAg && matchedMat.length === 0) ? t.syncEmpty : ""; }
     calculateLive();
   }
-
   function applyLanguage() {
-    const t = translations[currentLang];
-    document.getElementById('langToggleBtn').innerText = t.toggleBtn;
-    document.getElementById('txtHeading').innerText = t.heading;
-    document.getElementById('txtSubHeading').innerText = t.subHeading;
-    document.getElementById('lblSite').innerText = t.lblSite;
-    document.getElementById('pSite').placeholder = t.phSite;
-    document.getElementById('lblBill').innerText = t.lblBill;
-    document.getElementById('pBill').placeholder = t.phBill;
-    document.getElementById('lblMat').innerText = t.lblMat;
-    document.getElementById('pMat').placeholder = t.phMat;
-    document.getElementById('lblLab').innerText = t.lblLab;
-    document.getElementById('pLab').placeholder = t.phLab;
-    document.getElementById('lblOther').innerText = t.lblOther;
-    document.getElementById('pOther').placeholder = t.phOther;
-    document.getElementById('lblEmer').innerText = t.lblEmer;
-    document.getElementById('cardExp').innerText = t.cardExp;
-    document.getElementById('cardProfit').innerText = t.cardProfit;
-    document.getElementById('cardEmer').innerText = t.cardEmer;
-    document.getElementById('cardFinal').innerText = t.cardFinal;
-    document.getElementById('btnSave').innerText = t.btnSave;
-    document.getElementById('btnExport').innerText = t.btnExport;
-    document.getElementById('txtTableTitle').innerText = t.tableTitle;
-    document.getElementById('thSite').innerText = t.thSite;
-    document.getElementById('thBill').innerText = t.thBill;
-    document.getElementById('thExp').innerText = t.thExp;
-    document.getElementById('thProfit').innerText = t.thProfit;
-    document.getElementById('thEmer').innerText = t.thEmer;
-    document.getElementById('thFinal').innerText = t.thFinal;
-    document.getElementById('thAction').innerText = t.thAction;
-    renderProfitTable();
+    const t = translations[currentLang]; document.getElementById('langToggleBtn').innerText = t.toggleBtn; document.getElementById('txtHeading').innerText = t.heading; document.getElementById('txtSubHeading').innerText = t.subHeading; document.getElementById('lblSite').innerText = t.lblSite; document.getElementById('pSite').placeholder = t.phSite; document.getElementById('lblBill').innerText = t.lblBill; document.getElementById('pBill').placeholder = t.phBill; document.getElementById('lblMat').innerText = t.lblMat; document.getElementById('pMat').placeholder = t.phMat; document.getElementById('lblLab').innerText = t.lblLab; document.getElementById('pLab').placeholder = t.phLab; document.getElementById('lblOther').innerText = t.lblOther; document.getElementById('pOther').placeholder = t.phOther; document.getElementById('lblEmer').innerText = t.lblEmer; document.getElementById('cardExp').innerText = t.cardExp; document.getElementById('cardProfit').innerText = t.cardProfit; document.getElementById('cardEmer').innerText = t.cardEmer; document.getElementById('cardFinal').innerText = t.cardFinal; document.getElementById('btnSave').innerText = t.btnSave; document.getElementById('btnExport').innerText = t.btnExport; document.getElementById('txtTableTitle').innerText = t.tableTitle; document.getElementById('thSite').innerText = t.thSite; document.getElementById('thBill').innerText = t.thBill; document.getElementById('thExp').innerText = t.thExp; document.getElementById('thProfit').innerText = t.thProfit; document.getElementById('thEmer').innerText = t.thEmer; document.getElementById('thFinal').innerText = t.thFinal; document.getElementById('thAction').innerText = t.thAction; renderProfitTable();
   }
-
-  function toggleLanguage() {
-    currentLang = currentLang === 'hi' ? 'en' : 'hi';
-    localStorage.setItem('yasinLang', currentLang);
-    applyLanguage();
-  }
-
-  function escapeHTML(str) {
-    const div = document.createElement('div');
-    div.textContent = String(str);
-    return div.innerHTML;
-  }
-
-  function getValidPct() {
-    let pct = parseFloat(document.getElementById('pEmerPct').value);
-    if (isNaN(pct) || pct < 0) return 0;
-    if (pct > 100) return 100;
-    return pct;
-  }
-
+  function toggleLanguage() { currentLang = currentLang === 'hi' ? 'en' : 'hi'; localStorage.setItem('yasinLang', currentLang); applyLanguage(); }
+  function escapeHTML(str) { const div = document.createElement('div'); div.textContent = String(str); return div.innerHTML; }
+  function getValidPct() { let pct = parseFloat(document.getElementById('pEmerPct').value); if (isNaN(pct) || pct < 0) return 0; if (pct > 100) return 100; return pct; }
   function calculateLive() {
-    const bill = Math.max(0, parseFloat(document.getElementById('pBill').value) || 0);
-    const mat = Math.max(0, parseFloat(document.getElementById('pMat').value) || 0);
-    const lab = Math.max(0, parseFloat(document.getElementById('pLab').value) || 0);
-    const other = Math.max(0, parseFloat(document.getElementById('pOther').value) || 0);
-    const emerPct = getValidPct();
-
-    const totalExp = mat + lab + other;
-    const netProfit = bill - totalExp;
-    const profitMargin = bill > 0 ? ((netProfit / bill) * 100).toFixed(1) : 0;
-
-    const emerFund = netProfit > 0 ? Math.round((netProfit * emerPct) / 100) : 0;
-    const finalProfit = netProfit - emerFund;
-
+    const bill = Math.max(0, parseFloat(document.getElementById('pBill').value) || 0); const mat = Math.max(0, parseFloat(document.getElementById('pMat').value) || 0); const lab = Math.max(0, parseFloat(document.getElementById('pLab').value) || 0); const other = Math.max(0, parseFloat(document.getElementById('pOther').value) || 0); const emerPct = getValidPct();
+    const totalExp = mat + lab + other; const netProfit = bill - totalExp; const profitMargin = bill > 0 ? ((netProfit / bill) * 100).toFixed(1) : 0; const emerFund = netProfit > 0 ? Math.round((netProfit * emerPct) / 100) : 0; const finalProfit = netProfit - emerFund;
     document.getElementById('liveTotalExp').innerText = "₹ " + totalExp.toLocaleString('en-IN');
-
-    const netEl = document.getElementById('liveNetProfit');
-    netEl.innerText = "₹ " + netProfit.toLocaleString('en-IN') + ` (${profitMargin}%)`;
-    netEl.style.color = netProfit >= 0 ? "#58a6ff" : "#f85149";
-
+    const netEl = document.getElementById('liveNetProfit'); netEl.innerText = "₹ " + netProfit.toLocaleString('en-IN') + ` (${profitMargin}%)`; netEl.style.color = netProfit >= 0 ? "#58a6ff" : "#f85149";
     document.getElementById('liveEmerFund').innerText = "₹ " + emerFund.toLocaleString('en-IN');
-
-    const finalEl = document.getElementById('liveFinalProfit');
-    finalEl.innerText = "₹ " + finalProfit.toLocaleString('en-IN');
-    finalEl.style.color = finalProfit >= 0 ? "#3fb950" : "#f85149";
+    const finalEl = document.getElementById('liveFinalProfit'); finalEl.innerText = "₹ " + finalProfit.toLocaleString('en-IN'); finalEl.style.color = finalProfit >= 0 ? "#3fb950" : "#f85149";
   }
-
   function saveProfitRecord() {
-    const t = translations[currentLang];
-    const site = document.getElementById('pSite').value.trim();
-    const bill = Math.max(0, parseFloat(document.getElementById('pBill').value) || 0);
-    const mat = Math.max(0, parseFloat(document.getElementById('pMat').value) || 0);
-    const lab = Math.max(0, parseFloat(document.getElementById('pLab').value) || 0);
-    const other = Math.max(0, parseFloat(document.getElementById('pOther').value) || 0);
-    const emerPct = getValidPct();
-
-    if (!site || bill <= 0) {
-      alert(t.alertReq);
-      return;
-    }
-
-    const totalExp = mat + lab + other;
-    const netProfit = bill - totalExp;
-    const emerFund = netProfit > 0 ? Math.round((netProfit * emerPct) / 100) : 0;
-    const finalProfit = netProfit - emerFund;
-    const today = new Date().toLocaleDateString('en-IN');
-
-    profitData.unshift({ site, bill, totalExp, netProfit, emerFund, finalProfit, date: today });
-    localStorage.setItem('yasinProfitData', JSON.stringify(profitData));
-    renderProfitTable();
-
-    document.getElementById('pSite').value = "";
-    document.getElementById('pBill').value = "";
-    document.getElementById('pMat').value = "";
-    document.getElementById('pLab').value = "";
-    document.getElementById('pOther').value = "";
-    document.getElementById('syncStatusMsg').innerText = "";
-    document.getElementById('billSyncMsg').innerText = "";
-    document.getElementById('matSyncMsg').innerText = "";
-    calculateLive();
+    const t = translations[currentLang]; const site = document.getElementById('pSite').value.trim(); const bill = Math.max(0, parseFloat(document.getElementById('pBill').value) || 0); const mat = Math.max(0, parseFloat(document.getElementById('pMat').value) || 0); const lab = Math.max(0, parseFloat(document.getElementById('pLab').value) || 0); const other = Math.max(0, parseFloat(document.getElementById('pOther').value) || 0); const emerPct = getValidPct();
+    if (!site || bill <= 0) { alert(t.alertReq); return; }
+    const totalExp = mat + lab + other; const netProfit = bill - totalExp; const emerFund = netProfit > 0 ? Math.round((netProfit * emerPct) / 100) : 0; const finalProfit = netProfit - emerFund; const today = new Date().toLocaleDateString('en-IN');
+    profitData.unshift({ site, bill, totalExp, netProfit, emerFund, finalProfit, date: today }); localStorage.setItem('yasinProfitData', JSON.stringify(profitData)); renderProfitTable();
+    document.getElementById('pSite').value = ""; document.getElementById('pBill').value = ""; document.getElementById('pMat').value = ""; document.getElementById('pLab').value = ""; document.getElementById('pOther').value = ""; document.getElementById('syncStatusMsg').innerText = ""; document.getElementById('billSyncMsg').innerText = ""; document.getElementById('matSyncMsg').innerText = ""; calculateLive();
   }
-
   function renderProfitTable() {
-    const t = translations[currentLang];
-    const tbody = document.getElementById('profitTableBody');
-    const tfoot = document.getElementById('profitTableFoot');
-    tbody.innerHTML = "";
-
-    if (profitData.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#888;">${t.emptyMsg}</td></tr>`;
-      tfoot.innerHTML = "";
-      return;
-    }
-
+    const t = translations[currentLang]; const tbody = document.getElementById('profitTableBody'); const tfoot = document.getElementById('profitTableFoot'); tbody.innerHTML = "";
+    if (profitData.length === 0) { tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#888;">${t.emptyMsg}</td></tr>`; tfoot.innerHTML = ""; return; }
     let sumBill = 0, sumExp = 0, sumNet = 0, sumEmer = 0, sumFinal = 0;
-
-    profitData.forEach((item, index) => {
-      sumBill += Number(item.bill);
-      sumExp += Number(item.totalExp);
-      sumNet += Number(item.netProfit);
-      sumEmer += Number(item.emerFund);
-      sumFinal += Number(item.finalProfit);
-
-      tbody.innerHTML += `
-        <tr>
-          <td><strong>${escapeHTML(item.site)}</strong><br><small style="color:#888;">${escapeHTML(item.date)}</small></td>
-          <td>₹ ${Number(item.bill).toLocaleString('en-IN')}</td>
-          <td>₹ ${Number(item.totalExp).toLocaleString('en-IN')}</td>
-          <td class="${item.netProfit >= 0 ? 'text-green' : 'text-red'}">₹ ${Number(item.netProfit).toLocaleString('en-IN')}</td>
-          <td class="text-orange">₹ ${Number(item.emerFund).toLocaleString('en-IN')}</td>
-          <td class="${item.finalProfit >= 0 ? 'text-green' : 'text-red'}">₹ ${Number(item.finalProfit).toLocaleString('en-IN')}</td>
-          <td><button class="btn btn-red" onclick="deleteProfit(${index})">${t.btnDel}</button></td>
-        </tr>
-      `;
-    });
-
-    tfoot.innerHTML = `
-      <tr>
-        <td>${t.totalRow} (${profitData.length} ${t.siteWord})</td>
-        <td>₹ ${sumBill.toLocaleString('en-IN')}</td>
-        <td class="text-red">₹ ${sumExp.toLocaleString('en-IN')}</td>
-        <td class="${sumNet >= 0 ? 'text-green' : 'text-red'}">₹ ${sumNet.toLocaleString('en-IN')}</td>
-        <td class="text-orange">₹ ${sumEmer.toLocaleString('en-IN')}</td>
-        <td class="${sumFinal >= 0 ? 'text-green' : 'text-red'}">₹ ${sumFinal.toLocaleString('en-IN')}</td>
-        <td>-</td>
-      </tr>
-    `;
+    profitData.forEach((item, index) => { sumBill += Number(item.bill); sumExp += Number(item.totalExp); sumNet += Number(item.netProfit); sumEmer += Number(item.emerFund); sumFinal += Number(item.finalProfit); tbody.innerHTML += `<tr><td><strong>${escapeHTML(item.site)}</strong><br><small style="color:#888;">${escapeHTML(item.date)}</small></td><td>₹ ${Number(item.bill).toLocaleString('en-IN')}</td><td>₹ ${Number(item.totalExp).toLocaleString('en-IN')}</td><td class="${item.netProfit >= 0 ? 'text-green' : 'text-red'}">₹ ${Number(item.netProfit).toLocaleString('en-IN')}</td><td class="text-orange">₹ ${Number(item.emerFund).toLocaleString('en-IN')}</td><td class="${item.finalProfit >= 0 ? 'text-green' : 'text-red'}">₹ ${Number(item.finalProfit).toLocaleString('en-IN')}</td><td><button class="btn btn-red" onclick="deleteProfit(${index})">${t.btnDel}</button></td></tr>`; });
+    tfoot.innerHTML = `<tr><td>${t.totalRow} (${profitData.length} ${t.siteWord})</td><td>₹ ${sumBill.toLocaleString('en-IN')}</td><td class="text-red">₹ ${sumExp.toLocaleString('en-IN')}</td><td class="${sumNet >= 0 ? 'text-green' : 'text-red'}">₹ ${sumNet.toLocaleString('en-IN')}</td><td class="text-orange">₹ ${sumEmer.toLocaleString('en-IN')}</td><td class="${sumFinal >= 0 ? 'text-green' : 'text-red'}">₹ ${sumFinal.toLocaleString('en-IN')}</td><td>-</td></tr>`;
   }
-
-  function deleteProfit(index) {
-    const t = translations[currentLang];
-    if (confirm(t.confirmDel)) {
-      profitData.splice(index, 1);
-      localStorage.setItem('yasinProfitData', JSON.stringify(profitData));
-      renderProfitTable();
-    }
-  }
-
+  function deleteProfit(index) { const t = translations[currentLang]; if (confirm(t.confirmDel)) { profitData.splice(index, 1); localStorage.setItem('yasinProfitData', JSON.stringify(profitData)); renderProfitTable(); } }
   function downloadCSV() {
-    const t = translations[currentLang];
-    if (profitData.length === 0) {
-      alert(t.alertNoData);
-      return;
-    }
-
-    let csvContent = "\uFEFF";
-    csvContent += "Date,Site Name,Total Bill (Rs),Total Expense (Rs),Net Profit (Rs),Emergency Fund (Rs),Take-Home Profit (Rs)\n";
-
-    profitData.forEach(item => {
-      const safeSite = `"${String(item.site).replace(/"/g, '""')}"`;
-      csvContent += `${item.date},${safeSite},${item.bill},${item.totalExp},${item.netProfit},${item.emerFund},${item.finalProfit}\n`;
-    });
-
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    const todayStr = new Date().toISOString().slice(0, 10);
-    link.setAttribute("href", url);
-    link.setAttribute("download", `Yasin_Infra_Profit_Report_${todayStr}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    const t = translations[currentLang]; if (profitData.length === 0) { alert(t.alertNoData); return; }
+    let csvContent = "\uFEFF"; csvContent += "Date,Site Name,Total Bill (Rs),Total Expense (Rs),Net Profit (Rs),Emergency Fund (Rs),Take-Home Profit (Rs)\n";
+    profitData.forEach(item => { const safeSite = `"${String(item.site).replace(/"/g, '""')}"`; csvContent += `${item.date},${safeSite},${item.bill},${item.totalExp},${item.netProfit},${item.emerFund},${item.finalProfit}\n`; });
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' }); const url = URL.createObjectURL(blob); const link = document.createElement("a"); const todayStr = new Date().toISOString().slice(0, 10); link.setAttribute("href", url); link.setAttribute("download", `Yasin_Infra_Profit_Report_${todayStr}.csv`); document.body.appendChild(link); link.click(); document.body.removeChild(link);
   }
-
   window.addEventListener('focus', populateSiteSuggestions);
-  populateSiteSuggestions();
-  applyLanguage();
+  pullFromCloud(()=>{ profitData = JSON.parse(localStorage.getItem('yasinProfitData')) || []; populateSiteSuggestions(); applyLanguage(); });
+  setInterval(pushToCloud, 10000);
 </script>
-
 </body>
 </html>
-
